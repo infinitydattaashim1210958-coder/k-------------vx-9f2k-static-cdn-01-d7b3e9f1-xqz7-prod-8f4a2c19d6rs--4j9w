@@ -236,14 +236,15 @@ class PdfDocumentEngine(
         val info = nativeDocInfo
         val docId = nativeDocId
         val bridge = nativeBridge
-        if (info != null && docId != null && bridge?.session != null) {
+        val session = bridge?.session
+        if (info != null && docId != null && session != null) {
             return withContext(bridge.renders) {
                 try {
                     currentCoroutineContext().ensureActive()
                     val pageMeta = info.pages.getOrNull(pageIndex)
                         ?: throw IndexOutOfBoundsException("Page $pageIndex out of bounds")
                     val scale = (clampedWidth.toFloat() / pageMeta.width.coerceAtLeast(1f)).coerceIn(0.15f, 4.0f)
-                    val rendered = bridge.session!!.renderPage(docId, pageIndex.toUInt(), scale, null)
+                    val rendered = session.renderPage(docId, pageIndex.toUInt(), scale, null)
                     val base = rendered.toBitmap()
                     val finalBmp = rotateIfNeeded(base, normRotation)
                     bitmapCache.put(cacheKey, finalBmp)
@@ -510,8 +511,9 @@ class PdfDocumentEngine(
 
     private fun closeLocked() {
         val docId = nativeDocId
-        if (docId != null && nativeBridge?.session != null) {
-            runCatching { nativeBridge.session?.close(docId, true) }
+        val session = nativeBridge?.session
+        if (docId != null && session != null) {
+            runCatching { session.close(docId, true) }
         }
         nativeDocId = null
         nativeDocInfo = null

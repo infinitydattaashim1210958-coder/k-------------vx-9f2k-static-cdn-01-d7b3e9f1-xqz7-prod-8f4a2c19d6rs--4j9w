@@ -30,4 +30,8 @@
     - Hardened `DocumentUriHelper.shareFile` (existence check, `noBackupFilesDir` vault protection, `exports/` fallback staging) and guarded `WordDocumentScreen.kt` `"Share Original"`.
   - **Expanded JVM Unit Tests & CI Verification**: Expanded `QuickPreviewAndPdfToolsTest.kt` (`FormOptionPairParser`, `ScanSessionState`, `convexQuad`, `ShapeSnapHelper`, `ScannedWebLinkHelper`) and `SecurityAndCatalogueTest.kt` (UTF-8 Bengali metadata, duplicate IDs, bad SHA-256, unsupported schema), and added CI payload checks verifying `libartefact.so`, `.rten` OCR models, and fonts inside APKs.
   - **AI Studio Web Console**: Added `package.json`, `server.mjs` (port `3000`, `0.0.0.0`), and `scripts/build-check.mjs` so web preview containers boot cleanly.
-  - **Verification Boundary**: This container only has Node.js/Python/curl (no JDK, Gradle, Android SDK/NDK, or Cargo). Live Cargo, Gradle, Android Lint, APK, and device runtime tests remain **BLOCKED locally** and must be executed via GitHub Actions CI or a local Android/Rust toolchain.
+- **Phase 11 (Live CI Triage & `PdfDocumentEngine.kt` Fix)**:
+  - **Live GitHub Actions (`63a01978`)**: `rust-engine-tests` **PASSED** (`62 passed; 0 failed; 2 ignored` via `cargo test --locked -p artefact-mobile`), `:backdrop:compileDebugKotlin` **PASSED**, and `:app:kspDebugKotlin` (Room v3 + Hilt) **PASSED**.
+  - **`PdfDocumentEngine.kt` Kotlin 2.0.21 Smart-Cast Fix**: `:app:compileDebugKotlin` failed solely on `PdfDocumentEngine.kt:514` (`nativeBridge.session?.close` after `nativeBridge?.session != null` on a class property). Bound `val session = nativeBridge?.session` cleanly in both `closeLocked()` and `renderPage()`.
+  - **Verification Boundary**: This container only has Node.js/Python/curl (no JDK, Gradle, Android SDK/NDK, or Cargo). Re-running GitHub Actions CI (`build-and-test` and `build-native-apk`) is required to verify `:app:compileDebugKotlin`, `testDebugUnitTest`, `lintDebug`, and native APK assembly.
+

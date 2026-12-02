@@ -1,0 +1,7 @@
+﻿2026-12-02T13:39:01.4328728Z ##[group]Run test -f Cargo.lock
+2026-12-02T13:39:01.4330103Z [36;1mtest -f Cargo.lock[0m
+2026-12-02T13:39:01.4333582Z [36;1mfor dir in vendor/hayro vendor/lopdf vendor/vello_common vendor/vello_cpu vendor/wordcraft-engine vendor/wordcraft-fonts vendor/deckcraft-fonts vendor/gridcraft-pdf vendor/hayro-interpret; do[0m
+2026-12-02T13:39:01.4337575Z [36;1m  test -d "$dir" || { echo "Missing vendored crate: $dir"; exit 1; }[0m
+2026-12-02T13:39:01.4339084Z [36;1mdone[0m
+2026-12-02T13:39:01.4362477Z shell: /usr/bin/bash -e {0}
+2026-12-02T13:39:01.4363621Z ##[endgroup]

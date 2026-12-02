@@ -1,0 +1,34 @@
+﻿2026-12-02T13:38:56.5514153Z Current runner version: '2.338.2'
+2026-12-02T13:38:56.5534769Z ##[group]Runner Image Provisioner
+2026-12-02T13:38:56.5535802Z Hosted Compute Agent
+2026-12-02T13:38:56.5536304Z Version: 20261111.635
+2026-12-02T13:38:56.5536843Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T13:38:56.5537465Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T13:38:56.5538058Z Worker ID: {3bff7ef6-515e-4da6-bd69-8abc2bd90ac9}
+2026-12-02T13:38:56.5538659Z Region: centralus
+2026-12-02T13:38:56.5539106Z Cloud: Azure
+2026-12-02T13:38:56.5539536Z ##[endgroup]
+2026-12-02T13:38:56.5540680Z ##[group]Operating System
+2026-12-02T13:38:56.5541197Z Ubuntu
+2026-12-02T13:38:56.5541646Z 26.04.1
+2026-12-02T13:38:56.5542074Z LTS
+2026-12-02T13:38:56.5542486Z ##[endgroup]
+2026-12-02T13:38:56.5542965Z ##[group]Runner Image
+2026-12-02T13:38:56.5543471Z Image: ubuntu-26.04
+2026-12-02T13:38:56.5543934Z Version: 20261122.9.1
+2026-12-02T13:38:56.5544864Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T13:38:56.5546704Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T13:38:56.5547594Z ##[endgroup]
+2026-12-02T13:38:56.5548631Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T13:38:56.5550519Z Contents: read
+2026-12-02T13:38:56.5551383Z Metadata: read
+2026-12-02T13:38:56.5551944Z Packages: read
+2026-12-02T13:38:56.5552391Z ##[endgroup]
+2026-12-02T13:38:56.5554251Z Secret source: Actions
+2026-12-02T13:38:56.5555003Z Cache mode: write
+2026-12-02T13:38:56.5555877Z Prepare workflow directory
+2026-12-02T13:38:56.5888650Z Prepare all required actions
+2026-12-02T13:38:56.5947289Z Getting action download info
+2026-12-02T13:38:56.9203097Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T13:38:57.0237136Z Download action repository 'dtolnay/rust-toolchain@master' (SHA:df2a88e9fe4098bad09cb42c3dec7187f15861fc)
+2026-12-02T13:38:57.3042183Z Complete job name: rust-engine-tests

@@ -31,10 +31,10 @@ class QuickPreviewAndPdfToolsTest {
     @Test
     fun annotationEngineSupportsImageStampHitTestTranslateAndRoundTrip() {
         val stamp = AnnotationPayload.ImageStampItem(
-            imagePath = "/tmp/sig.png",
             topLeft = NormalizedPoint(0.2f, 0.3f),
-            bottomRight = NormalizedPoint(0.6f, 0.5f),
-            alpha = 0.9f
+            widthNorm = 0.4f,
+            heightNorm = 0.2f,
+            imagePath = "/tmp/sig.png"
         )
         assertTrue(AnnotationEngine.hitTest(stamp, NormalizedPoint(0.4f, 0.4f)))
         assertFalse(AnnotationEngine.hitTest(stamp, NormalizedPoint(0.1f, 0.1f)))
@@ -42,15 +42,18 @@ class QuickPreviewAndPdfToolsTest {
         val moved = AnnotationEngine.translate(stamp, 0.1f, -0.1f) as AnnotationPayload.ImageStampItem
         assertEquals(0.3f, moved.topLeft.x, 0.001f)
         assertEquals(0.2f, moved.topLeft.y, 0.001f)
-        assertEquals(0.7f, moved.bottomRight.x, 0.001f)
-        assertEquals(0.4f, moved.bottomRight.y, 0.001f)
+        assertEquals(0.4f, moved.widthNorm, 0.001f)
+        assertEquals(0.2f, moved.heightNorm, 0.001f)
 
         val item = RenderedAnnotation(id = "stamp-1", bookId = "book-1", pageNumber = 0, payload = moved)
         val restored = AnnotationEngine.fromDomainItem(AnnotationEngine.toDomainItem(item))
         assertNotNull(restored)
         val restoredPayload = restored?.payload as AnnotationPayload.ImageStampItem
         assertEquals("/tmp/sig.png", restoredPayload.imagePath)
-        assertEquals(0.9f, restoredPayload.alpha, 0.001f)
+        assertEquals(0.3f, restoredPayload.topLeft.x, 0.001f)
+        assertEquals(0.2f, restoredPayload.topLeft.y, 0.001f)
+        assertEquals(0.4f, restoredPayload.widthNorm, 0.001f)
+        assertEquals(0.2f, restoredPayload.heightNorm, 0.001f)
     }
 
     @Test

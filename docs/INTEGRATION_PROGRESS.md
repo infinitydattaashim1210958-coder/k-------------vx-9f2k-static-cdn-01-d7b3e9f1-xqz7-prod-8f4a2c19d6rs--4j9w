@@ -21,4 +21,13 @@
   - Wired all routes, deep-link `Intent` handling, `HomeScreen` local launcher & recent docs, `LibraryScreen` quick links, and `SettingsScreen` (Liquid Glass presets/wallpapers, Motion settings, Cache/Vault stats, PKCS#12 Digital ID manager, and Third-Party Notices UI).
 - **Phase 8 & 9 (Unit Tests, CI Workflow & Static Verification)**:
   - Added JVM unit tests (`ProductivityAndMigrationTest.kt`, `OfficeAndSpreadsheetTest.kt`, `QuickPreviewAndPdfToolsTest.kt`) and updated `.github/workflows/android-ci.yml` (`rust-engine-tests`, `build-and-test`, and `build-native-apk`).
-  - Completed static Kotlin/XML/Manifest/Hilt/TOML consistency verification (note: local container does not include Android SDK, Gradle, JDK, or Cargo, so live builds run via GitHub Actions CI).
+- **Phase 10 (Stabilization, Rust Workspace Restoration, Kotlin/FD Fixes, CI Hardening & Web Console)**:
+  - **Rust Engine Repair**: Restored `engine/Cargo.lock`, `engine/rust-toolchain.toml` (`1.99.0`), and the 6 missing vendored crates (`hayro`, `lopdf`, `vello_common`, `vello_cpu`, `wordcraft-engine`, `wordcraft-fonts`); removed the stale `pdfcraft-ui-egui` path dependency from `engine/Cargo.toml`. All 49 `Cargo.toml` manifests resolve cleanly.
+  - **Kotlin Compile & Runtime Fixes**:
+    - Removed Compose UI 1.9+ `blendMode` / `colorFilter` overrides in `backdrop/.../InverseLayerScope.kt` for Compose BOM `2024.10.01` (`1.7.5`) compatibility.
+    - Fixed `PdfDocumentTools.kt` (`it.renderPage(...)` and `rendered.rgba` instead of `rendered.pixels`).
+    - Duplicated `ParcelFileDescriptor` (`descriptor.dup()`) in `PdfDocumentEngine.kt` and `AdditionalFormatEngines.kt` so `PdfRenderer` / engine descriptors remain valid after stream reads.
+    - Hardened `DocumentUriHelper.shareFile` (existence check, `noBackupFilesDir` vault protection, `exports/` fallback staging) and guarded `WordDocumentScreen.kt` `"Share Original"`.
+  - **Expanded JVM Unit Tests & CI Verification**: Expanded `QuickPreviewAndPdfToolsTest.kt` (`FormOptionPairParser`, `ScanSessionState`, `convexQuad`, `ShapeSnapHelper`, `ScannedWebLinkHelper`) and `SecurityAndCatalogueTest.kt` (UTF-8 Bengali metadata, duplicate IDs, bad SHA-256, unsupported schema), and added CI payload checks verifying `libartefact.so`, `.rten` OCR models, and fonts inside APKs.
+  - **AI Studio Web Console**: Added `package.json`, `server.mjs` (port `3000`, `0.0.0.0`), and `scripts/build-check.mjs` so web preview containers boot cleanly.
+  - **Verification Boundary**: This container only has Node.js/Python/curl (no JDK, Gradle, Android SDK/NDK, or Cargo). Live Cargo, Gradle, Android Lint, APK, and device runtime tests remain **BLOCKED locally** and must be executed via GitHub Actions CI or a local Android/Rust toolchain.

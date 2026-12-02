@@ -30,7 +30,7 @@ CloudShelf (`com.cloudshelf.reader`) integrates open-source components, native l
 - **Source**: https://github.com/Kyant0/AndroidLiquidGlass (`android-app/backdrop/`)
 - **Copyright**: Copyright 2024 Kyant
 - **License**: Apache License, Version 2.0
-- **Modification Notice**: `LayerRecorder.kt` modified to replace Kotlin 2.2 `-Xcontext-parameters` with a standard parameter for Kotlin 2.0.21 compatibility, and module `minSdk` adjusted to 26 with runtime API guards (`Build.VERSION_CODES.S` / `TIRAMISU`).
+- **Modification Notice**: `LayerRecorder.kt` modified to replace Kotlin 2.2 `-Xcontext-parameters` with a standard parameter for Kotlin 2.0.21 compatibility; `InverseLayerScope.kt` modified to omit Compose UI 1.9+ `GraphicsLayerScope.blendMode` / `colorFilter` overrides for Compose BOM `2024.10.01` (`1.7.5`) compatibility; module `minSdk` adjusted to 26 with runtime API guards (`Build.VERSION_CODES.S` / `TIRAMISU`).
 - **io.github.kyant0:shapes**: Apache License, Version 2.0.
 
 ## 5. PDF Rendering, Fonts, Icons, OCR & Bindings

@@ -112,4 +112,61 @@ class SecurityAndCatalogueTest {
         assertEquals("valid-book", result.validBooks.first().id)
         assertTrue(result.rejectedReasons.any { it.contains("evil-book") })
     }
+
+    @Test
+    fun catalogueValidationSupportsUtf8BookMetadataAndRejectsBadShaOrDuplicateIds() {
+        val json = """
+            {
+              "schemaVersion": 1,
+              "catalogueVersion": "2026.11.20.3",
+              "categories": [
+                { "id": "general", "name": "General" },
+                { "id": "general", "name": "Duplicate" }
+              ],
+              "books": [
+                {
+                  "id": "satyartha-prakash",
+                  "title": "সত্যার্থ-প্রকাশ প্রশ্নোত্তরী",
+                  "authors": ["শ্রী দীপংকর সিংহ দীপ"],
+                  "categoryIds": ["স্বাধ্যায় প্রকাশনী"],
+                  "language": "bn",
+                  "releaseTag": "1.1.2",
+                  "assetName": "satyartha-prakash.pdf",
+                  "downloadUrl": "https://github.com/owner/repo/releases/download/1.1.2/book.pdf",
+                  "fileSize": 6119278,
+                  "sha256": "db4580864be732991ea2a7255e3e563606de8e85a731e897ecd06920f51c4f69"
+                },
+                {
+                  "id": "satyartha-prakash",
+                  "title": "Duplicate Book ID",
+                  "releaseTag": "1.1.2",
+                  "assetName": "dup.pdf",
+                  "downloadUrl": "https://github.com/owner/repo/releases/download/1.1.2/dup.pdf",
+                  "fileSize": 1024,
+                  "sha256": "db4580864be732991ea2a7255e3e563606de8e85a731e897ecd06920f51c4f69"
+                },
+                {
+                  "id": "bad-hash",
+                  "title": "Bad SHA",
+                  "releaseTag": "1.1.2",
+                  "assetName": "bad.pdf",
+                  "downloadUrl": "https://github.com/owner/repo/releases/download/1.1.2/bad.pdf",
+                  "fileSize": 1024,
+                  "sha256": "not-a-valid-sha256"
+                }
+              ]
+            }
+        """.trimIndent()
+
+        val result = CatalogueValidator().parseAndValidate(json).getOrThrow()
+        assertEquals(1, result.validCategories.size)
+        assertEquals(1, result.validBooks.size)
+        assertEquals("satyartha-prakash", result.validBooks.first().id)
+        assertTrue(result.rejectedReasons.any { it.contains("duplicate ID") })
+        assertTrue(result.rejectedReasons.any { it.contains("duplicate book ID") })
+        assertTrue(result.rejectedReasons.any { it.contains("invalid SHA-256") })
+
+        val badSchema = """{ "schemaVersion": 99, "catalogueVersion": "1.0" }"""
+        assertTrue(CatalogueValidator().parseAndValidate(badSchema).isFailure)
+    }
 }

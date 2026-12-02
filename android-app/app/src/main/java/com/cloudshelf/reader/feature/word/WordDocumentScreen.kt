@@ -505,9 +505,11 @@ fun WordDocumentScreen(
                         pageBitmaps.clear()
                         viewModel.runWordCommand("edit.redo")
                     }) { Icon(Icons.AutoMirrored.Filled.Redo, contentDescription = "Redo") }
+                    val docPath = state.docInfo?.path?.takeIf { it.isNotBlank() }
                     FilterChip(
                         selected = false,
-                        onClick = { DocumentUriHelper.shareFile(context, File(state.docInfo?.path ?: ""), "application/octet-stream") },
+                        enabled = docPath != null,
+                        onClick = { docPath?.let { DocumentUriHelper.shareFile(context, File(it), "application/octet-stream") } },
                         label = { Text("Share Original") }
                     )
                 }

@@ -100,8 +100,10 @@ class PdfDocumentEngine(
                 if (nativeBridge?.isNativeAvailable == true && stagingDir != null) {
                     val tempFile = File(stagingDir, "cs_native_${UUID.randomUUID()}.pdf")
                     val copied = runCatching {
-                        FileInputStream(descriptor.fileDescriptor).use { input ->
-                            tempFile.outputStream().use { out -> input.copyTo(out) }
+                        descriptor.dup().use { dup ->
+                            ParcelFileDescriptor.AutoCloseInputStream(dup).use { input ->
+                                tempFile.outputStream().use { out -> input.copyTo(out) }
+                            }
                         }
                         true
                     }.getOrDefault(false)

@@ -1,13 +1,20 @@
 package com.cloudshelf.reader
 
+import com.cloudshelf.reader.core.security.ScannedWebLinkHelper
 import com.cloudshelf.reader.domain.model.AnnotationPayload
 import com.cloudshelf.reader.domain.model.NormalizedPoint
 import com.cloudshelf.reader.domain.model.RenderedAnnotation
+import com.cloudshelf.reader.feature.pdfeditor.FormOptionPairParser
 import com.cloudshelf.reader.feature.reader.AnnotationEngine
 import com.cloudshelf.reader.feature.reader.PdfDocumentTools
+import com.cloudshelf.reader.feature.reader.ShapeSnapHelper
+import com.cloudshelf.reader.feature.reader.SnappedShape
+import com.cloudshelf.reader.feature.scanner.ScanSessionState
+import com.cloudshelf.reader.feature.scanner.convexQuad
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -44,5 +51,54 @@ class QuickPreviewAndPdfToolsTest {
         val restoredPayload = restored?.payload as AnnotationPayload.ImageStampItem
         assertEquals("/tmp/sig.png", restoredPayload.imagePath)
         assertEquals(0.9f, restoredPayload.alpha, 0.001f)
+    }
+
+    @Test
+    fun formOptionPairParserHandlesPairsAndOddTrailingFallback() {
+        assertTrue(FormOptionPairParser.parsePairs(emptyList()).isEmpty())
+        val parsed = FormOptionPairParser.parsePairs(listOf("US", "United States", "CA", "", "OTHER"))
+        assertEquals(3, parsed.size)
+        assertEquals("US" to "United States", parsed[0].exportValue to parsed[0].label)
+        assertEquals("CA" to "CA", parsed[1].exportValue to parsed[1].label)
+        assertEquals("OTHER" to "OTHER", parsed[2].exportValue to parsed[2].label)
+    }
+
+    @Test
+    fun scanSessionStateRoundTripsAndValidatesConvexQuads() {
+        val page = ScanSessionState.Page(
+            path = "/cache/scans/shot_1.jpg",
+            corners = floatArrayOf(0.1f, 0.1f, 0.9f, 0.1f, 0.9f, 0.9f, 0.1f, 0.9f),
+            found = ScanSessionState.WHOLE
+        )
+        val original = ScanSessionState(
+            shot = "/cache/scans/pending.jpg",
+            retake = 0,
+            forImage = false,
+            name = "Invoice\t2026",
+            pages = listOf(page)
+        )
+        val decoded = ScanSessionState.decode(original.encode())
+        assertNotNull(decoded)
+        assertEquals("Invoice 2026", decoded?.name)
+        assertEquals(1, decoded?.pages?.size)
+        assertEquals("/cache/scans/shot_1.jpg", decoded?.pages?.first()?.path)
+        assertTrue(convexQuad(page.corners))
+        // Crossed bowtie quad must fail convexity check
+        assertFalse(convexQuad(floatArrayOf(0f, 0f, 1f, 1f, 1f, 0f, 0f, 1f)))
+    }
+
+    @Test
+    fun shapeSnapRecognisesStraightLinesAndRejectsShortJitter() {
+        val linePts = (0..10).map { i -> NormalizedPoint(0.1f + i * 0.06f, 0.2f + i * 0.03f) }
+        assertTrue(ShapeSnapHelper.recognise(linePts) is SnappedShape.Line)
+        assertNull(ShapeSnapHelper.recognise(listOf(NormalizedPoint(0.5f, 0.5f))))
+    }
+
+    @Test
+    fun scannedWebLinkHelperAllowsHttpHttpsAndRejectsUnsafeSchemes() {
+        assertEquals("https://github.com/Chethan616/Artefact", ScannedWebLinkHelper.parseSafeWebUrl("  https://github.com/Chethan616/Artefact  "))
+        assertNull(ScannedWebLinkHelper.parseSafeWebUrl("javascript:alert(1)"))
+        assertNull(ScannedWebLinkHelper.parseSafeWebUrl("file:///etc/passwd"))
+        assertNull(ScannedWebLinkHelper.parseSafeWebUrl("https://example.com:99999/test"))
     }
 }

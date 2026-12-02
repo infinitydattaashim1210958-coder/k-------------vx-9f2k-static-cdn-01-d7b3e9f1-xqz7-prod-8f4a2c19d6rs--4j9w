@@ -1118,10 +1118,10 @@ object PdfDocumentTools {
                         val uw = updatedInfo?.optJSONArray("pages")?.optJSONObject(0)?.optDouble("width", w)?.toFloat() ?: w.toFloat()
                         val uh = updatedInfo?.optJSONArray("pages")?.optJSONObject(0)?.optDouble("height", h)?.toFloat() ?: h.toFloat()
                         val scale = (maxSidePx / max(uw, uh).coerceAtLeast(1f)).coerceIn(0.15f, 3f)
-                        val rendered = bridge.command { renderPage(docId, 0u, scale, null) }.getOrNull()
+                        val rendered = bridge.command { it.renderPage(docId, 0u, scale, null) }.getOrNull()
                         if (rendered != null && rendered.width > 0u && rendered.height > 0u) {
                             val bmp = Bitmap.createBitmap(rendered.width.toInt(), rendered.height.toInt(), Bitmap.Config.ARGB_8888)
-                            bmp.copyPixelsFromBuffer(java.nio.ByteBuffer.wrap(rendered.pixels))
+                            bmp.copyPixelsFromBuffer(java.nio.ByteBuffer.wrap(rendered.rgba))
                             return@withContext bmp
                         }
                     }

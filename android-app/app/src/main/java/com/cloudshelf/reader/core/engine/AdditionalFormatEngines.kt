@@ -13,7 +13,6 @@ import android.text.StaticLayout
 import android.text.TextPaint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.FileInputStream
 import java.util.zip.ZipInputStream
 
 /**
@@ -47,7 +46,8 @@ class ComicDocumentEngine(private val context: Context) : DocumentEngine {
             title = titleHint
             pages.clear()
             val entries = mutableListOf<Pair<String, ByteArray>>()
-            ZipInputStream(FileInputStream(descriptor.fileDescriptor)).use { zip ->
+            descriptor.dup().use { dup ->
+                ZipInputStream(ParcelFileDescriptor.AutoCloseInputStream(dup)).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null) {
                     val name = entry.name.lowercase()
@@ -56,6 +56,7 @@ class ComicDocumentEngine(private val context: Context) : DocumentEngine {
                     }
                     zip.closeEntry()
                     entry = zip.nextEntry
+                }
                 }
             }
             entries.sortBy { it.first }
@@ -132,8 +133,10 @@ class ImageDocumentEngine : DocumentEngine {
         withContext(Dispatchers.IO) {
             pfd = descriptor
             title = titleHint
-            FileInputStream(descriptor.fileDescriptor).use { input ->
-                imageBytes = input.readBytes()
+            descriptor.dup().use { dup ->
+                ParcelFileDescriptor.AutoCloseInputStream(dup).use { input ->
+                    imageBytes = input.readBytes()
+                }
             }
         }
     }
@@ -202,7 +205,9 @@ class MarkdownDocumentEngine : DocumentEngine {
         withContext(Dispatchers.IO) {
             pfd = descriptor
             title = titleHint
-            val raw = FileInputStream(descriptor.fileDescriptor).bufferedReader().use { it.readText() }
+            val raw = descriptor.dup().use { dup ->
+                ParcelFileDescriptor.AutoCloseInputStream(dup).bufferedReader().use { it.readText() }
+            }
             pageTexts.clear()
             outlineNodes.clear()
             val lines = raw.lines()
@@ -310,7 +315,8 @@ class EpubDocumentEngine(private val context: Context) : DocumentEngine {
             title = titleHint
             chapters.clear()
             val htmlEntries = mutableListOf<Pair<String, String>>()
-            ZipInputStream(FileInputStream(descriptor.fileDescriptor)).use { zip ->
+            descriptor.dup().use { dup ->
+                ZipInputStream(ParcelFileDescriptor.AutoCloseInputStream(dup)).use { zip ->
                 var entry = zip.nextEntry
                 while (entry != null) {
                     val lower = entry.name.lowercase()
@@ -328,6 +334,7 @@ class EpubDocumentEngine(private val context: Context) : DocumentEngine {
                     }
                     zip.closeEntry()
                     entry = zip.nextEntry
+                }
                 }
             }
             htmlEntries.sortBy { it.first }

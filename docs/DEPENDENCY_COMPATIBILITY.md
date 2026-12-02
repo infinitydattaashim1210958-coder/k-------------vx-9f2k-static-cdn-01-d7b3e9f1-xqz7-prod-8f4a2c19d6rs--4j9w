@@ -16,13 +16,13 @@
 
 | Library | CloudShelf | Artefact | Resolution |
 |---|---|---|---|
-| **Compose BOM** | `2024.10.01` | `2026.09.00` | Retain `2024.10.01` (Compose UI 1.7.4 includes `GraphicsLayer`, `rememberGraphicsLayer()`, `asComposeRenderEffect()`) |
+| **Compose BOM** | `2024.10.01` | `2026.09.00` | Retain `2024.10.01` (Compose UI `1.7.5` includes `GraphicsLayer`, `rememberGraphicsLayer()`, `asComposeRenderEffect()`); `InverseLayerScope.kt` omits Compose `1.9+` `GraphicsLayerScope.blendMode`/`colorFilter` overrides |
 | **Material 3** | BOM (`1.3.0`) | `1.5.0-beta02` (Expressive `LoadingIndicator`) | Retain stable BOM Material 3 (`1.3.0`); implement `GlassLoader` morphing shape indicator with standard Compose `Canvas` + `Animatable` instead of pulling unstable alpha/beta M3 |
 | **io.github.kyant0:shapes** | None | `1.0.0` (Apache-2.0) | Add `io.github.kyant0:shapes:1.0.0` for `:backdrop` & `GlassShapes` |
 | **net.java.dev.jna:jna** | None | `5.19.1` (`@aar`, Apache-2.0) | Add `net.java.dev.jna:jna:5.19.1@aar` for UniFFI Kotlin bindings |
 | **androidx.exifinterface** | None | `1.4.1` | Add `androidx.exifinterface:exifinterface:1.3.7` (SDK 35 compatible) |
 | **Room / Hilt / WorkManager / OkHttp / Coil / Serialization** | Present (`2.6.1`, `2.52`, `2.9.1`, `4.12.0`, `2.7.0`, `1.7.3`) | None | Retained as CloudShelf backbone |
-| **Rust Engine (`artefact-mobile`)** | None | Rust `1.94.1` (`rust-toolchain.toml`), `uniffi = "=0.32.2"`, `cargo-ndk 4.1.2`, NDK `29.0.14206865` | Integrate `/engine` workspace + optional Gradle `CargoNdkBuild` & `UniffiBindgen` tasks (`-Pcloudshelf.skipRust=true` allows Kotlin-only builds without NDK) |
+| **Rust Engine (`artefact-mobile`)** | None | Rust `1.99.0` (`rust-toolchain.toml`, MSRV `1.95`), `uniffi = "=0.32.2"`, `cargo-ndk 4.1.2`, NDK `27.2.12479018` | Integrate `/engine` workspace with `Cargo.lock` and vendored crates (`vendor/*`) + optional Gradle `CargoNdkBuild` & `UniffiBindgen` tasks (`-Pcloudshelf.skipRust=true` allows Kotlin-only builds without NDK) |
 
 ## 3. Manifest & Permission Audit
 

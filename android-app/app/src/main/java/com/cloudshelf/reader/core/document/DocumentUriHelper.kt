@@ -127,8 +127,23 @@ object DocumentUriHelper {
         return target
     }
 
-    fun shareFile(context: Context, file: File, mimeType: String, chooserTitle: String = "Share") {
-        val uri = FileProvider.getUriForFile(context, context.packageName + AUTHORITY_SUFFIX, file)
+    fun shareFile(context: Context, file: File, mimeType: String, chooserTitle: String = "Share"): Result<Unit> = runCatching {
+        require(file.isFile) { "File does not exist: ${file.name}" }
+        val vaultRoot = runCatching { context.noBackupFilesDir.canonicalPath }.getOrNull()
+        val canonical = file.canonicalPath
+        if (vaultRoot != null && (canonical == vaultRoot || canonical.startsWith(vaultRoot + File.separator))) {
+            throw SecurityException("Blocked sharing file inside encrypted vault directory")
+        }
+        val authority = context.packageName + AUTHORITY_SUFFIX
+        val shareableFile = runCatching {
+            FileProvider.getUriForFile(context, authority, file)
+            file
+        }.getOrElse {
+            val staged = exportFile(context, file.name)
+            file.copyTo(staged, overwrite = true)
+            staged
+        }
+        val uri = FileProvider.getUriForFile(context, authority, shareableFile)
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = mimeType
             putExtra(Intent.EXTRA_STREAM, uri)

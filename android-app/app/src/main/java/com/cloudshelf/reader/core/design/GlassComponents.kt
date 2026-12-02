@@ -83,13 +83,7 @@ fun CloudShelfWallpaperHost(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .then(
-                        if (backdrop != null) {
-                            Modifier.recordGlassBackdrop()
-                        } else {
-                            Modifier
-                        }
-                    )
+                    .recordGlassBackdrop()
             ) {
                 when {
                     wp == Wallpaper.Custom && customImg != null -> {

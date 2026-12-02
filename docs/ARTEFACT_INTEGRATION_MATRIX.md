@@ -8,6 +8,8 @@ This matrix audits every feature module in **Artefact** (`https://github.com/Che
 > - **Requires adaptation** — Needs package refactoring, Room persistence wiring, `minSdk 26` fallback gating, or CloudShelf vault integration.
 > - **Requires new implementation** — New CloudShelf bridge/UI/DAO layer connecting Artefact capabilities into CloudShelf's MVVM + Hilt + Room architecture.
 > - **Not technically feasible without additional dependencies** — Requires native Rust/NDK toolchain (`libartefact.so`) or specific hardware/runtime libraries; guarded cleanly with deterministic fallbacks where appropriate.
+>
+> **Verification Stage Note:** Table statuses marked *Implemented* / *Integrated* reflect **Source & UI implementation verified by static analysis**; live `cargo test`, `gradle testDebugUnitTest`, `lintDebug`, native/stub APK assembly, and on-device runtime tests require JDK 17 + Android SDK/NDK + Rust `1.99.0` (run via `.github/workflows/android-ci.yml`).
 
 ## 1. Core CloudShelf Features (Preserved & Protected)
 

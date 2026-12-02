@@ -1,28 +1,16 @@
 {
-  "name": "cloudshelf-companion",
+  "name": "cloudshelf-reader-console",
   "version": "2.0.0",
   "private": true,
   "type": "module",
+  "description": "CloudShelf Native Android & Rust Document Studio workspace inspector and catalogue console",
   "scripts": {
-    "dev": "tsx server.ts",
-    "build": "vite build",
-    "start": "NODE_ENV=production tsx server.ts",
-    "lint": "tsc --noEmit"
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/build-check.mjs",
+    "lint": "node --check server.mjs && node --check scripts/build-check.mjs"
   },
-  "dependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
-    "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "express": "^5.3.0",
-    "lucide-react": "^1.86.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tailwindcss": "^4.3.5",
-    "tsx": "^4.23.15",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+  "engines": {
+    "node": ">=20"
   }
 }

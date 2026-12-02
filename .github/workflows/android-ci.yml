@@ -19,8 +19,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Verify Rust workspace lockfile and vendored crates
+        run: |
+          test -f Cargo.lock
+          for dir in vendor/hayro vendor/lopdf vendor/vello_common vendor/vello_cpu vendor/wordcraft-engine vendor/wordcraft-fonts vendor/deckcraft-fonts vendor/gridcraft-pdf vendor/hayro-interpret; do
+            test -d "$dir" || { echo "Missing vendored crate: $dir"; exit 1; }
+          done
+
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.99.0'
 
       - name: Run Artefact-Mobile Rust Unit Tests
         run: cargo test --locked -p artefact-mobile
@@ -55,6 +64,12 @@ jobs:
       - name: Assemble Debug APK (Kotlin Stub Mode)
         run: gradle assembleDebug -Pcloudshelf.skipRust=true --stacktrace
 
+      - name: Verify Stub Debug APK Artifact
+        run: |
+          apk="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' | head -n 1)"
+          test -s "$apk"
+          unzip -l "$apk" | grep -q "classes.*\.dex"
+
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -81,15 +96,16 @@ jobs:
       - name: Setup Android SDK & NDK
         uses: android-actions/setup-android@v3
 
+      - name: Install Rust 1.99.0 + Android targets
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.99.0'
+          targets: aarch64-linux-android,x86_64-linux-android
+
       - name: Install NDK r27 & cargo-ndk
         run: |
           sdkmanager "ndk;27.2.12479018"
           cargo install cargo-ndk --locked
-
-      - name: Install Rust Android targets
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-linux-android,x86_64-linux-android
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -98,6 +114,16 @@ jobs:
 
       - name: Assemble Full Native Debug APK (with libartefact.so + UniFFI + OCR models)
         run: gradle assembleDebug --stacktrace
+
+      - name: Verify Native APK Payload (JNI libs + OCR models + Fonts)
+        run: |
+          apk="$(find app/build/outputs/apk/debug -maxdepth 1 -name '*.apk' | head -n 1)"
+          test -s "$apk"
+          unzip -l "$apk" | grep -q "lib/arm64-v8a/libartefact.so"
+          unzip -l "$apk" | grep -q "lib/x86_64/libartefact.so"
+          unzip -l "$apk" | grep -q "assets/models/text-detection.rten"
+          unzip -l "$apk" | grep -q "assets/models/text-recognition.rten"
+          unzip -l "$apk" | grep -q "assets/fonts/DancingScript.ttf"
 
       - name: Upload Full Native APK Artifact
         uses: actions/upload-artifact@v4

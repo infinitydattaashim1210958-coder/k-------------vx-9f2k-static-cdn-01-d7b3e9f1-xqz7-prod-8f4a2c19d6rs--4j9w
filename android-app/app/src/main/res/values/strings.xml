@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">CloudShelf</string>
+    <string name="quick_preview_label">CloudShelf Quick Preview</string>
+    <string name="widget_notes_label">CloudShelf Notes</string>
+    <string name="widget_notes_desc">Pinned and recent notes at a glance.</string>
+    <string name="widget_thought_label">Thought of the Day</string>
+    <string name="widget_thought_desc">Daily reading &amp; productivity reflection.</string>
+    <string name="widget_todo_label">CloudShelf Tasks</string>
+    <string name="widget_todo_desc">Interactive to-do checklist right on your home screen.</string>
+    <string name="widget_recent_label">Recent Documents</string>
+    <string name="widget_recent_desc">Jump back into recently opened PDFs and Office docs.</string>
 </resources>

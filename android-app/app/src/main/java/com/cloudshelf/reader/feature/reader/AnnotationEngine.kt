@@ -35,6 +35,7 @@ object AnnotationEngine {
             is AnnotationPayload.TextItem -> AnnotationType.TEXT_BOX
             is AnnotationPayload.PopupNoteItem -> AnnotationType.COMMENT
             is AnnotationPayload.StampItem -> AnnotationType.SHAPE
+            is AnnotationPayload.ImageStampItem -> AnnotationType.SHAPE
         }
         return AnnotationItem(
             id = rendered.id,
@@ -46,6 +47,7 @@ object AnnotationEngine {
                 is AnnotationPayload.TextItem -> p.text
                 is AnnotationPayload.PopupNoteItem -> p.text
                 is AnnotationPayload.StampItem -> p.label
+                is AnnotationPayload.ImageStampItem -> p.imagePath.substringAfterLast('/')
                 else -> null
             },
             updatedAtEpochMs = rendered.updatedAtEpochMs
@@ -118,6 +120,12 @@ object AnnotationEngine {
                 right = (payload.anchor.x + 0.18f).coerceIn(0f, 1f),
                 bottom = (payload.anchor.y + 0.06f).coerceIn(0f, 1f)
             )
+            is AnnotationPayload.ImageStampItem -> NormRect(
+                left = payload.topLeft.x,
+                top = payload.topLeft.y,
+                right = (payload.topLeft.x + payload.widthNorm).coerceIn(0f, 1f),
+                bottom = (payload.topLeft.y + payload.heightNorm).coerceIn(0f, 1f)
+            )
         }
     }
 
@@ -161,6 +169,7 @@ object AnnotationEngine {
             is AnnotationPayload.TextItem -> payload.copy(topLeft = shift(payload.topLeft))
             is AnnotationPayload.PopupNoteItem -> payload.copy(anchor = shift(payload.anchor))
             is AnnotationPayload.StampItem -> payload.copy(anchor = shift(payload.anchor))
+            is AnnotationPayload.ImageStampItem -> payload.copy(topLeft = shift(payload.topLeft))
         }
     }
 

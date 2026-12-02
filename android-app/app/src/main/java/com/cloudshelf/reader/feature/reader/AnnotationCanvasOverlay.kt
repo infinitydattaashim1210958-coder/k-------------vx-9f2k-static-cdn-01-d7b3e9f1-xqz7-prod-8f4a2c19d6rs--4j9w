@@ -1,5 +1,7 @@
 package com.cloudshelf.reader.feature.reader
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Paint
 import android.text.Layout
 import android.text.StaticLayout
@@ -22,16 +24,20 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import com.cloudshelf.reader.domain.model.AnnotationPayload
 import com.cloudshelf.reader.domain.model.AnnotationTool
 import com.cloudshelf.reader.domain.model.NormalizedPoint
 import com.cloudshelf.reader.domain.model.RenderedAnnotation
+import kotlin.math.roundToInt
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.max
@@ -56,11 +62,23 @@ fun AnnotationCanvasOverlay(
     onMoveAnnotation: (id: String, dxNorm: Float, dyNorm: Float) -> Unit,
     onEraseAt: (NormalizedPoint) -> Unit,
     onRequestTextInput: (NormalizedPoint, isPopupNote: Boolean) -> Unit,
+    onRequestImageInput: ((NormalizedPoint) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     var activeStrokePoints by remember { mutableStateOf<List<NormalizedPoint>>(emptyList()) }
     var shapeStart by remember { mutableStateOf<NormalizedPoint?>(null) }
     var shapeEnd by remember { mutableStateOf<NormalizedPoint?>(null) }
+
+    val imagePaths = remember(annotations) {
+        annotations.mapNotNull { (it.payload as? AnnotationPayload.ImageStampItem)?.imagePath }.distinct()
+    }
+    val decodedImages = remember(imagePaths) {
+        buildMap<String, Bitmap> {
+            imagePaths.forEach { path ->
+                runCatching { BitmapFactory.decodeFile(path) }.getOrNull()?.let { put(path, it) }
+            }
+        }
+    }
 
     val overlayModifier = modifier
         .fillMaxSize()
@@ -83,6 +101,7 @@ fun AnnotationCanvasOverlay(
                     AnnotationTool.ERASER -> onEraseAt(norm)
                     AnnotationTool.TEXT_BOX -> onRequestTextInput(norm, false)
                     AnnotationTool.POPUP_NOTE -> onRequestTextInput(norm, true)
+                    AnnotationTool.IMAGE_STAMP -> onRequestImageInput?.invoke(norm)
                     AnnotationTool.STAMP -> onCreateAnnotation(
                         AnnotationPayload.StampItem(
                             anchor = norm,
@@ -98,7 +117,8 @@ fun AnnotationCanvasOverlay(
             if (activeTool == AnnotationTool.NONE ||
                 activeTool == AnnotationTool.TEXT_BOX ||
                 activeTool == AnnotationTool.POPUP_NOTE ||
-                activeTool == AnnotationTool.STAMP
+                activeTool == AnnotationTool.STAMP ||
+                activeTool == AnnotationTool.IMAGE_STAMP
             ) return@pointerInput
 
             detectDragGestures(
@@ -232,7 +252,11 @@ fun AnnotationCanvasOverlay(
 
     Canvas(modifier = overlayModifier) {
         annotations.forEach { item ->
-            drawAnnotationPayload(item.payload, isSelected = item.id == selectedAnnotationId)
+            drawAnnotationPayload(
+                payload = item.payload,
+                isSelected = item.id == selectedAnnotationId,
+                decodedImages = decodedImages
+            )
         }
 
         if (activeStrokePoints.size >= 2) {
@@ -248,7 +272,8 @@ fun AnnotationCanvasOverlay(
                     alpha = effectiveAlpha,
                     tool = activeTool
                 ),
-                isSelected = false
+                isSelected = false,
+                decodedImages = decodedImages
             )
         }
 
@@ -266,13 +291,18 @@ fun AnnotationCanvasOverlay(
                     strokeWidth = activeStrokeWidth,
                     alpha = if (isHighlight) 0.35f else activeAlpha
                 ),
-                isSelected = false
+                isSelected = false,
+                decodedImages = decodedImages
             )
         }
     }
 }
 
-private fun DrawScope.drawAnnotationPayload(payload: AnnotationPayload, isSelected: Boolean) {
+private fun DrawScope.drawAnnotationPayload(
+    payload: AnnotationPayload,
+    isSelected: Boolean,
+    decodedImages: Map<String, Bitmap> = emptyMap(),
+) {
     when (payload) {
         is AnnotationPayload.FreehandStroke -> {
             if (payload.points.size < 2) return
@@ -499,6 +529,27 @@ private fun DrawScope.drawAnnotationPayload(payload: AnnotationPayload, isSelect
                 top + h * 0.68f,
                 paint
             )
+        }
+
+        is AnnotationPayload.ImageStampItem -> {
+            val left = (payload.topLeft.x * size.width).roundToInt()
+            val top = (payload.topLeft.y * size.height).roundToInt()
+            val w = (payload.widthNorm * size.width).roundToInt().coerceAtLeast(24)
+            val h = (payload.heightNorm * size.height).roundToInt().coerceAtLeast(24)
+            val bmp = decodedImages[payload.imagePath]
+            if (bmp != null) {
+                drawImage(
+                    image = bmp.asImageBitmap(),
+                    dstOffset = IntOffset(left, top),
+                    dstSize = IntSize(w, h)
+                )
+            } else {
+                drawRect(
+                    color = Color(0xFF64748B).copy(alpha = 0.25f),
+                    topLeft = Offset(left.toFloat(), top.toFloat()),
+                    size = Size(w.toFloat(), h.toFloat())
+                )
+            }
         }
     }
 

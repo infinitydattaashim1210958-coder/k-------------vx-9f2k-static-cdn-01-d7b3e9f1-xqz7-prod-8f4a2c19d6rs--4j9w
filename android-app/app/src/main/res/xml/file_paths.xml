@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
-    <!-- Only explicit user-initiated exports can ever be shared via FileProvider -->
+    <!-- User-initiated exports and staged local files shared via FileProvider -->
     <cache-path name="user_exports" path="exports/" />
+    <files-path name="staged_docs" path="staged_docs/" />
+    <files-path name="voice_memos" path="voice_memos/" />
+    <files-path name="signatures" path="signatures/" />
+    <files-path name="digital_ids" path="digital_ids/" />
 </paths>

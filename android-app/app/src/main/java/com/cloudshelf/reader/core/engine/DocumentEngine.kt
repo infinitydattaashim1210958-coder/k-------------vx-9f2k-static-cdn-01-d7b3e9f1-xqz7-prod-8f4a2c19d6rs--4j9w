@@ -25,7 +25,8 @@ data class DocumentCapabilities(
     val supportsExport: Boolean,
     val supportsPageOperations: Boolean,
     val supportsRotation: Boolean,
-    val supportsTts: Boolean
+    val supportsTts: Boolean,
+    val supportsOcr: Boolean = false,
 )
 
 data class DocumentPageInfo(

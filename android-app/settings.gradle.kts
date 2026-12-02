@@ -14,3 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "CloudShelf"
 include(":app")
+include(":backdrop")
+

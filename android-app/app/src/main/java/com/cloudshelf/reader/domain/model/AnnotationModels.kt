@@ -97,6 +97,7 @@ enum class AnnotationTool {
     TEXT_BOX,
     POPUP_NOTE,
     STAMP,
+    IMAGE_STAMP,
     ERASER
 }
 
@@ -145,6 +146,14 @@ sealed class AnnotationPayload {
         val anchor: NormalizedPoint,
         val label: String,
         val color: Long = 0xFFDC2626
+    ) : AnnotationPayload()
+
+    @Serializable
+    data class ImageStampItem(
+        val topLeft: NormalizedPoint,
+        val widthNorm: Float = 0.28f,
+        val heightNorm: Float = 0.14f,
+        val imagePath: String
     ) : AnnotationPayload()
 }
 

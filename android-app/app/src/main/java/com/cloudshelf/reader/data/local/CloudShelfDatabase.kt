@@ -133,14 +133,21 @@ interface UserActivityDao {
         BookmarkEntity::class,
         AnnotationEntity::class,
         OfflineBookEntity::class,
-        ReaderPreferenceEntity::class
+        ReaderPreferenceEntity::class,
+        NoteFolderEntity::class,
+        NoteEntity::class,
+        TodoListEntity::class,
+        TodoItemEntity::class,
+        RecentLocalDocEntity::class,
+        DigitalIdEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class CloudShelfDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
     abstract fun userActivityDao(): UserActivityDao
+    abstract fun productivityDao(): ProductivityDao
 
     companion object {
         val MIGRATION_1_2 = object : Migration(1, 2) {
@@ -157,6 +164,109 @@ abstract class CloudShelfDatabase : RoomDatabase() {
                         `speechRate` REAL NOT NULL,
                         `updatedAtEpochMs` INTEGER NOT NULL,
                         PRIMARY KEY(`scopeKey`)
+                    )
+                    """.trimIndent()
+                )
+            }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `note_folders` (
+                        `id` TEXT NOT NULL,
+                        `name` TEXT NOT NULL,
+                        `colorHex` INTEGER NOT NULL,
+                        `createdAtEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `notes` (
+                        `id` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `contentMarkdown` TEXT NOT NULL,
+                        `folderId` TEXT,
+                        `kind` TEXT NOT NULL,
+                        `pinned` INTEGER NOT NULL,
+                        `attachmentPathsJson` TEXT NOT NULL,
+                        `voiceMemoPath` TEXT,
+                        `voiceDurationMs` INTEGER NOT NULL,
+                        `mindMapJson` TEXT,
+                        `createdAtEpochMs` INTEGER NOT NULL,
+                        `updatedAtEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_notes_folderId` ON `notes` (`folderId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_notes_updatedAtEpochMs` ON `notes` (`updatedAtEpochMs`)")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `todo_lists` (
+                        `id` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `kind` TEXT NOT NULL,
+                        `sortOrder` INTEGER NOT NULL,
+                        `createdAtEpochMs` INTEGER NOT NULL,
+                        `updatedAtEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `todo_items` (
+                        `id` TEXT NOT NULL,
+                        `listId` TEXT NOT NULL,
+                        `title` TEXT NOT NULL,
+                        `note` TEXT,
+                        `quantity` TEXT,
+                        `completed` INTEGER NOT NULL,
+                        `priority` INTEGER NOT NULL,
+                        `dueAtEpochMs` INTEGER,
+                        `sortOrder` INTEGER NOT NULL,
+                        `updatedAtEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_todo_items_listId` ON `todo_items` (`listId`)")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `recent_local_docs` (
+                        `uriKey` TEXT NOT NULL,
+                        `displayName` TEXT NOT NULL,
+                        `localPath` TEXT NOT NULL,
+                        `mimeType` TEXT NOT NULL,
+                        `docKind` TEXT NOT NULL,
+                        `fileSize` INTEGER NOT NULL,
+                        `lastPage` INTEGER NOT NULL,
+                        `totalPages` INTEGER NOT NULL,
+                        `lastOpenedEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`uriKey`)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_recent_local_docs_lastOpenedEpochMs` ON `recent_local_docs` (`lastOpenedEpochMs`)")
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `digital_ids` (
+                        `id` TEXT NOT NULL,
+                        `displayName` TEXT NOT NULL,
+                        `issuer` TEXT NOT NULL,
+                        `email` TEXT,
+                        `sha256Fingerprint` TEXT NOT NULL,
+                        `validFromEpochSec` INTEGER NOT NULL,
+                        `validToEpochSec` INTEGER NOT NULL,
+                        `selfSigned` INTEGER NOT NULL,
+                        `pkcs12Path` TEXT NOT NULL,
+                        `isTrusted` INTEGER NOT NULL,
+                        `createdAtEpochMs` INTEGER NOT NULL,
+                        PRIMARY KEY(`id`)
                     )
                     """.trimIndent()
                 )

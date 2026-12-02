@@ -5,6 +5,7 @@ import com.cloudshelf.reader.core.engine.DocumentFormat
 import com.cloudshelf.reader.core.engine.DocumentMetadata
 import com.cloudshelf.reader.core.engine.DocumentOutlineNode
 import com.cloudshelf.reader.core.engine.TextSearchMatch
+import com.cloudshelf.reader.core.rustbridge.gen.WidgetInfo
 
 enum class ReaderLayoutMode {
     SINGLE_PAGE,
@@ -105,7 +106,17 @@ data class ReaderControllerState(
     val outline: List<DocumentOutlineNode> = emptyList(),
     val searchQuery: String = "",
     val searchMatches: List<TextSearchMatch> = emptyList(),
-    val activeSearchIndex: Int = -1
+    val activeSearchIndex: Int = -1,
+    val isReadingMode: Boolean = false,
+    val readingModeText: String = "",
+    val readingModeFontSizeSp: Float = 17f,
+    val formWidgets: List<WidgetInfo> = emptyList(),
+    val ocrRunning: Boolean = false,
+    val statusBanner: String? = null,
+    val selectedText: String? = null,
+    val selectedTextRects: List<FloatArray> = emptyList(),
+    val workingFilePath: String? = null,
+    val isLocalDocument: Boolean = false
 )
 
 object ReaderPageRestoration {

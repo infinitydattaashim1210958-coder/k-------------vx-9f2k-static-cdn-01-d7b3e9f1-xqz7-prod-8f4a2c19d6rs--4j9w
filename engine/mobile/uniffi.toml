@@ -1,0 +1,5 @@
+# UniFFI bindings of the `artefact` library (libartefact.so) for CloudShelf.
+
+[bindings.kotlin]
+package_name = "com.cloudshelf.reader.core.rustbridge.gen"
+cdylib_name = "artefact"

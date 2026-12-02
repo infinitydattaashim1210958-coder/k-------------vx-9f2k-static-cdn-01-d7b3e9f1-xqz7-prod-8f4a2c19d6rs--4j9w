@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.playwright-cli/
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/backdrop/build/
+android-app/local.properties
+engine/target/

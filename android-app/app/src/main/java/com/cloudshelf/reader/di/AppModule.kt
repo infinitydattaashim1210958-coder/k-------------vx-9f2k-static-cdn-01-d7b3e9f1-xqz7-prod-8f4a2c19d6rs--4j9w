@@ -14,6 +14,7 @@ import com.cloudshelf.reader.core.security.ChunkedPdfCryptoEngine
 import com.cloudshelf.reader.core.security.MasterKeyWrapper
 import com.cloudshelf.reader.data.local.CloudShelfDatabase
 import com.cloudshelf.reader.data.local.LibraryDao
+import com.cloudshelf.reader.data.local.ProductivityDao
 import com.cloudshelf.reader.data.local.UserActivityDao
 import com.cloudshelf.reader.data.remote.CatalogueValidator
 import com.cloudshelf.reader.data.repository.LibraryRepositoryImpl
@@ -58,7 +59,7 @@ object AppModule {
             CloudShelfDatabase::class.java,
             "cloudshelf_db"
         )
-            .addMigrations(CloudShelfDatabase.MIGRATION_1_2)
+            .addMigrations(CloudShelfDatabase.MIGRATION_1_2, CloudShelfDatabase.MIGRATION_2_3)
             .build()
     }
 
@@ -67,6 +68,9 @@ object AppModule {
 
     @Provides
     fun provideUserActivityDao(db: CloudShelfDatabase): UserActivityDao = db.userActivityDao()
+
+    @Provides
+    fun provideProductivityDao(db: CloudShelfDatabase): ProductivityDao = db.productivityDao()
 
     @Provides
     @Singleton
@@ -84,9 +88,12 @@ object AppModule {
         WorkManager.getInstance(context)
 
     @Provides
-    fun provideDocumentEngineRegistry(@ApplicationContext context: Context): DocumentEngineRegistry {
+    fun provideDocumentEngineRegistry(
+        @ApplicationContext context: Context,
+        nativeBridge: com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge,
+    ): DocumentEngineRegistry {
         return DocumentEngineRegistry(
-            pdfFactory = { PdfDocumentEngine() },
+            pdfFactory = { PdfDocumentEngine(nativeBridge, context.cacheDir) },
             epubFactory = { EpubDocumentEngine(context) },
             comicFactory = { ComicDocumentEngine(context) },
             markdownFactory = { MarkdownDocumentEngine() },

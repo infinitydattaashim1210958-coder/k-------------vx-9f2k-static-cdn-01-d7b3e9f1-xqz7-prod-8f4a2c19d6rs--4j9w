@@ -282,6 +282,7 @@ class PdfPageOrganizerViewModel @Inject constructor(
             _state.value = _state.value.copy(isBusy = true)
             val out = DocumentUriHelper.exportFile(context, "${file.nameWithoutExtension}_cropped.pdf")
             PdfDocumentTools.cropPages(
+                bridge = bridge,
                 inputFile = file,
                 pagesZeroBased = targetIndices,
                 leftMarginFrac = marginFrac,

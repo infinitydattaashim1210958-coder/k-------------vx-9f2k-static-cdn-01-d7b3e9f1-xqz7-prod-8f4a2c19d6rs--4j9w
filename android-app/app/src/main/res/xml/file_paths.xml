@@ -2,6 +2,7 @@
 <paths>
     <!-- User-initiated exports and staged local files shared via FileProvider -->
     <cache-path name="user_exports" path="exports/" />
+    <cache-path name="camera_scans" path="scans/" />
     <files-path name="staged_docs" path="staged_docs/" />
     <files-path name="voice_memos" path="voice_memos/" />
     <files-path name="signatures" path="signatures/" />

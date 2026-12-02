@@ -1,0 +1,26 @@
+﻿2026-12-02T10:36:15.3950080Z ##[group]Run cargo test --locked -p artefact-mobile
+2026-12-02T10:36:15.3950520Z [36;1mcargo test --locked -p artefact-mobile[0m
+2026-12-02T10:36:15.3964617Z shell: /usr/bin/bash -e {0}
+2026-12-02T10:36:15.3964985Z env:
+2026-12-02T10:36:15.3965243Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3965611Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3965897Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3966218Z ##[endgroup]
+2026-12-02T10:36:15.4123515Z [1m[91merror[0m: failed to load manifest for workspace member `/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/engine/crates/a11y`
+2026-12-02T10:36:15.4125861Z referenced by workspace at `/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/engine/Cargo.toml`
+2026-12-02T10:36:15.4126922Z 
+2026-12-02T10:36:15.4127062Z Caused by:
+2026-12-02T10:36:15.4127690Z   failed to load manifest for dependency `pdfcraft-content`
+2026-12-02T10:36:15.4127984Z 
+2026-12-02T10:36:15.4128095Z Caused by:
+2026-12-02T10:36:15.4128493Z   failed to load manifest for dependency `pdfcraft-cos`
+2026-12-02T10:36:15.4128764Z 
+2026-12-02T10:36:15.4128948Z Caused by:
+2026-12-02T10:36:15.4129552Z   failed to load manifest for dependency `pdfcraft-crypt`
+2026-12-02T10:36:15.4129857Z 
+2026-12-02T10:36:15.4130018Z Caused by:
+2026-12-02T10:36:15.4130911Z   failed to read `/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/engine/crates/crypt/Cargo.toml`
+2026-12-02T10:36:15.4131582Z 
+2026-12-02T10:36:15.4131683Z Caused by:
+2026-12-02T10:36:15.4131937Z   No such file or directory (os error 2)
+2026-12-02T10:36:15.4139833Z ##[error]Process completed with exit code 101.

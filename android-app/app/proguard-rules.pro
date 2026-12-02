@@ -8,6 +8,8 @@
 -keep class com.sun.jna.** { *; }
 -keep class * implements com.sun.jna.Library { *; }
 -keep class * implements com.sun.jna.Structure { *; }
--keep class uniffi.artefact.** { *; }
+-keep class com.cloudshelf.reader.core.rustbridge.** { *; }
+-keep class com.cloudshelf.reader.core.rustbridge.gen.** { *; }
+-keep class uniffi.** { *; }
 -dontwarn java.awt.**
 -dontwarn com.sun.jna.**

@@ -1,0 +1,189 @@
+﻿2026-12-02T10:36:06.4554875Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-02T10:36:06.4556132Z with:
+2026-12-02T10:36:06.4557015Z   toolchain: stable
+2026-12-02T10:36:06.4558015Z ##[endgroup]
+2026-12-02T10:36:06.4645027Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-02T10:36:06.4721393Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-02T10:36:06.4722725Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-02T10:36:06.4724983Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-02T10:36:06.4726950Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-02T10:36:06.4728142Z [36;1m  exit 1[0m
+2026-12-02T10:36:06.4729369Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-02T10:36:06.4730875Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-02T10:36:06.4732671Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4734843Z [36;1m  else[0m
+2026-12-02T10:36:06.4736333Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4738047Z [36;1m  fi[0m
+2026-12-02T10:36:06.4739230Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-02T10:36:06.4741085Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4742731Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-02T10:36:06.4744617Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4746419Z [36;1melse[0m
+2026-12-02T10:36:06.4747296Z [36;1m  delimiter=EOF[0m
+2026-12-02T10:36:06.4748506Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-02T10:36:06.4750353Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4751936Z [36;1mfi[0m
+2026-12-02T10:36:06.4780177Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.4781464Z env:
+2026-12-02T10:36:06.4782339Z   toolchain: stable
+2026-12-02T10:36:06.4783212Z ##[endgroup]
+2026-12-02T10:36:06.4890588Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=24]
+2026-12-02T10:36:06.4898933Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-02T10:36:06.4949887Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-02T10:36:06.4951532Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-02T10:36:06.4971803Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.4973089Z ##[endgroup]
+2026-12-02T10:36:06.5034164Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=13]
+2026-12-02T10:36:06.5042725Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-02T10:36:06.5093097Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-02T10:36:06.5094696Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-02T10:36:06.5097192Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-02T10:36:06.5099730Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-02T10:36:06.5100851Z [36;1mfi[0m
+2026-12-02T10:36:06.5119589Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.5120936Z env:
+2026-12-02T10:36:06.5121767Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:06.5123150Z ##[endgroup]
+2026-12-02T10:36:06.5182039Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=13]
+2026-12-02T10:36:06.5188878Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-02T10:36:06.5203057Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T10:36:06.5220491Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-02T10:36:06.5261763Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-02T10:36:06.5264839Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-02T10:36:06.5266658Z [36;1mflags=()[0m
+2026-12-02T10:36:06.5267907Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-02T10:36:06.5269741Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-02T10:36:06.5271928Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-02T10:36:06.5273454Z [36;1mlog=$(mktemp)[0m
+2026-12-02T10:36:06.5274672Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-02T10:36:06.5275764Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-02T10:36:06.5277666Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-02T10:36:06.5279705Z [36;1m    break[0m
+2026-12-02T10:36:06.5280609Z [36;1m  else[0m
+2026-12-02T10:36:06.5281493Z [36;1m    status=$?[0m
+2026-12-02T10:36:06.5282392Z [36;1m  fi[0m
+2026-12-02T10:36:06.5283483Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-02T10:36:06.5285600Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-02T10:36:06.5287223Z [36;1m    exit "$status"[0m
+2026-12-02T10:36:06.5288150Z [36;1m  fi[0m
+2026-12-02T10:36:06.5289441Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-02T10:36:06.5290989Z [36;1m  sleep 30[0m
+2026-12-02T10:36:06.5291834Z [36;1mdone[0m
+2026-12-02T10:36:06.5311861Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.5313043Z env:
+2026-12-02T10:36:06.5313868Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:06.5315185Z   toolchain: stable
+2026-12-02T10:36:06.5316043Z   targets: 
+2026-12-02T10:36:06.5316863Z   components: 
+2026-12-02T10:36:06.5317818Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-02T10:36:06.5319613Z ##[endgroup]
+2026-12-02T10:36:06.7358190Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-02T10:36:06.9072465Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-02T10:36:06.9185627Z info: removing previous version of component rustfmt
+2026-12-02T10:36:06.9203703Z info: removing previous version of component clippy
+2026-12-02T10:36:06.9212622Z info: removing previous version of component cargo
+2026-12-02T10:36:06.9242863Z info: removing previous version of component rust-std
+2026-12-02T10:36:06.9269272Z info: removing previous version of component rustc
+2026-12-02T10:36:06.9300215Z info: downloading 5 components
+2026-12-02T10:36:15.2587285Z 
+2026-12-02T10:36:15.2647116Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.0 (0ef1bc386 2026-11-09))
+2026-12-02T10:36:15.2647941Z 
+2026-12-02T10:36:15.2760897Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8753]
+2026-12-02T10:36:15.2767928Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-02T10:36:15.2785953Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-02T10:36:15.2786397Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-02T10:36:15.2805422Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.2805776Z env:
+2026-12-02T10:36:15.2806107Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.2806417Z   toolchain: stable
+2026-12-02T10:36:15.2806836Z ##[endgroup]
+2026-12-02T10:36:15.2879646Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-02T10:36:15.2889055Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-02T10:36:15.2889355Z 
+2026-12-02T10:36:15.2940750Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-02T10:36:15.2941130Z 
+2026-12-02T10:36:15.2953687Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=18]
+2026-12-02T10:36:15.2957402Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-02T10:36:15.2974071Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-02T10:36:15.2975172Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-02T10:36:15.2975785Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-02T10:36:15.2976287Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:15.2991034Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.2991444Z env:
+2026-12-02T10:36:15.2991738Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.2992026Z   toolchain: stable
+2026-12-02T10:36:15.2992369Z ##[endgroup]
+2026-12-02T10:36:15.3228211Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=27]
+2026-12-02T10:36:15.3230689Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-02T10:36:15.3247408Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-02T10:36:15.3247824Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-02T10:36:15.3248200Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3248536Z [36;1mfi[0m
+2026-12-02T10:36:15.3262944Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3263327Z env:
+2026-12-02T10:36:15.3263670Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3263974Z ##[endgroup]
+2026-12-02T10:36:15.3300247Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=6]
+2026-12-02T10:36:15.3302509Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-02T10:36:15.3318474Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-02T10:36:15.3318896Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-02T10:36:15.3319255Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3319630Z [36;1mfi[0m
+2026-12-02T10:36:15.3333973Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3334871Z env:
+2026-12-02T10:36:15.3335160Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3335572Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3335987Z ##[endgroup]
+2026-12-02T10:36:15.3371462Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=6]
+2026-12-02T10:36:15.3375012Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-02T10:36:15.3392823Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-02T10:36:15.3393400Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-02T10:36:15.3394123Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-02T10:36:15.3394996Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-02T10:36:15.3395550Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-02T10:36:15.3396091Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3396603Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-02T10:36:15.3397206Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-02T10:36:15.3397686Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3398055Z [36;1m  fi[0m
+2026-12-02T10:36:15.3398345Z [36;1mfi[0m
+2026-12-02T10:36:15.3411961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3412374Z env:
+2026-12-02T10:36:15.3412661Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3413002Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3413320Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3413595Z   toolchain: stable
+2026-12-02T10:36:15.3413856Z ##[endgroup]
+2026-12-02T10:36:15.3609349Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=23]
+2026-12-02T10:36:15.3612505Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-02T10:36:15.3628442Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-02T10:36:15.3629097Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-02T10:36:15.3629696Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-02T10:36:15.3630188Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3630523Z [36;1mfi[0m
+2026-12-02T10:36:15.3643921Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3644464Z env:
+2026-12-02T10:36:15.3644791Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3645150Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3645430Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3645699Z   toolchain: stable
+2026-12-02T10:36:15.3645988Z ##[endgroup]
+2026-12-02T10:36:15.3759893Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=14]
+2026-12-02T10:36:15.3763974Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-02T10:36:15.3779769Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-02T10:36:15.3780176Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-02T10:36:15.3793835Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3794216Z env:
+2026-12-02T10:36:15.3794709Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3795029Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3795335Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3795631Z   toolchain: stable
+2026-12-02T10:36:15.3795898Z ##[endgroup]
+2026-12-02T10:36:15.3895011Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-02T10:36:15.3895486Z binary: rustc
+2026-12-02T10:36:15.3896210Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-02T10:36:15.3896724Z commit-date: 2026-11-25
+2026-12-02T10:36:15.3897033Z host: x86_64-unknown-linux-gnu
+2026-12-02T10:36:15.3897471Z release: 1.100.1
+2026-12-02T10:36:15.3897846Z LLVM version: 23.1.5
+2026-12-02T10:36:15.3906651Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=14]

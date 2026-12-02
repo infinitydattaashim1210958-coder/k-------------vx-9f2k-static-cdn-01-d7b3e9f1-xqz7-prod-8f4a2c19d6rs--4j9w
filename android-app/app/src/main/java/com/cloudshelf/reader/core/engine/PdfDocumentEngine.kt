@@ -7,8 +7,10 @@ import android.graphics.Matrix
 import android.graphics.pdf.PdfRenderer
 import android.os.ParcelFileDescriptor
 import com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge
+import com.cloudshelf.reader.core.rustbridge.gen.AttachmentInfo
 import com.cloudshelf.reader.core.rustbridge.gen.CommentInfo
 import com.cloudshelf.reader.core.rustbridge.gen.DocumentInfo
+import com.cloudshelf.reader.core.rustbridge.gen.MobileException
 import com.cloudshelf.reader.core.rustbridge.gen.OutlineEntry
 import com.cloudshelf.reader.core.rustbridge.gen.ReadingBlock
 import com.cloudshelf.reader.core.rustbridge.gen.TextRange
@@ -84,6 +86,10 @@ class PdfDocumentEngine(
         get() = nativeDocInfo?.pages?.size ?: renderer?.pageCount ?: 0
 
     override suspend fun open(descriptor: ParcelFileDescriptor, titleHint: String) {
+        open(descriptor, titleHint, password = null)
+    }
+
+    suspend fun open(descriptor: ParcelFileDescriptor, titleHint: String, password: String?) {
         withContext(Dispatchers.IO) {
             renderMutex.withLock {
                 closeLocked()
@@ -101,7 +107,7 @@ class PdfDocumentEngine(
                     }.getOrDefault(false)
                     if (copied) {
                         val openRes = nativeBridge.command { session ->
-                            session.open(tempFile.absolutePath, null)
+                            session.open(tempFile.absolutePath, password)
                         }
                         openRes.onSuccess { info ->
                             nativeDocInfo = info
@@ -109,14 +115,21 @@ class PdfDocumentEngine(
                             stagedFile = tempFile
                             ownsStagedFile = true
                             openedNative = true
-                        }.onFailure {
+                        }.onFailure { err ->
                             tempFile.delete()
+                            if (err is MobileException.NeedsPassword || err is MobileException.WrongPassword) {
+                                throw err
+                            }
                         }
                     }
                 }
 
                 if (!openedNative) {
-                    renderer = PdfRenderer(descriptor)
+                    try {
+                        renderer = PdfRenderer(descriptor)
+                    } catch (sec: SecurityException) {
+                        throw MobileException.NeedsPassword()
+                    }
                 }
             }
         }
@@ -391,6 +404,69 @@ class PdfDocumentEngine(
         return bridge.command { it.comments(docId) }.getOrDefault(emptyList())
     }
 
+    suspend fun getAttachments(): List<AttachmentInfo> {
+        val docId = nativeDocId ?: return emptyList()
+        val bridge = nativeBridge ?: return emptyList()
+        return bridge.command { it.attachments(docId) }.getOrDefault(emptyList())
+    }
+
+    suspend fun saveAttachmentToFile(index: Int, destFile: File): Result<File> = withContext(Dispatchers.IO) {
+        val docId = nativeDocId ?: return@withContext Result.failure(IllegalStateException("Native PDF engine not active"))
+        val bridge = nativeBridge ?: return@withContext Result.failure(IllegalStateException("Native bridge unavailable"))
+        destFile.parentFile?.mkdirs()
+        bridge.command { it.saveAttachment(docId, index.toUInt(), destFile.absolutePath) }.map { destFile }
+    }
+
+    suspend fun getDocInfoJson(): Result<JSONObject> {
+        val docId = nativeDocId ?: return Result.failure(IllegalStateException("Native PDF engine not active"))
+        val bridge = nativeBridge ?: return Result.failure(IllegalStateException("Native bridge unavailable"))
+        return bridge.tool("doc_info", mapOf("doc" to docId))
+    }
+
+    suspend fun setLayerVisibility(layerOneBased: Int, visible: Boolean): Result<JSONObject> {
+        val docId = nativeDocId ?: return Result.failure(IllegalStateException("Native PDF engine not active"))
+        val bridge = nativeBridge ?: return Result.failure(IllegalStateException("Native bridge unavailable"))
+        return bridge.tool("layer_set", mapOf("doc" to docId, "layer" to layerOneBased, "visible" to visible))
+            .onSuccess { refreshNativeInfo() }
+    }
+
+    suspend fun setReadingColors(mode: String, textHex: String? = null, bgHex: String? = null): Result<JSONObject> {
+        val docId = nativeDocId ?: return Result.failure(IllegalStateException("Native PDF engine not active"))
+        val bridge = nativeBridge ?: return Result.failure(IllegalStateException("Native bridge unavailable"))
+        val args = buildMap<String, Any?> {
+            put("doc", docId)
+            put("mode", mode)
+            if (mode == "custom") {
+                if (!textHex.isNullOrBlank()) put("text", textHex)
+                if (!bgHex.isNullOrBlank()) put("background", bgHex)
+            }
+        }
+        return bridge.tool("view_reading_colors", args).onSuccess { bitmapCache.clear() }
+    }
+
+    suspend fun setCommentsHidden(hidden: Boolean): Result<JSONObject> {
+        val docId = nativeDocId ?: return Result.failure(IllegalStateException("Native PDF engine not active"))
+        val bridge = nativeBridge ?: return Result.failure(IllegalStateException("Native bridge unavailable"))
+        return bridge.tool("comments_hide", mapOf("doc" to docId, "hidden" to hidden))
+            .onSuccess { refreshNativeInfo() }
+    }
+
+    suspend fun getGlyphRectNorm(pageIndex: Int, glyphIndex: UInt): FloatArray? {
+        val docId = nativeDocId ?: return null
+        val bridge = nativeBridge ?: return null
+        val page = nativeDocInfo?.pages?.getOrNull(pageIndex) ?: return null
+        val rect = bridge.command { it.glyphRect(docId, pageIndex.toUInt(), glyphIndex) }.getOrNull() ?: return null
+        if (rect.size < 4) return null
+        val pw = page.width.coerceAtLeast(1f)
+        val ph = page.height.coerceAtLeast(1f)
+        return floatArrayOf(
+            (rect[0] / pw).coerceIn(0f, 1f),
+            (rect[1] / ph).coerceIn(0f, 1f),
+            (rect[2] / pw).coerceIn(0f, 1f),
+            (rect[3] / ph).coerceIn(0f, 1f),
+        )
+    }
+
     suspend fun runOcrOnDocument(): Result<JSONObject> {
         val docId = nativeDocId ?: return Result.failure(IllegalStateException("Native PDF engine not active"))
         val bridge = nativeBridge ?: return Result.failure(IllegalStateException("Native bridge unavailable"))
@@ -406,6 +482,16 @@ class PdfDocumentEngine(
         return bridge.tool(name, mapOf("doc" to docId) + args).onSuccess {
             refreshNativeInfo()
         }
+    }
+
+    suspend fun trustSignerCertificate(field: String, cacheDir: File): Result<Unit> {
+        val docId = nativeDocId ?: return Result.failure(IllegalStateException("Native PDF engine not active"))
+        val bridge = nativeBridge ?: return Result.failure(IllegalStateException("Native bridge unavailable"))
+        val derBytes = bridge.command { it.signerCertificate(docId, field) }.getOrNull()
+            ?: return Result.failure(IllegalStateException("Certificate data not found for $field"))
+        val certFile = File(cacheDir, "trusted_${UUID.randomUUID()}.cer")
+        withContext(Dispatchers.IO) { certFile.writeBytes(derBytes) }
+        return bridge.tool("sign_trust", mapOf("paths" to listOf(certFile.absolutePath))).map { }
     }
 
     override fun cancelRender(pageIndex: Int) {

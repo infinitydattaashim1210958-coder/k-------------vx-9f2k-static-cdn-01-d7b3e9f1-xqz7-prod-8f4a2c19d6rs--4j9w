@@ -33,6 +33,7 @@ import androidx.compose.material.icons.filled.FormatBold
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -49,6 +50,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -62,6 +64,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -73,6 +76,7 @@ import com.cloudshelf.reader.core.document.DocumentUriHelper
 import com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge
 import com.cloudshelf.reader.core.rustbridge.gen.CellSpan
 import com.cloudshelf.reader.core.rustbridge.gen.CellView
+import com.cloudshelf.reader.core.rustbridge.gen.MobileException
 import com.cloudshelf.reader.core.rustbridge.gen.SheetInfo
 import com.cloudshelf.reader.core.rustbridge.gen.SheetStats
 import com.cloudshelf.reader.feature.reader.PdfDocumentTools
@@ -188,6 +192,8 @@ data class SpreadsheetUiState(
     val searchQuery: String = "",
     val searchHits: List<Pair<Int, Int>> = emptyList(),
     val isCsvFallback: Boolean = false,
+    val needsPassword: Boolean = false,
+    val passwordError: String? = null,
     val error: String? = null,
     val statusBanner: String? = null
 )
@@ -213,8 +219,13 @@ class SpreadsheetViewModel @Inject constructor(
         openWorkbook()
     }
 
-    private fun openWorkbook() {
+    fun submitPassword(password: String) {
+        openWorkbook(password)
+    }
+
+    private fun openWorkbook(password: String? = null) {
         viewModelScope.launch {
+            _state.value = _state.value.copy(isLoading = true, needsPassword = false, passwordError = null, error = null)
             val file = File(filePath)
             if (!file.isFile) {
                 _state.value = _state.value.copy(isLoading = false, error = "Spreadsheet not found")
@@ -222,11 +233,20 @@ class SpreadsheetViewModel @Inject constructor(
             }
             val ext = file.extension.lowercase()
             if (bridge.isNativeAvailable) {
-                val res = bridge.command { it.open(file.absolutePath, null) }
+                val res = bridge.command { it.open(file.absolutePath, password) }
                 if (res.isSuccess) {
                     val info = res.getOrThrow()
                     nativeDocId = info.id
                     loadNativeSheet(0)
+                    return@launch
+                }
+                val err = res.exceptionOrNull()
+                if (err is MobileException.NeedsPassword) {
+                    _state.value = _state.value.copy(isLoading = false, needsPassword = true, passwordError = null)
+                    return@launch
+                }
+                if (err is MobileException.WrongPassword) {
+                    _state.value = _state.value.copy(isLoading = false, needsPassword = true, passwordError = "Incorrect password. Please try again.")
                     return@launch
                 }
             }
@@ -698,5 +718,38 @@ fun SpreadsheetScreen(
                 Spacer(Modifier.height(12.dp))
             }
         }
+    }
+
+    if (state.needsPassword) {
+        var passwordDraft by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = onBack,
+            title = { Text("Password Required") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = state.passwordError ?: "This workbook is encrypted. Enter password to unlock.",
+                        color = if (state.passwordError != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = passwordDraft,
+                        onValueChange = { passwordDraft = it },
+                        label = { Text("Password") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { viewModel.submitPassword(passwordDraft) },
+                    enabled = passwordDraft.isNotEmpty()
+                ) { Text("Unlock") }
+            },
+            dismissButton = {
+                TextButton(onClick = onBack) { Text("Cancel") }
+            }
+        )
     }
 }

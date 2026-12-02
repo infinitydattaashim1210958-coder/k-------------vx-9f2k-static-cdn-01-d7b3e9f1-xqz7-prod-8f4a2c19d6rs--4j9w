@@ -6,14 +6,22 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryBooks
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -26,10 +34,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -41,6 +52,7 @@ import com.cloudshelf.reader.core.common.CloudShelfLaunchExtras
 import com.cloudshelf.reader.core.design.CloudShelfWallpaperHost
 import com.cloudshelf.reader.core.design.GlassSettings
 import com.cloudshelf.reader.core.document.DocumentUriHelper
+import com.cloudshelf.reader.core.security.AppLockHelper
 import com.cloudshelf.reader.data.repository.ProductivityRepository
 import com.cloudshelf.reader.domain.model.LocalDocKind
 import com.cloudshelf.reader.domain.model.RecentLocalDoc
@@ -56,6 +68,7 @@ import com.cloudshelf.reader.feature.pdfeditor.PdfToolsScreen
 import com.cloudshelf.reader.feature.photoeditor.PhotoEditorScreen
 import com.cloudshelf.reader.feature.presentation.PresentationScreen
 import com.cloudshelf.reader.feature.reader.PdfReaderScreen
+import com.cloudshelf.reader.feature.scanner.DocumentScannerScreen
 import com.cloudshelf.reader.feature.search.SearchScreen
 import com.cloudshelf.reader.feature.settings.SettingsScreen
 import com.cloudshelf.reader.feature.spreadsheet.SpreadsheetScreen
@@ -78,23 +91,64 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var productivityRepository: ProductivityRepository
 
     private val pendingIntentState = mutableStateOf<Intent?>(null)
+    private val appUnlocked = mutableStateOf(true)
+    private var promptActive = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         GlassSettings.load(this)
         pendingIntentState.value = intent
+        val needLock = AppLockHelper.isAppLockEnabled(this) && AppLockHelper.canLock(this)
+        appUnlocked.value = !needLock
         enableEdgeToEdge()
         setContent {
             CloudShelfTheme {
                 CloudShelfWallpaperHost {
-                    CloudShelfRootScreen(
-                        productivityRepository = productivityRepository,
-                        pendingIntent = pendingIntentState.value,
-                        onConsumeIntent = { pendingIntentState.value = null }
-                    )
+                    if (appUnlocked.value) {
+                        CloudShelfRootScreen(
+                            productivityRepository = productivityRepository,
+                            pendingIntent = pendingIntentState.value,
+                            onConsumeIntent = { pendingIntentState.value = null }
+                        )
+                    } else {
+                        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Lock,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.size(48.dp)
+                                )
+                                Text("CloudShelf is locked", style = MaterialTheme.typography.titleLarge)
+                                Button(onClick = { triggerAppLockPrompt() }) {
+                                    Text("Unlock")
+                                }
+                            }
+                        }
+                    }
                 }
             }
         }
+        if (needLock) {
+            window.decorView.post { triggerAppLockPrompt() }
+        }
+    }
+
+    private fun triggerAppLockPrompt() {
+        if (promptActive) return
+        promptActive = true
+        AppLockHelper.authenticate(
+            activity = this,
+            title = getString(R.string.lock_unlock_title),
+            onCancelled = { promptActive = false },
+            onAuthenticated = {
+                promptActive = false
+                appUnlocked.value = true
+            }
+        )
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -228,6 +282,7 @@ fun CloudShelfRootScreen(
                         navigateToLocalDocument(navController, doc.localPath, doc.docKind, doc.displayName)
                     },
                     onOpenTools = { navController.navigate(TopDestination.TOOLS.route) },
+                    onOpenScanner = { navController.navigate("scanner") },
                     onOpenNotes = { navController.navigate(TopDestination.NOTES.route) },
                     onOpenTodos = { navController.navigate("todos") },
                     onOpenOffline = { navController.navigate("offline") },
@@ -262,8 +317,23 @@ fun CloudShelfRootScreen(
                         }
                         navController.navigate(route)
                     },
+                    onOpenScanner = { navController.navigate("scanner") },
+                    onOpenPdfFile = { filePath, title ->
+                        navigateToLocalDocument(navController, filePath, LocalDocKind.PDF, title)
+                    },
                     onOpenOfficeOrLocalDoc = { uri -> stageAndOpenUri(uri, forcePhotoEditor = false) },
                     onOpenPhotoEditor = { uri -> stageAndOpenUri(uri, forcePhotoEditor = true) },
+                )
+            }
+            composable("scanner") {
+                DocumentScannerScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenPdfInReader = { filePath, title ->
+                        navigateToLocalDocument(navController, filePath, LocalDocKind.PDF, title)
+                    },
+                    onOpenOrganizer = { filePath ->
+                        navController.navigate("organizer?filePath=${Uri.encode(filePath)}")
+                    }
                 )
             }
             composable(TopDestination.NOTES.route) {

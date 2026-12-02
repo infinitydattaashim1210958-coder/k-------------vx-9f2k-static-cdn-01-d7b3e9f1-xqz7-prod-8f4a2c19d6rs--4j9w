@@ -5,6 +5,8 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
@@ -36,8 +38,10 @@ import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
@@ -253,17 +257,38 @@ object PdfDocumentTools {
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
             require(pageOrderZeroBased.isNotEmpty()) { "At least one page must be kept" }
-            if (bridge?.isNativeAvailable == true && rotationsBySourcePage.values.all { it == 0 }) {
+            if (bridge?.isNativeAvailable == true && -1 !in pageOrderZeroBased) {
                 val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrNull()
                 if (opened != null) {
                     try {
-                        val oneBased = pageOrderZeroBased.map { it + 1 }
-                        val res = bridge.tool(
-                            "page_extract",
-                            mapOf("doc" to opened.id, "pages" to oneBased, "out" to outputFile.absolutePath)
-                        )
-                        if (res.isSuccess && outputFile.isFile && outputFile.length() > 0) {
-                            return@runCatching outputFile
+                        val allZeroRot = rotationsBySourcePage.values.all { it == 0 }
+                        if (allZeroRot) {
+                            val oneBased = pageOrderZeroBased.map { it + 1 }
+                            val res = bridge.tool(
+                                "page_extract",
+                                mapOf("doc" to opened.id, "pages" to oneBased, "out" to outputFile.absolutePath)
+                            )
+                            if (res.isSuccess && outputFile.isFile && outputFile.length() > 0) {
+                                return@runCatching outputFile
+                            }
+                        } else {
+                            // Apply per-page rotations on a staging copy then extract in order cleanly.
+                            val tempRot = File(outputFile.parentFile, ".rot_${System.currentTimeMillis()}.pdf")
+                            rotationsBySourcePage.forEach { (pageIdx, deg) ->
+                                val norm = ((deg % 360) + 360) % 360
+                                if (norm != 0) {
+                                    bridge.tool("page_rotate", mapOf("doc" to opened.id, "pages" to listOf(pageIdx + 1), "degrees" to norm))
+                                }
+                            }
+                            val oneBased = pageOrderZeroBased.map { it + 1 }
+                            val res = bridge.tool(
+                                "page_extract",
+                                mapOf("doc" to opened.id, "pages" to oneBased, "out" to outputFile.absolutePath)
+                            )
+                            tempRot.delete()
+                            if (res.isSuccess && outputFile.isFile && outputFile.length() > 0) {
+                                return@runCatching outputFile
+                            }
                         }
                     } finally {
                         runCatching { bridge.session?.close(opened.id, true) }
@@ -325,6 +350,26 @@ object PdfDocumentTools {
         runCatching {
             val chunk = pagesPerPart.coerceAtLeast(1)
             outputDir.mkdirs()
+            if (bridge?.isNativeAvailable == true) {
+                val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrNull()
+                if (opened != null) {
+                    try {
+                        val beforeSet = outputDir.listFiles()?.map { it.absolutePath }?.toSet().orEmpty()
+                        val res = bridge.tool(
+                            "doc_split",
+                            mapOf("doc" to opened.id, "every" to chunk, "out_dir" to outputDir.absolutePath)
+                        )
+                        if (res.isSuccess) {
+                            val generated = outputDir.listFiles { f ->
+                                f.isFile && f.extension.equals("pdf", ignoreCase = true) && f.absolutePath !in beforeSet
+                            }?.sortedBy { it.name }.orEmpty()
+                            if (generated.isNotEmpty()) return@runCatching generated
+                        }
+                    } finally {
+                        runCatching { bridge.session?.close(opened.id, true) }
+                    }
+                }
+            }
             val totalPages = ParcelFileDescriptor.open(inputFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
                 PdfRenderer(pfd).use { it.pageCount }
             }
@@ -346,13 +391,43 @@ object PdfDocumentTools {
         topMarginFrac: Float,
         rightMarginFrac: Float,
         bottomMarginFrac: Float,
-        outputFile: File
+        outputFile: File,
+        bridge: ArtefactNativeBridge? = null
     ): Result<File> = withContext(Dispatchers.IO) {
         runCatching {
             val l = leftMarginFrac.coerceIn(0f, 0.4f)
             val t = topMarginFrac.coerceIn(0f, 0.4f)
             val r = rightMarginFrac.coerceIn(0f, 0.4f)
             val b = bottomMarginFrac.coerceIn(0f, 0.4f)
+            if (bridge?.isNativeAvailable == true) {
+                val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrNull()
+                if (opened != null) {
+                    try {
+                        val targetIndices = if (pagesZeroBased.isEmpty()) opened.pages.indices.toList() else pagesZeroBased
+                        val firstPage = opened.pages.getOrNull(targetIndices.firstOrNull() ?: 0)
+                        if (firstPage != null) {
+                            // PDF margins in page_set_box are [left, bottom, right, top] in points.
+                            val margins = listOf(
+                                (firstPage.width * l).toDouble(),
+                                (firstPage.height * b).toDouble(),
+                                (firstPage.width * r).toDouble(),
+                                (firstPage.height * t).toDouble()
+                            )
+                            val args = buildMap<String, Any?> {
+                                put("doc", opened.id)
+                                put("box", "crop")
+                                put("margins", margins)
+                                if (pagesZeroBased.isNotEmpty()) put("pages", pagesZeroBased.map { it + 1 })
+                            }
+                            bridge.tool("page_set_box", args).getOrThrow()
+                            bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                            if (outputFile.isFile && outputFile.length() > 0) return@runCatching outputFile
+                        }
+                    } finally {
+                        runCatching { bridge.session?.close(opened.id, true) }
+                    }
+                }
+            }
             val targets = pagesZeroBased.toSet()
             val outPdf = PdfDocument()
             try {
@@ -486,15 +561,28 @@ object PdfDocumentTools {
         runCatching {
             require(imageFiles.isNotEmpty()) { "Select at least one image" }
             if (bridge?.isNativeAvailable == true) {
-                val res = bridge.tool(
-                    "doc_create_multiple",
+                val created = bridge.tool(
+                    "doc_create",
                     mapOf(
-                        "paths" to imageFiles.map { it.absolutePath },
-                        "mode" to "combine",
-                        "out" to outputFile.absolutePath
+                        "from" to "images",
+                        "paths" to imageFiles.map { it.absolutePath }
                     )
-                )
-                if (res.isSuccess && outputFile.isFile && outputFile.length() > 0) return@runCatching outputFile
+                ).getOrNull()
+                val docId = created?.optLong("doc", -1L)?.takeIf { it > 0 }?.toULong()
+                if (docId != null) {
+                    try {
+                        outputFile.parentFile?.mkdirs()
+                        val saveRes = bridge.tool(
+                            "doc_save",
+                            mapOf("doc" to docId, "path" to outputFile.absolutePath, "full" to true)
+                        )
+                        if (saveRes.isSuccess && outputFile.isFile && outputFile.length() > 0) {
+                            return@runCatching outputFile
+                        }
+                    } finally {
+                        runCatching { bridge.session?.close(docId, true) }
+                    }
+                }
             }
             val outPdf = PdfDocument()
             try {
@@ -605,7 +693,7 @@ object PdfDocumentTools {
                     if (ownerPassword.isNotBlank()) put("permissions_password", ownerPassword)
                 }
                 bridge.tool("doc_protect", protectArgs).getOrThrow()
-                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath)).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
                 outputFile
             } finally {
                 runCatching { bridge.session?.close(opened.id, true) }
@@ -626,12 +714,604 @@ object PdfDocumentTools {
             val opened = bridge.command { it.open(inputFile.absolutePath, currentPassword) }.getOrThrow()
             try {
                 bridge.tool("doc_unprotect", mapOf("doc" to opened.id)).getOrThrow()
-                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath)).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
                 outputFile
             } finally {
                 runCatching { bridge.session?.close(opened.id, true) }
             }
         }
+    }
+
+    suspend fun exportToOffice(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Exporting PDF to Office/HTML/RTF requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                outputFile.parentFile?.mkdirs()
+                bridge.tool("doc_export_office", mapOf("doc" to opened.id, "path" to outputFile.absolutePath)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun createPdfFromOffice(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Converting Office files to PDF requires libartefact.so"))
+        }
+        runCatching {
+            val res = bridge.tool("doc_create", mapOf("from" to "office", "path" to inputFile.absolutePath)).getOrThrow()
+            val newDocId = res.optLong("doc", -1L).takeIf { it > 0 }?.toULong()
+                ?: error("Native engine did not return created document id")
+            try {
+                outputFile.parentFile?.mkdirs()
+                bridge.tool("doc_save", mapOf("doc" to newDocId, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(newDocId, true) }
+            }
+        }
+    }
+
+    suspend fun watermarkPdf(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        text: String,
+        opacity: Double = 0.45,
+        rotationDeg: Double = 45.0,
+        behind: Boolean = false,
+        colorHex: String = "#64748B",
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Watermarking PDFs requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                bridge.tool(
+                    "doc_watermark",
+                    mapOf(
+                        "doc" to opened.id,
+                        "text" to text,
+                        "opacity" to opacity.coerceIn(0.05, 1.0),
+                        "rotation" to rotationDeg,
+                        "behind" to behind,
+                        "color" to colorHex
+                    )
+                ).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun headerFooterPdf(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        headerLeft: String = "",
+        headerCenter: String = "",
+        headerRight: String = "",
+        footerLeft: String = "",
+        footerCenter: String = "<<Page 1 of n>>",
+        footerRight: String = "",
+        shrinkContent: Boolean = true,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Adding headers & footers requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                val args = buildMap<String, Any?> {
+                    put("doc", opened.id)
+                    if (headerLeft.isNotBlank()) put("header_left", headerLeft)
+                    if (headerCenter.isNotBlank()) put("header_center", headerCenter)
+                    if (headerRight.isNotBlank()) put("header_right", headerRight)
+                    if (footerLeft.isNotBlank()) put("footer_left", footerLeft)
+                    if (footerCenter.isNotBlank()) put("footer_center", footerCenter)
+                    if (footerRight.isNotBlank()) put("footer_right", footerRight)
+                    put("shrink", shrinkContent)
+                }
+                bridge.tool("doc_header_footer", args).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun pageNumberPdf(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        fromPageOneBased: Int,
+        toPageOneBased: Int,
+        style: String = "decimal",
+        prefix: String = "",
+        startNumber: Int = 1,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Page numbering requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                val args = buildMap<String, Any?> {
+                    put("doc", opened.id)
+                    put("from", fromPageOneBased.coerceAtLeast(1))
+                    put("to", toPageOneBased.coerceAtLeast(fromPageOneBased.coerceAtLeast(1)))
+                    put("style", style)
+                    if (prefix.isNotBlank()) put("prefix", prefix)
+                    put("start", startNumber.coerceAtLeast(1))
+                }
+                bridge.tool("page_number", args).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun flattenPdf(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        flattenComments: Boolean = true,
+        flattenFields: Boolean = true,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Flattening PDF requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                bridge.tool(
+                    "doc_flatten",
+                    mapOf("doc" to opened.id, "comments" to flattenComments, "fields" to flattenFields)
+                ).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun inspectHiddenInfo(
+        bridge: ArtefactNativeBridge,
+        inputFile: File
+    ): Result<org.json.JSONObject> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Inspecting hidden info requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                bridge.tool("doc_hidden_info", mapOf("doc" to opened.id)).getOrThrow()
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun removeHiddenInfo(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        categories: List<String> = emptyList(),
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Sanitizing PDF requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                val args = buildMap<String, Any?> {
+                    put("doc", opened.id)
+                    if (categories.isNotEmpty()) put("categories", categories)
+                }
+                bridge.tool("doc_remove_hidden", args).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun auditRedactions(
+        bridge: ArtefactNativeBridge,
+        inputFile: File
+    ): Result<org.json.JSONObject> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Auditing redactions requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                bridge.tool("doc_audit_redactions", mapOf("doc" to opened.id)).getOrThrow()
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    suspend fun redactPdf(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        query: String? = null,
+        pattern: String? = null,
+        overlay: String? = null,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("Permanent PDF redaction requires libartefact.so"))
+        }
+        runCatching {
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                val markArgs = buildMap<String, Any?> {
+                    put("doc", opened.id)
+                    if (!query.isNullOrBlank()) put("find", query)
+                    if (!pattern.isNullOrBlank()) put("pattern", pattern)
+                    if (!overlay.isNullOrBlank()) put("overlay", overlay)
+                }
+                bridge.tool("redact_mark", markArgs).getOrThrow()
+                bridge.tool("redact_apply", mapOf("doc" to opened.id)).getOrThrow()
+                bridge.tool("doc_save", mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    data class PdfCompareOutput(
+        val summary: org.json.JSONObject,
+        val markedPdf: File?,
+        val reportPdf: File?
+    )
+
+    suspend fun comparePdfs(
+        bridge: ArtefactNativeBridge,
+        newerFile: File,
+        olderFile: File,
+        markedPdfOut: File,
+        reportPdfOut: File
+    ): Result<PdfCompareOutput> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("PDF Compare requires libartefact.so"))
+        }
+        runCatching {
+            val newer = bridge.command { it.open(newerFile.absolutePath, null) }.getOrThrow()
+            val older = bridge.command { it.open(olderFile.absolutePath, null) }.getOrThrow()
+            try {
+                val summary = bridge.tool(
+                    "doc_compare",
+                    mapOf("doc" to newer.id, "other" to older.id, "visual" to true)
+                ).getOrThrow()
+                val reportRes = bridge.tool(
+                    "doc_compare_report",
+                    mapOf("doc" to newer.id, "other" to older.id, "path" to reportPdfOut.absolutePath)
+                )
+                val markRes = bridge.tool("doc_compare_mark", mapOf("doc" to newer.id, "other" to older.id))
+                var savedMarked: File? = null
+                if (markRes.isSuccess) {
+                    val saveRes = bridge.tool(
+                        "doc_save",
+                        mapOf("doc" to newer.id, "path" to markedPdfOut.absolutePath, "full" to true)
+                    )
+                    if (saveRes.isSuccess && markedPdfOut.isFile) savedMarked = markedPdfOut
+                }
+                PdfCompareOutput(
+                    summary = summary,
+                    markedPdf = savedMarked,
+                    reportPdf = if (reportRes.isSuccess && reportPdfOut.isFile) reportPdfOut else null
+                )
+            } finally {
+                runCatching { bridge.session?.close(older.id, true) }
+                runCatching { bridge.session?.close(newer.id, true) }
+            }
+        }
+    }
+
+    suspend fun detectDocumentCorners(
+        bridge: ArtefactNativeBridge,
+        imagePath: String
+    ): List<Float>? = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) return@withContext null
+        val res = bridge.tool("photo_find_document", mapOf("path" to imagePath)).getOrNull() ?: return@withContext null
+        if (!res.optBoolean("found", false)) return@withContext null
+        val arr = res.optJSONArray("corners") ?: return@withContext null
+        if (arr.length() < 8) return@withContext null
+        List(8) { idx -> arr.optDouble(idx, 0.0).toFloat() }
+    }
+
+    suspend fun ocrFile(
+        bridge: ArtefactNativeBridge,
+        inputFile: File,
+        skipTextPages: Boolean = true,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        if (!bridge.isNativeAvailable) {
+            return@withContext Result.failure(IllegalStateException("OCR text recognition requires libartefact.so"))
+        }
+        runCatching {
+            bridge.prepareOcrModels()
+            val opened = bridge.command { it.open(inputFile.absolutePath, null) }.getOrThrow()
+            try {
+                bridge.tool(
+                    "ocr_recognize",
+                    mapOf("doc" to opened.id, "skip_text_pages" to skipTextPages)
+                ).getOrThrow()
+                bridge.tool(
+                    "doc_save",
+                    mapOf("doc" to opened.id, "path" to outputFile.absolutePath, "full" to true)
+                ).getOrThrow()
+                outputFile
+            } finally {
+                runCatching { bridge.session?.close(opened.id, true) }
+            }
+        }
+    }
+
+    data class ScanPageInput(
+        val imageFile: File,
+        val cornersNormalized: FloatArray
+    )
+
+    suspend fun renderScanPreview(
+        bridge: ArtefactNativeBridge?,
+        imageFile: File,
+        cornersNormalized: FloatArray,
+        mode: String,
+        level: Int,
+        maxSidePx: Int = 960
+    ): Bitmap? = withContext(Dispatchers.IO) {
+        if (bridge?.isNativeAvailable == true) {
+            val created = bridge.tool(
+                "doc_create",
+                mapOf("from" to "images", "paths" to listOf(imageFile.absolutePath))
+            ).getOrNull()
+            val docId = created?.optLong("doc", -1L)?.takeIf { it > 0 }?.toULong()
+            if (docId != null) {
+                try {
+                    val info = bridge.tool("doc_info", mapOf("doc" to docId)).getOrNull()
+                    val first = info?.optJSONArray("pages")?.optJSONObject(0)
+                    val w = first?.optDouble("width", 0.0) ?: 0.0
+                    val h = first?.optDouble("height", 0.0) ?: 0.0
+                    if (w > 0 && h > 0) {
+                        val whole = cornersNormalized.contentEquals(floatArrayOf(0f, 0f, 1f, 0f, 1f, 1f, 0f, 1f))
+                        if (!whole || mode != "original") {
+                            val cornersPts = cornersNormalized.mapIndexed { k, v ->
+                                v * if (k % 2 == 0) w else h
+                            }
+                            bridge.tool(
+                                "page_enhance_camera",
+                                mapOf(
+                                    "doc" to docId,
+                                    "page" to 1,
+                                    "corners" to cornersPts,
+                                    "mode" to mode,
+                                    "level" to level.coerceIn(0, 100)
+                                )
+                            )
+                        }
+                        val updatedInfo = bridge.tool("doc_info", mapOf("doc" to docId)).getOrNull()
+                        val uw = updatedInfo?.optJSONArray("pages")?.optJSONObject(0)?.optDouble("width", w)?.toFloat() ?: w.toFloat()
+                        val uh = updatedInfo?.optJSONArray("pages")?.optJSONObject(0)?.optDouble("height", h)?.toFloat() ?: h.toFloat()
+                        val scale = (maxSidePx / max(uw, uh).coerceAtLeast(1f)).coerceIn(0.15f, 3f)
+                        val rendered = bridge.command { renderPage(docId, 0u, scale, null) }.getOrNull()
+                        if (rendered != null && rendered.width > 0u && rendered.height > 0u) {
+                            val bmp = Bitmap.createBitmap(rendered.width.toInt(), rendered.height.toInt(), Bitmap.Config.ARGB_8888)
+                            bmp.copyPixelsFromBuffer(java.nio.ByteBuffer.wrap(rendered.pixels))
+                            return@withContext bmp
+                        }
+                    }
+                } finally {
+                    runCatching { bridge.session?.close(docId, true) }
+                }
+            }
+        }
+        // Fallback Android perspective warp + enhancement when libartefact.so is absent
+        val raw = decodeSampledBitmap(imageFile, maxSidePx) ?: return@withContext null
+        val warped = warpPerspectiveAndroid(raw, cornersNormalized)
+        if (warped !== raw) raw.recycle()
+        val enhanced = applyScanColorFilterAndroid(warped, mode, level)
+        if (enhanced !== warped) warped.recycle()
+        enhanced
+    }
+
+    suspend fun saveScannedPdf(
+        bridge: ArtefactNativeBridge?,
+        pages: List<ScanPageInput>,
+        mode: String,
+        level: Int,
+        title: String,
+        runOcr: Boolean,
+        outputFile: File
+    ): Result<File> = withContext(Dispatchers.IO) {
+        runCatching {
+            require(pages.isNotEmpty()) { "Add at least one scanned page" }
+            if (bridge?.isNativeAvailable == true) {
+                val created = bridge.tool(
+                    "doc_create",
+                    mapOf("from" to "images", "paths" to pages.map { it.imageFile.absolutePath })
+                ).getOrNull()
+                val docId = created?.optLong("doc", -1L)?.takeIf { it > 0 }?.toULong()
+                if (docId != null) {
+                    try {
+                        val sizes = bridge.tool("doc_info", mapOf("doc" to docId)).getOrNull()?.optJSONArray("pages")
+                        val whole = floatArrayOf(0f, 0f, 1f, 0f, 1f, 1f, 0f, 1f)
+                        pages.forEachIndexed { idx, p ->
+                            if (!(p.cornersNormalized.contentEquals(whole) && mode == "original")) {
+                                val sizeObj = sizes?.optJSONObject(idx)
+                                if (sizeObj != null) {
+                                    val w = sizeObj.optDouble("width")
+                                    val h = sizeObj.optDouble("height")
+                                    val cornersPts = p.cornersNormalized.mapIndexed { k, v -> v * if (k % 2 == 0) w else h }
+                                    bridge.tool(
+                                        "page_enhance_camera",
+                                        mapOf(
+                                            "doc" to docId,
+                                            "page" to idx + 1,
+                                            "corners" to cornersPts,
+                                            "mode" to mode,
+                                            "level" to level.coerceIn(0, 100)
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                        if (runOcr) {
+                            bridge.prepareOcrModels()
+                            val avail = bridge.tool("ocr_status").getOrNull()?.optBoolean("available", false) == true
+                            if (avail) {
+                                bridge.tool("ocr_recognize", mapOf("doc" to docId, "skip_text_pages" to false))
+                            }
+                        }
+                        if (title.isNotBlank()) {
+                            bridge.tool("doc_set_info", mapOf("doc" to docId, "key" to "Title", "value" to title))
+                        }
+                        outputFile.parentFile?.mkdirs()
+                        val saveRes = bridge.tool(
+                            "doc_save",
+                            mapOf("doc" to docId, "path" to outputFile.absolutePath, "full" to true)
+                        )
+                        if (saveRes.isSuccess && outputFile.isFile && outputFile.length() > 0) {
+                            return@runCatching outputFile
+                        }
+                    } finally {
+                        runCatching { bridge.session?.close(docId, true) }
+                    }
+                }
+            }
+
+            // Android fallback pipeline with perspective warp + tonal enhancement
+            val outPdf = PdfDocument()
+            try {
+                pages.forEachIndexed { idx, pageInput ->
+                    val raw = decodeSampledBitmap(pageInput.imageFile, 2200) ?: return@forEachIndexed
+                    val warped = warpPerspectiveAndroid(raw, pageInput.cornersNormalized)
+                    if (warped !== raw) raw.recycle()
+                    val filtered = applyScanColorFilterAndroid(warped, mode, level)
+                    if (filtered !== warped) warped.recycle()
+                    val info = PdfDocument.PageInfo.Builder(
+                        filtered.width.coerceAtLeast(1),
+                        filtered.height.coerceAtLeast(1),
+                        idx + 1
+                    ).create()
+                    val pdfPage = outPdf.startPage(info)
+                    pdfPage.canvas.drawBitmap(filtered, 0f, 0f, null)
+                    outPdf.finishPage(pdfPage)
+                    filtered.recycle()
+                }
+                outputFile.parentFile?.mkdirs()
+                FileOutputStream(outputFile).use { outPdf.writeTo(it) }
+                outputFile
+            } finally {
+                outPdf.close()
+            }
+        }
+    }
+
+    private fun decodeSampledBitmap(file: File, maxSide: Int): Bitmap? {
+        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(file.absolutePath, opts)
+        val longest = max(opts.outWidth, opts.outHeight)
+        if (longest <= 0) return null
+        var sample = 1
+        while (longest / (sample * 2) >= maxSide) sample *= 2
+        val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sample }
+        return BitmapFactory.decodeFile(file.absolutePath, decodeOpts)
+    }
+
+    private fun warpPerspectiveAndroid(src: Bitmap, corners: FloatArray): Bitmap {
+        if (corners.size != 8) return src
+        val whole = floatArrayOf(0f, 0f, 1f, 0f, 1f, 1f, 0f, 1f)
+        if (corners.contentEquals(whole)) return src
+        val w = src.width.toFloat()
+        val h = src.height.toFloat()
+        val sx0 = corners[0] * w; val sy0 = corners[1] * h
+        val sx1 = corners[2] * w; val sy1 = corners[3] * h
+        val sx2 = corners[4] * w; val sy2 = corners[5] * h
+        val sx3 = corners[6] * w; val sy3 = corners[7] * h
+        val topW = hypot(sx1 - sx0, sy1 - sy0)
+        val botW = hypot(sx2 - sx3, sy2 - sy3)
+        val leftH = hypot(sx3 - sx0, sy3 - sy0)
+        val rightH = hypot(sx2 - sx1, sy2 - sy1)
+        val dstW = max(topW, botW).roundToInt().coerceIn(64, 2400)
+        val dstH = max(leftH, rightH).roundToInt().coerceIn(64, 3200)
+        val srcPts = floatArrayOf(sx0, sy0, sx1, sy1, sx2, sy2, sx3, sy3)
+        val dstPts = floatArrayOf(0f, 0f, dstW.toFloat(), 0f, dstW.toFloat(), dstH.toFloat(), 0f, dstH.toFloat())
+        val matrix = Matrix()
+        if (!matrix.setPolyToPoly(srcPts, 0, dstPts, 0, 4)) return src
+        val out = Bitmap.createBitmap(dstW, dstH, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        canvas.drawColor(Color.WHITE)
+        canvas.drawBitmap(src, matrix, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        return out
+    }
+
+    private fun applyScanColorFilterAndroid(src: Bitmap, mode: String, level: Int): Bitmap {
+        if (mode == "original") return src
+        val strength = (level / 100f).coerceIn(0f, 1f)
+        val cm = ColorMatrix()
+        when (mode) {
+            "greyscale" -> {
+                cm.setSaturation(0f)
+                val contrast = 1f + strength * 0.45f
+                val translate = (-0.5f * contrast + 0.5f) * 255f
+                cm.postConcat(ColorMatrix(floatArrayOf(
+                    contrast, 0f, 0f, 0f, translate,
+                    0f, contrast, 0f, 0f, translate,
+                    0f, 0f, contrast, 0f, translate,
+                    0f, 0f, 0f, 1f, 0f
+                )))
+            }
+            "bw" -> {
+                cm.setSaturation(0f)
+                val contrast = 2.2f + strength * 1.4f
+                val translate = (-0.5f * contrast + 0.5f) * 255f + 22f
+                cm.postConcat(ColorMatrix(floatArrayOf(
+                    contrast, 0f, 0f, 0f, translate,
+                    0f, contrast, 0f, 0f, translate,
+                    0f, 0f, contrast, 0f, translate,
+                    0f, 0f, 0f, 1f, 0f
+                )))
+            }
+            else -> {
+                val contrast = 1.08f + strength * 0.35f
+                val translate = (-0.5f * contrast + 0.5f) * 255f + 8f * strength
+                cm.set(floatArrayOf(
+                    contrast, 0f, 0f, 0f, translate,
+                    0f, contrast, 0f, 0f, translate,
+                    0f, 0f, contrast, 0f, translate,
+                    0f, 0f, 0f, 1f, 0f
+                ))
+            }
+        }
+        val out = Bitmap.createBitmap(src.width, src.height, Bitmap.Config.ARGB_8888)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { colorFilter = ColorMatrixColorFilter(cm) }
+        Canvas(out).drawBitmap(src, 0f, 0f, paint)
+        return out
     }
 
     private fun drawAnnotationsToCanvas(

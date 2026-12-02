@@ -113,6 +113,7 @@ fun SignatureStudioSheet(
     ) -> Unit,
     onImportPkcs12: (android.net.Uri, String) -> Unit,
     onCreateSelfSignedId: (commonName: String, org: String, email: String, password: String) -> Unit,
+    onTrustSigner: ((fieldName: String) -> Unit)? = null,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -396,7 +397,9 @@ fun SignatureStudioSheet(
                         Button(
                             onClick = {
                                 val rec = selectedId ?: return@Button
-                                onSignWithDigitalId(rec, idPassword, signReason, signLocation, null, typedSignature.takeIf { it.isNotBlank() })
+                                val normStrokes = buildNormalizedStrokesForSign(strokes, canvasWidth, canvasHeight)
+                                val typedNameArg = if (normStrokes == null) typedSignature.trim().takeIf { it.isNotBlank() } else null
+                                onSignWithDigitalId(rec, idPassword, signReason, signLocation, normStrokes, typedNameArg)
                                 onDismiss()
                             },
                             enabled = nativeEngineAvailable && selectedId != null && idPassword.isNotBlank(),
@@ -448,6 +451,14 @@ fun SignatureStudioSheet(
                                         if (sig.issuer.isNotBlank()) Text("Issuer: ${sig.issuer}", style = MaterialTheme.typography.bodySmall)
                                         if (sig.date.isNotBlank()) Text("Date: ${sig.date}", style = MaterialTheme.typography.bodySmall)
                                         if (sig.explanation.isNotBlank()) Text(sig.explanation, style = MaterialTheme.typography.bodySmall)
+                                        if (sig.status.lowercase() == "unknown" && onTrustSigner != null) {
+                                            OutlinedButton(
+                                                onClick = { onTrustSigner(sig.field) },
+                                                modifier = Modifier.padding(top = 4.dp)
+                                            ) {
+                                                Text("Trust Signer Certificate")
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -559,7 +570,8 @@ private fun renderTypedSignatureToPng(
         textSize = 72f
         textAlign = Paint.Align.CENTER
         typeface = when (fontStyleIdx) {
-            0 -> Typeface.create(Typeface.SERIF, Typeface.ITALIC)
+            0 -> runCatching { Typeface.createFromAsset(context.assets, "fonts/DancingScript.ttf") }
+                .getOrElse { Typeface.create(Typeface.SERIF, Typeface.ITALIC) }
             1 -> Typeface.SERIF
             else -> Typeface.SANS_SERIF
         }
@@ -572,3 +584,21 @@ private fun renderTypedSignatureToPng(
     bmp.recycle()
     file
 }.getOrNull()
+
+private fun buildNormalizedStrokesForSign(
+    strokes: List<List<Offset>>,
+    canvasWidth: Float,
+    canvasHeight: Float,
+): List<List<Pair<Float, Float>>>? {
+    val valid = strokes.filter { it.size >= 2 }
+    if (valid.isEmpty()) return null
+    val w = canvasWidth.coerceAtLeast(1f)
+    val h = canvasHeight.coerceAtLeast(1f)
+    return valid.map { pts ->
+        pts.map { pt ->
+            val nx = (pt.x / w).coerceIn(0f, 1f)
+            val ny = ((h - pt.y) / w).coerceAtLeast(0f)
+            nx to ny
+        }
+    }
+}

@@ -37,12 +37,218 @@ import com.cloudshelf.reader.domain.model.AnnotationPayload
 import com.cloudshelf.reader.domain.model.AnnotationTool
 import com.cloudshelf.reader.domain.model.NormalizedPoint
 import com.cloudshelf.reader.domain.model.RenderedAnnotation
-import kotlin.math.roundToInt
+import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlin.math.sqrt
+
+/** A geometric shape recognized from a freehand stroke in normalized [0..1] page coordinates. */
+sealed class SnappedShape {
+    data class Line(val from: NormalizedPoint, val to: NormalizedPoint) : SnappedShape()
+    data class Rectangle(val left: Float, val top: Float, val right: Float, val bottom: Float) : SnappedShape()
+    data class Oval(val left: Float, val top: Float, val right: Float, val bottom: Float) : SnappedShape()
+    data class Polygon(val vertices: List<NormalizedPoint>) : SnappedShape()
+
+    fun outline(): List<NormalizedPoint> = when (this) {
+        is Line -> densify(listOf(from, to))
+        is Rectangle -> densify(
+            listOf(
+                NormalizedPoint(left, top),
+                NormalizedPoint(right, top),
+                NormalizedPoint(right, bottom),
+                NormalizedPoint(left, bottom),
+                NormalizedPoint(left, top)
+            )
+        )
+        is Oval -> (0..48).map { i ->
+            val a = i / 48.0 * 2.0 * Math.PI
+            NormalizedPoint(
+                x = ((left + right) / 2f + (right - left) / 2f * cos(a).toFloat()).coerceIn(0f, 1f),
+                y = ((top + bottom) / 2f + (bottom - top) / 2f * sin(a).toFloat()).coerceIn(0f, 1f)
+            )
+        }
+        is Polygon -> densify(vertices + vertices.first())
+    }
+
+    private fun densify(corners: List<NormalizedPoint>): List<NormalizedPoint> {
+        val out = mutableListOf(corners.first())
+        val step = 0.008f
+        for (i in 1 until corners.size) {
+            val a = corners[i - 1]
+            val b = corners[i]
+            val dist = hypot(b.x - a.x, b.y - a.y)
+            val n = (dist / step).toInt().coerceIn(1, 200)
+            for (k in 1..n) {
+                out.add(
+                    NormalizedPoint(
+                        x = (a.x + (b.x - a.x) * k / n).coerceIn(0f, 1f),
+                        y = (a.y + (b.y - a.y) * k / n).coerceIn(0f, 1f)
+                    )
+                )
+            }
+        }
+        return out
+    }
+}
+
+/**
+ * Pure-Kotlin freehand-to-shape recognizer adapted from Artefact's ShapeSnap: turns rough strokes
+ * into straight lines, rectangles, ellipses, or 3-6 sided polygons when [ShapeSnapHelper.recognise]
+ * detects high geometric confidence.
+ */
+object ShapeSnapHelper {
+    fun recognise(points: List<NormalizedPoint>, pageAspect: Float = 0.77f): SnappedShape? {
+        if (points.size < 2) return null
+        val scaleX = pageAspect.coerceAtLeast(0.25f) * 1000f
+        val scaleY = 1000f
+        val scaled = points.map { Offset(it.x * scaleX, it.y * scaleY) }
+        val minX = scaled.minOf { it.x }
+        val maxX = scaled.maxOf { it.x }
+        val minY = scaled.minOf { it.y }
+        val maxY = scaled.maxOf { it.y }
+        val diag = hypot(maxX - minX, maxY - minY)
+        if (diag < 18f) return null
+
+        val length = pathLength(scaled)
+        val first = scaled.first()
+        val last = scaled.last()
+        val chord = (last - first).getDistance()
+        if (chord > 0.85f * length) {
+            val dev = scaled.maxOf { distanceToSegment(it, first, last) }
+            return if (dev <= max(6f, 0.06f * chord)) {
+                SnappedShape.Line(points.first(), points.last())
+            } else {
+                null
+            }
+        }
+
+        if ((last - first).getDistance() > 0.2f * length || length < 3f * diag * 0.5f) return null
+        val pts = resample(scaled, 64)
+        val w = maxX - minX
+        val h = maxY - minY
+        if (w < 10f || h < 10f) return null
+
+        val simplified = simplify(pts + pts.first(), 0.08f * diag).dropLast(1)
+        val corners = mergeClose(simplified, 0.12f * diag)
+        val ovalErr = ovalError(pts, minX, minY, maxX, maxY)
+        val rectErr = rectError(pts, minX, minY, maxX, maxY)
+
+        fun toNorm(o: Offset) = NormalizedPoint((o.x / scaleX).coerceIn(0f, 1f), (o.y / scaleY).coerceIn(0f, 1f))
+        return when {
+            corners.size == 4 && rectErr < 0.055f && rectErr < ovalErr ->
+                SnappedShape.Rectangle(minX / scaleX, minY / scaleY, maxX / scaleX, maxY / scaleY)
+            ovalErr < 0.095f && (corners.size > 4 || corners.size < 3 || ovalErr < rectErr * 0.7f) ->
+                SnappedShape.Oval(minX / scaleX, minY / scaleY, maxX / scaleX, maxY / scaleY)
+            corners.size in 3..6 && polygonError(pts, corners) < 0.05f * diag ->
+                SnappedShape.Polygon(corners.map(::toNorm))
+            else -> null
+        }
+    }
+
+    private fun pathLength(p: List<Offset>): Float {
+        var l = 0f
+        for (i in 1 until p.size) l += (p[i] - p[i - 1]).getDistance()
+        return l
+    }
+
+    private fun distanceToSegment(p: Offset, a: Offset, b: Offset): Float {
+        val ab = b - a
+        val len2 = ab.x * ab.x + ab.y * ab.y
+        if (len2 == 0f) return (p - a).getDistance()
+        val t = (((p.x - a.x) * ab.x + (p.y - a.y) * ab.y) / len2).coerceIn(0f, 1f)
+        return (p - Offset(a.x + t * ab.x, a.y + t * ab.y)).getDistance()
+    }
+
+    private fun resample(p: List<Offset>, n: Int): List<Offset> {
+        val total = pathLength(p)
+        if (total == 0f) return listOf(p.first())
+        val step = total / (n - 1)
+        val out = mutableListOf(p.first())
+        var acc = 0f
+        var prev = p.first()
+        var i = 1
+        while (i < p.size && out.size < n) {
+            val cur = p[i]
+            val d = (cur - prev).getDistance()
+            if (acc + d >= step && d > 0f) {
+                val t = (step - acc) / d
+                val nx = Offset(prev.x + t * (cur.x - prev.x), prev.y + t * (cur.y - prev.y))
+                out.add(nx)
+                prev = nx
+                acc = 0f
+            } else {
+                acc += d
+                prev = cur
+                i++
+            }
+        }
+        while (out.size < n) out.add(p.last())
+        return out
+    }
+
+    private fun simplify(p: List<Offset>, tol: Float): List<Offset> {
+        if (p.size < 3) return p
+        var maxD = 0f
+        var at = 0
+        for (i in 1 until p.size - 1) {
+            val d = distanceToSegment(p[i], p.first(), p.last())
+            if (d > maxD) {
+                maxD = d
+                at = i
+            }
+        }
+        if (p.first() == p.last() || (p.first() - p.last()).getDistance() < 1e-3f) {
+            var far = 0f
+            for (i in 1 until p.size - 1) {
+                val d = (p[i] - p.first()).getDistance()
+                if (d > far) {
+                    far = d
+                    at = i
+                }
+            }
+            maxD = Float.MAX_VALUE
+        }
+        if (maxD <= tol || at == 0) return listOf(p.first(), p.last())
+        val a = simplify(p.subList(0, at + 1), tol)
+        val b = simplify(p.subList(at, p.size), tol)
+        return a.dropLast(1) + b
+    }
+
+    private fun mergeClose(p: List<Offset>, d: Float): List<Offset> {
+        val out = mutableListOf<Offset>()
+        for (q in p) if (out.isEmpty() || (q - out.last()).getDistance() >= d) out.add(q)
+        while (out.size > 2 && (out.first() - out.last()).getDistance() < d) out.removeAt(out.lastIndex)
+        return out
+    }
+
+    private fun rectError(p: List<Offset>, l: Float, t: Float, r: Float, b: Float): Float {
+        val size = max(r - l, b - t).coerceAtLeast(1f)
+        return p.map { minOf(abs(it.x - l), abs(it.x - r), abs(it.y - t), abs(it.y - b)) }.average().toFloat() / size
+    }
+
+    private fun ovalError(p: List<Offset>, l: Float, t: Float, r: Float, b: Float): Float {
+        val cx = (l + r) / 2f
+        val cy = (t + b) / 2f
+        val rx = ((r - l) / 2f).coerceAtLeast(1f)
+        val ry = ((b - t) / 2f).coerceAtLeast(1f)
+        return p.map {
+            val dx = (it.x - cx) / rx
+            val dy = (it.y - cy) / ry
+            abs(sqrt(dx * dx + dy * dy) - 1f)
+        }.average().toFloat()
+    }
+
+    private fun polygonError(p: List<Offset>, v: List<Offset>): Float = p.map { q ->
+        var d = Float.MAX_VALUE
+        for (i in v.indices) d = min(d, distanceToSegment(q, v[i], v[(i + 1) % v.size]))
+        d
+    }.average().toFloat()
+}
 
 /**
  * Full-featured Compose annotation overlay integrated into normalized [0..1] PDF page space.
@@ -63,6 +269,7 @@ fun AnnotationCanvasOverlay(
     onEraseAt: (NormalizedPoint) -> Unit,
     onRequestTextInput: (NormalizedPoint, isPopupNote: Boolean) -> Unit,
     onRequestImageInput: ((NormalizedPoint) -> Unit)? = null,
+    shapeSnapEnabled: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     var activeStrokePoints by remember { mutableStateOf<List<NormalizedPoint>>(emptyList()) }
@@ -113,7 +320,7 @@ fun AnnotationCanvasOverlay(
                 }
             }
         }
-        .pointerInput(activeTool, activeColorArgb, activeStrokeWidth, activeAlpha, selectedAnnotationId) {
+        .pointerInput(activeTool, activeColorArgb, activeStrokeWidth, activeAlpha, selectedAnnotationId, shapeSnapEnabled) {
             if (activeTool == AnnotationTool.NONE ||
                 activeTool == AnnotationTool.TEXT_BOX ||
                 activeTool == AnnotationTool.POPUP_NOTE ||
@@ -200,15 +407,53 @@ fun AnnotationCanvasOverlay(
                                     if (activeTool == AnnotationTool.HIGHLIGHTER_STROKE) min(0.4f, activeAlpha) else activeAlpha
                                 val effectiveWidth =
                                     if (activeTool == AnnotationTool.HIGHLIGHTER_STROKE) activeStrokeWidth * 3.5f else activeStrokeWidth
-                                onCreateAnnotation(
-                                    AnnotationPayload.FreehandStroke(
+                                val snapped = if (shapeSnapEnabled && (activeTool == AnnotationTool.PEN || activeTool == AnnotationTool.PENCIL)) {
+                                    val aspect = if (size.height > 0) size.width.toFloat() / size.height.toFloat() else 0.77f
+                                    ShapeSnapHelper.recognise(activeStrokePoints, aspect)
+                                } else {
+                                    null
+                                }
+                                val payload: AnnotationPayload = when (snapped) {
+                                    is SnappedShape.Line -> AnnotationPayload.ShapeItem(
+                                        shapeType = AnnotationTool.LINE,
+                                        start = snapped.from,
+                                        end = snapped.to,
+                                        strokeColor = activeColorArgb,
+                                        strokeWidth = effectiveWidth,
+                                        alpha = effectiveAlpha
+                                    )
+                                    is SnappedShape.Rectangle -> AnnotationPayload.ShapeItem(
+                                        shapeType = AnnotationTool.RECTANGLE,
+                                        start = NormalizedPoint(snapped.left, snapped.top),
+                                        end = NormalizedPoint(snapped.right, snapped.bottom),
+                                        strokeColor = activeColorArgb,
+                                        strokeWidth = effectiveWidth,
+                                        alpha = effectiveAlpha
+                                    )
+                                    is SnappedShape.Oval -> AnnotationPayload.ShapeItem(
+                                        shapeType = AnnotationTool.ELLIPSE,
+                                        start = NormalizedPoint(snapped.left, snapped.top),
+                                        end = NormalizedPoint(snapped.right, snapped.bottom),
+                                        strokeColor = activeColorArgb,
+                                        strokeWidth = effectiveWidth,
+                                        alpha = effectiveAlpha
+                                    )
+                                    is SnappedShape.Polygon -> AnnotationPayload.FreehandStroke(
+                                        points = snapped.outline(),
+                                        color = activeColorArgb,
+                                        strokeWidth = effectiveWidth,
+                                        alpha = effectiveAlpha,
+                                        tool = activeTool
+                                    )
+                                    null -> AnnotationPayload.FreehandStroke(
                                         points = activeStrokePoints,
                                         color = activeColorArgb,
                                         strokeWidth = effectiveWidth,
                                         alpha = effectiveAlpha,
                                         tool = activeTool
                                     )
-                                )
+                                }
+                                onCreateAnnotation(payload)
                             }
                             activeStrokePoints = emptyList()
                         }

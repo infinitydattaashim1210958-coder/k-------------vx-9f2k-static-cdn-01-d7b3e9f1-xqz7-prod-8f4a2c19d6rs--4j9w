@@ -1,0 +1,73 @@
+﻿2026-12-02T10:36:05.4301402Z ##[group]Run actions/checkout@v4
+2026-12-02T10:36:05.4301993Z with:
+2026-12-02T10:36:05.4302581Z   repository: infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:05.4305166Z   token: ***
+2026-12-02T10:36:05.4305465Z   ssh-strict: true
+2026-12-02T10:36:05.4305728Z   ssh-user: git
+2026-12-02T10:36:05.4306023Z   persist-credentials: true
+2026-12-02T10:36:05.4306313Z   clean: true
+2026-12-02T10:36:05.4306582Z   sparse-checkout-cone-mode: true
+2026-12-02T10:36:05.4306907Z   fetch-depth: 1
+2026-12-02T10:36:05.4307180Z   fetch-tags: false
+2026-12-02T10:36:05.4307452Z   show-progress: true
+2026-12-02T10:36:05.4307711Z   lfs: false
+2026-12-02T10:36:05.4307990Z   submodules: false
+2026-12-02T10:36:05.4308347Z   set-safe-directory: true
+2026-12-02T10:36:05.4308640Z   allow-unsafe-pr-checkout: false
+2026-12-02T10:36:05.4309145Z ##[endgroup]
+2026-12-02T10:36:07.4155285Z Syncing repository: infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:07.4157431Z ##[group]Getting Git version info
+2026-12-02T10:36:07.4158489Z Working directory is '/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-02T10:36:07.4159675Z [command]/usr/bin/git version
+2026-12-02T10:36:07.4160056Z git version 2.56.1
+2026-12-02T10:36:07.4172893Z ##[endgroup]
+2026-12-02T10:36:07.4182571Z Temporarily overriding HOME='/home/runner/work/_temp/73e9db9a-9705-4b35-b5e3-e93b20ee76b0' before making global git config changes
+2026-12-02T10:36:07.4183598Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T10:36:07.4186792Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:07.4255387Z Deleting the contents of '/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-02T10:36:07.4257179Z ##[group]Initializing the repository
+2026-12-02T10:36:07.4261155Z [command]/usr/bin/git init /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:07.5049596Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T10:36:07.5050173Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T10:36:07.5050601Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T10:36:07.5051082Z hint: call:
+2026-12-02T10:36:07.5051258Z hint:
+2026-12-02T10:36:07.5051506Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T10:36:07.5051779Z hint:
+2026-12-02T10:36:07.5052072Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T10:36:07.5052473Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T10:36:07.5052782Z hint:
+2026-12-02T10:36:07.5052965Z hint: 	git branch -m <name>
+2026-12-02T10:36:07.5063045Z hint:
+2026-12-02T10:36:07.5063417Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T10:36:07.5064586Z Initialized empty Git repository in /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/.git/
+2026-12-02T10:36:07.5073375Z [command]/usr/bin/git remote add origin https://github.com/infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:07.5121311Z ##[endgroup]
+2026-12-02T10:36:07.5121719Z ##[group]Disabling automatic garbage collection
+2026-12-02T10:36:07.5124300Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T10:36:07.5146408Z ##[endgroup]
+2026-12-02T10:36:07.5146855Z ##[group]Setting up auth
+2026-12-02T10:36:07.5151843Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T10:36:07.5174849Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T10:36:07.8483102Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T10:36:07.8507322Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T10:36:07.8690014Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T10:36:07.8713263Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T10:36:07.8892956Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T10:36:07.8918534Z ##[endgroup]
+2026-12-02T10:36:07.8919079Z ##[group]Fetching the repository
+2026-12-02T10:36:07.8924424Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d3e275bdf58e392ec6f52edc33a025feb7a7f119:refs/remotes/origin/main
+2026-12-02T10:36:09.8069203Z From https://github.com/infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:09.8069966Z  * [new ref]         d3e275bdf58e392ec6f52edc33a025feb7a7f119 -> origin/main
+2026-12-02T10:36:09.8073290Z ##[endgroup]
+2026-12-02T10:36:09.8073855Z ##[group]Determining the checkout info
+2026-12-02T10:36:09.8075551Z ##[endgroup]
+2026-12-02T10:36:09.8080237Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T10:36:09.8145839Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T10:36:09.8147868Z ##[group]Checking out the ref
+2026-12-02T10:36:09.8148371Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-02T10:36:09.9276334Z Switched to a new branch 'main'
+2026-12-02T10:36:09.9281221Z branch 'main' set up to track 'origin/main'.
+2026-12-02T10:36:09.9290172Z ##[endgroup]
+2026-12-02T10:36:09.9332491Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T10:36:09.9352545Z d3e275bdf58e392ec6f52edc33a025feb7a7f119

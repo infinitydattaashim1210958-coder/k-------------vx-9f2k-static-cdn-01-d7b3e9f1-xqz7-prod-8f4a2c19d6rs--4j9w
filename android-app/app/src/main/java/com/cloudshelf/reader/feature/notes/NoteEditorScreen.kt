@@ -1,5 +1,6 @@
 package com.cloudshelf.reader.feature.notes
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.BitmapFactory
 import android.net.Uri
@@ -9,6 +10,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -29,10 +31,13 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.FormatBold
 import androidx.compose.material.icons.filled.FormatItalic
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.Preview
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -71,12 +76,19 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cloudshelf.reader.core.document.DocumentUriHelper
+import com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge
+import com.cloudshelf.reader.core.rustbridge.gen.MdBlock
+import com.cloudshelf.reader.core.rustbridge.gen.MdKind
+import com.cloudshelf.reader.core.rustbridge.gen.markdownOpen
+import com.cloudshelf.reader.core.rustbridge.gen.markdownToggleTask
+import com.cloudshelf.reader.core.security.AppLockHelper
 import com.cloudshelf.reader.data.repository.ProductivityRepository
 import com.cloudshelf.reader.domain.model.MindMapNode
 import com.cloudshelf.reader.domain.model.NoteFolder
 import com.cloudshelf.reader.domain.model.NoteItem
 import com.cloudshelf.reader.domain.model.NoteKind
 import com.cloudshelf.reader.feature.reader.PdfDocumentTools
+import com.cloudshelf.reader.feature.widgets.CloudShelfWidgets
 import com.cloudshelf.reader.feature.word.MarkdownViewBlock
 import com.cloudshelf.reader.feature.word.PureMarkdownProcessor
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -125,7 +137,8 @@ object MindMapTreeHelper {
 class NoteEditorViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context,
-    private val repo: ProductivityRepository
+    private val repo: ProductivityRepository,
+    private val bridge: ArtefactNativeBridge
 ) : ViewModel() {
 
     private val noteId: String = checkNotNull(savedStateHandle["noteId"])
@@ -139,6 +152,9 @@ class NoteEditorViewModel @Inject constructor(
     private val _status = MutableStateFlow<String?>(null)
     val status: StateFlow<String?> = _status.asStateFlow()
 
+    val isNativeMarkdownAvailable: Boolean
+        get() = bridge.isNativeAvailable
+
     init {
         viewModelScope.launch {
             _note.value = repo.getNoteById(noteId) ?: NoteItem(
@@ -147,6 +163,11 @@ class NoteEditorViewModel @Inject constructor(
                 contentMarkdown = ""
             )
         }
+    }
+
+    fun parseNativeMarkdownBlocks(source: String): List<MdBlock> {
+        if (!bridge.isNativeAvailable) return emptyList()
+        return runCatching { markdownOpen(source).blocks }.getOrDefault(emptyList())
     }
 
     fun updateTitle(title: String) {
@@ -163,9 +184,15 @@ class NoteEditorViewModel @Inject constructor(
         updateContent(next)
     }
 
-    fun toggleMarkdownTask(lineIdx: Int) {
+    fun toggleMarkdownTask(lineOrBlockIdx: Int, useNativeBlockIndex: Boolean = false) {
         val current = _note.value?.contentMarkdown.orEmpty()
-        updateContent(PureMarkdownProcessor.toggleTaskAtLine(current, lineIdx))
+        val updated = if (useNativeBlockIndex && bridge.isNativeAvailable) {
+            runCatching { markdownToggleTask(current, lineOrBlockIdx.toUInt()).source }
+                .getOrElse { PureMarkdownProcessor.toggleTaskAtLine(current, lineOrBlockIdx) }
+        } else {
+            PureMarkdownProcessor.toggleTaskAtLine(current, lineOrBlockIdx)
+        }
+        updateContent(updated)
         save()
     }
 
@@ -244,6 +271,8 @@ fun NoteEditorScreen(
     onEditPhoto: (String) -> Unit,
     viewModel: NoteEditorViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
+    val activity = context as? Activity
     val note by viewModel.note.collectAsState()
     val folders by viewModel.folders.collectAsState()
     val status by viewModel.status.collectAsState()
@@ -266,6 +295,44 @@ fun NoteEditorScreen(
     }
 
     val current = note ?: return
+    var isNoteLocked by remember(current.id) { mutableStateOf(AppLockHelper.isNoteLocked(context, current.id)) }
+    var noteUnlockedInSession by remember(current.id) { mutableStateOf(!AppLockHelper.isNoteLocked(context, current.id)) }
+
+    LaunchedEffect(current.id, isNoteLocked) {
+        if (isNoteLocked && !noteUnlockedInSession && activity != null) {
+            AppLockHelper.authenticate(
+                activity = activity,
+                title = "Unlock Protected Note",
+                subtitle = current.title.ifBlank { "Private Note" },
+                onCancelled = onBack
+            ) {
+                noteUnlockedInSession = true
+            }
+        }
+    }
+
+    if (isNoteLocked && !noteUnlockedInSession) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(Icons.Default.Lock, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                Text("This note is locked", style = MaterialTheme.typography.titleMedium)
+                Button(onClick = {
+                    if (activity != null) {
+                        AppLockHelper.authenticate(
+                            activity = activity,
+                            title = "Unlock Protected Note",
+                            onCancelled = onBack
+                        ) { noteUnlockedInSession = true }
+                    } else {
+                        noteUnlockedInSession = true
+                    }
+                }) {
+                    Text("Unlock Note")
+                }
+            }
+        }
+        return
+    }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },
@@ -303,6 +370,31 @@ fun NoteEditorScreen(
                                 onClick = { viewModel.setFolder(f.id); showFolderMenu = false }
                             )
                         }
+                    }
+                    IconButton(onClick = {
+                        if (!isNoteLocked) {
+                            AppLockHelper.setNoteLocked(context, current.id, true)
+                            isNoteLocked = true
+                            noteUnlockedInSession = true
+                            CloudShelfWidgets.refreshAll(context)
+                        } else if (activity != null) {
+                            AppLockHelper.authenticate(activity, "Remove Note Lock") {
+                                AppLockHelper.setNoteLocked(context, current.id, false)
+                                isNoteLocked = false
+                                noteUnlockedInSession = true
+                                CloudShelfWidgets.refreshAll(context)
+                            }
+                        } else {
+                            AppLockHelper.setNoteLocked(context, current.id, false)
+                            isNoteLocked = false
+                            noteUnlockedInSession = true
+                            CloudShelfWidgets.refreshAll(context)
+                        }
+                    }) {
+                        Icon(
+                            if (isNoteLocked) Icons.Default.Lock else Icons.Default.LockOpen,
+                            contentDescription = if (isNoteLocked) "Unlock note" else "Lock note"
+                        )
                     }
                     IconButton(onClick = { viewModel.exportPdf() }) {
                         Icon(Icons.Default.PictureAsPdf, contentDescription = "Export PDF")
@@ -367,8 +459,8 @@ fun NoteEditorScreen(
                 }
 
                 if (previewMarkdown) {
-                    val blocks = remember(current.contentMarkdown) {
-                        PureMarkdownProcessor.parse(current.contentMarkdown)
+                    val nativeBlocks = remember(current.contentMarkdown, viewModel.isNativeMarkdownAvailable) {
+                        viewModel.parseNativeMarkdownBlocks(current.contentMarkdown)
                     }
                     Surface(
                         tonalElevation = 1.dp,
@@ -376,27 +468,84 @@ fun NoteEditorScreen(
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (blocks.isEmpty()) {
-                                Text("Nothing to preview yet.", style = MaterialTheme.typography.bodyMedium)
-                            }
-                            blocks.forEach { block ->
-                                when (block) {
-                                    is MarkdownViewBlock.Heading -> Text(block.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                    is MarkdownViewBlock.TaskItem -> Row(
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        modifier = Modifier.clickable { viewModel.toggleMarkdownTask(block.lineIndex) }
-                                    ) {
-                                        Checkbox(checked = block.checked, onCheckedChange = { viewModel.toggleMarkdownTask(block.lineIndex) })
-                                        Text(
-                                            block.text,
-                                            textDecoration = if (block.checked) TextDecoration.LineThrough else TextDecoration.None
-                                        )
+                            if (nativeBlocks.isNotEmpty()) {
+                                nativeBlocks.forEachIndexed { bIdx, block ->
+                                    val renderedText = block.spans.joinToString("") { it.text }.ifBlank { block.edit }
+                                    when (block.kind) {
+                                        MdKind.HEADING -> Text(renderedText, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                        MdKind.ITEM -> {
+                                            val checked = block.checked
+                                            if (checked != null) {
+                                                Row(
+                                                    verticalAlignment = Alignment.CenterVertically,
+                                                    modifier = Modifier.clickable { viewModel.toggleMarkdownTask(bIdx, useNativeBlockIndex = true) }
+                                                ) {
+                                                    Checkbox(
+                                                        checked = checked,
+                                                        onCheckedChange = { viewModel.toggleMarkdownTask(bIdx, useNativeBlockIndex = true) }
+                                                    )
+                                                    Text(
+                                                        renderedText,
+                                                        textDecoration = if (checked) TextDecoration.LineThrough else TextDecoration.None
+                                                    )
+                                                }
+                                            } else {
+                                                val prefix = block.number?.let { "$it. " } ?: "• "
+                                                Text("$prefix$renderedText")
+                                            }
+                                        }
+                                        MdKind.QUOTE -> Text("“$renderedText”", fontWeight = FontWeight.Medium)
+                                        MdKind.CODE -> Text(block.edit, style = MaterialTheme.typography.bodySmall)
+                                        MdKind.RULE -> HorizontalDivider()
+                                        MdKind.TABLE -> {
+                                            val cols = block.columns.toInt().coerceAtLeast(1)
+                                            val byRow = block.cells.groupBy { it.row.toInt() }.toSortedMap()
+                                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                                byRow.values.forEach { rowCells ->
+                                                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                                        for (c in 0 until cols) {
+                                                            val cellText = rowCells.firstOrNull { it.col.toInt() == c }
+                                                                ?.spans?.joinToString("") { it.text }.orEmpty()
+                                                            Text(
+                                                                text = cellText,
+                                                                fontWeight = if (rowCells.firstOrNull()?.header == true) FontWeight.Bold else FontWeight.Normal,
+                                                                style = MaterialTheme.typography.bodySmall,
+                                                                modifier = Modifier.weight(1f)
+                                                            )
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                        else -> Text(renderedText)
                                     }
-                                    is MarkdownViewBlock.BulletItem -> Text("• ${block.text}")
-                                    is MarkdownViewBlock.Quote -> Text("“${block.text}”", fontWeight = FontWeight.Medium)
-                                    is MarkdownViewBlock.CodeBlock -> Text(block.code, style = MaterialTheme.typography.bodySmall)
-                                    is MarkdownViewBlock.Divider -> HorizontalDivider()
-                                    is MarkdownViewBlock.Paragraph -> Text(block.text)
+                                }
+                            } else {
+                                val blocks = remember(current.contentMarkdown) {
+                                    PureMarkdownProcessor.parse(current.contentMarkdown)
+                                }
+                                if (blocks.isEmpty()) {
+                                    Text("Nothing to preview yet.", style = MaterialTheme.typography.bodyMedium)
+                                }
+                                blocks.forEach { block ->
+                                    when (block) {
+                                        is MarkdownViewBlock.Heading -> Text(block.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                                        is MarkdownViewBlock.TaskItem -> Row(
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            modifier = Modifier.clickable { viewModel.toggleMarkdownTask(block.lineIndex) }
+                                        ) {
+                                            Checkbox(checked = block.checked, onCheckedChange = { viewModel.toggleMarkdownTask(block.lineIndex) })
+                                            Text(
+                                                block.text,
+                                                textDecoration = if (block.checked) TextDecoration.LineThrough else TextDecoration.None
+                                            )
+                                        }
+                                        is MarkdownViewBlock.BulletItem -> Text("• ${block.text}")
+                                        is MarkdownViewBlock.Quote -> Text("“${block.text}”", fontWeight = FontWeight.Medium)
+                                        is MarkdownViewBlock.CodeBlock -> Text(block.code, style = MaterialTheme.typography.bodySmall)
+                                        is MarkdownViewBlock.Divider -> HorizontalDivider()
+                                        is MarkdownViewBlock.Paragraph -> Text(block.text)
+                                    }
                                 }
                             }
                         }

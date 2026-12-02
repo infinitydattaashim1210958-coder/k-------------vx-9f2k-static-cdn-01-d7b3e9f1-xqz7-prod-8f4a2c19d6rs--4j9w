@@ -71,6 +71,7 @@ import com.cloudshelf.reader.core.design.MotionSettings
 import com.cloudshelf.reader.core.design.MotionStyle
 import com.cloudshelf.reader.core.design.Wallpaper
 import com.cloudshelf.reader.core.pdf.OnlinePdfCacheManager
+import com.cloudshelf.reader.core.security.AppLockHelper
 import com.cloudshelf.reader.core.security.DigitalIdStore
 import com.cloudshelf.reader.core.security.OfflineVaultManager
 import com.cloudshelf.reader.domain.model.DigitalIdRecord
@@ -180,6 +181,8 @@ fun SettingsScreen(
     var p12Password by remember { mutableStateOf("") }
     var showCreateIdDialog by remember { mutableStateOf(false) }
     var showNoticesDialog by remember { mutableStateOf(false) }
+    var appLockEnabled by remember { mutableStateOf(AppLockHelper.isAppLockEnabled(context)) }
+    val deviceCanLock = remember { AppLockHelper.canLock(context) }
 
     LaunchedEffect(Unit) { viewModel.refreshStorageStats() }
     LaunchedEffect(message) {
@@ -364,6 +367,37 @@ fun SettingsScreen(
                             )
                         }
                     }
+                }
+            }
+
+            // Security & App Lock
+            item {
+                GlassSurfaceCard(modifier = Modifier.fillMaxWidth()) {
+                    Text("Security & App Lock", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                    Spacer(Modifier.height(6.dp))
+                    SettingSwitchRow(
+                        title = "App Lock (Biometrics / Device PIN)",
+                        checked = appLockEnabled,
+                        onCheckedChange = { wantEnable ->
+                            if (!deviceCanLock) {
+                                scope.launch {
+                                    snackbar.showSnackbar("Configure a device PIN, pattern, or biometric in Android Settings first.")
+                                }
+                            } else {
+                                appLockEnabled = wantEnable
+                                AppLockHelper.setAppLockEnabled(context, wantEnable)
+                            }
+                        }
+                    )
+                    Text(
+                        text = if (deviceCanLock) {
+                            "Require fingerprint, face, or device PIN when launching CloudShelf or Quick To-Do."
+                        } else {
+                            "Set a screen lock in Android Settings to enable biometric or PIN protection."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
 

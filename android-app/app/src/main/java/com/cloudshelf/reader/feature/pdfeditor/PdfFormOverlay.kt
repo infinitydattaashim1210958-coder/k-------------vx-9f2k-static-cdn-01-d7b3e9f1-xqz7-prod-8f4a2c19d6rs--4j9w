@@ -46,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
@@ -53,6 +54,25 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.cloudshelf.reader.core.rustbridge.gen.WidgetInfo
 import kotlin.math.roundToInt
+
+data class FormOptionItem(
+    val exportValue: String,
+    val label: String,
+)
+
+object FormOptionPairParser {
+    /**
+     * Rust `pdfcraft` returns alternating `[export0, label0, export1, label1, ...]` pairs.
+     */
+    fun parsePairs(rawOptions: List<String>): List<FormOptionItem> {
+        if (rawOptions.isEmpty()) return emptyList()
+        return rawOptions.chunked(2).mapNotNull { pair ->
+            val exp = pair.firstOrNull() ?: return@mapNotNull null
+            val lbl = pair.getOrElse(1) { exp }.ifBlank { exp }
+            FormOptionItem(exportValue = exp, label = lbl)
+        }
+    }
+}
 
 /**
  * Interactive PDF AcroForm overlay placed over each rendered page showing clickable hit targets
@@ -72,6 +92,7 @@ fun PdfFormPageOverlay(
     }
     if (pageWidgets.isEmpty() || pageWidthPts <= 0f || pageHeightPts <= 0f) return
 
+    val density = LocalDensity.current
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val wPx = constraints.maxWidth.toFloat()
         val hPx = constraints.maxHeight.toFloat()
@@ -82,6 +103,8 @@ fun PdfFormPageOverlay(
             val y1 = (w.rect[3] / pageHeightPts).coerceIn(0f, 1f) * hPx
             val boxW = (x1 - x0).coerceAtLeast(18f)
             val boxH = (y1 - y0).coerceAtLeast(14f)
+            val boxWDp = with(density) { boxW.toDp() }.coerceAtLeast(16.dp)
+            val boxHDp = with(density) { boxH.toDp() }.coerceAtLeast(14.dp)
 
             Surface(
                 color = Color(0xFF1B6EF3).copy(alpha = 0.08f),
@@ -89,10 +112,7 @@ fun PdfFormPageOverlay(
                 shape = RoundedCornerShape(3.dp),
                 modifier = Modifier
                     .offset { IntOffset(x0.roundToInt(), y0.roundToInt()) }
-                    .size(
-                        width = (boxW / (wPx / 360f)).coerceIn(18f, 320f).dp,
-                        height = (boxH / (hPx / 500f)).coerceIn(14f, 160f).dp
-                    )
+                    .size(width = boxWDp, height = boxHDp)
                     .clickable(enabled = !w.readOnly) { onWidgetClick(w) }
             ) {
                 Box(Modifier.fillMaxSize())
@@ -225,15 +245,16 @@ fun PdfFormSheet(
 
                                     "radio" -> {
                                         val selectedExport = draftTextValues[fieldName] ?: primary.value.orEmpty()
-                                        val options = itemsForField.mapNotNull { it.export?.takeIf { e -> e.isNotBlank() } }
-                                            .ifEmpty { primary.options }
-                                        options.forEach { opt ->
-                                            val isSelected = selectedExport == opt
+                                        val radioItems = itemsForField
+                                            .mapNotNull { w -> w.export?.takeIf { e -> e.isNotBlank() }?.let { FormOptionItem(it, it) } }
+                                            .ifEmpty { FormOptionPairParser.parsePairs(primary.options) }
+                                        radioItems.forEach { opt ->
+                                            val isSelected = selectedExport == opt.exportValue
                                             Row(
                                                 modifier = Modifier
                                                     .fillMaxWidth()
                                                     .clickable(enabled = !primary.readOnly) {
-                                                        draftTextValues[fieldName] = opt
+                                                        draftTextValues[fieldName] = opt.exportValue
                                                     }
                                                     .padding(vertical = 4.dp),
                                                 verticalAlignment = Alignment.CenterVertically,
@@ -244,7 +265,7 @@ fun PdfFormSheet(
                                                     contentDescription = null,
                                                     tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                                                 )
-                                                Text(opt)
+                                                Text(opt.label)
                                             }
                                         }
                                     }
@@ -252,19 +273,24 @@ fun PdfFormSheet(
                                     "combo", "list" -> {
                                         var expanded by remember { mutableStateOf(false) }
                                         val currentVal = draftTextValues[fieldName].orEmpty()
+                                        val optionItems = remember(primary.options) {
+                                            FormOptionPairParser.parsePairs(primary.options)
+                                        }
+                                        val currentLabel = optionItems.firstOrNull { it.exportValue == currentVal }?.label
+                                            ?: currentVal
                                         Box {
                                             OutlinedButton(
                                                 onClick = { if (!primary.readOnly) expanded = true },
                                                 modifier = Modifier.fillMaxWidth()
                                             ) {
-                                                Text(currentVal.ifBlank { "Select option (${primary.options.size})" })
+                                                Text(currentLabel.ifBlank { "Select option (${optionItems.size})" })
                                             }
                                             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-                                                primary.options.forEach { option ->
+                                                optionItems.forEach { option ->
                                                     DropdownMenuItem(
-                                                        text = { Text(option) },
+                                                        text = { Text(option.label) },
                                                         onClick = {
-                                                            draftTextValues[fieldName] = option
+                                                            draftTextValues[fieldName] = option.exportValue
                                                             expanded = false
                                                         }
                                                     )

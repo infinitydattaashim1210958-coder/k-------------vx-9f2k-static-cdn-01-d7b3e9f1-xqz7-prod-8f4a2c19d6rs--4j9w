@@ -120,6 +120,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -127,7 +128,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cloudshelf.reader.core.design.GlassSurfaceCard
-import com.cloudshelf.reader.core.design.ProvideBackdrop
 import com.cloudshelf.reader.core.design.cloudGlass
 import com.cloudshelf.reader.core.document.DocumentUriHelper
 import com.cloudshelf.reader.core.engine.DocumentEngine
@@ -135,6 +135,7 @@ import com.cloudshelf.reader.core.engine.DocumentEngineRegistry
 import com.cloudshelf.reader.core.engine.PdfDocumentEngine
 import com.cloudshelf.reader.core.pdf.OnlinePdfCacheManager
 import com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge
+import com.cloudshelf.reader.core.rustbridge.gen.MobileException
 import com.cloudshelf.reader.core.rustbridge.gen.WidgetInfo
 import com.cloudshelf.reader.core.security.DigitalIdStore
 import com.cloudshelf.reader.core.security.OfflineVaultManager
@@ -233,7 +234,11 @@ class PdfReaderViewModel @Inject constructor(
         openDocument()
     }
 
-    private fun openDocument() {
+    fun submitDocumentPassword(password: String) {
+        openDocument(password = password)
+    }
+
+    private fun openDocument(password: String? = null) {
         viewModelScope.launch {
             try {
                 _state.value = ReaderControllerState(isLoading = true)
@@ -271,7 +276,11 @@ class PdfReaderViewModel @Inject constructor(
                 }
 
                 engine = docEngine
-                docEngine.open(descriptor, title)
+                if (docEngine is PdfDocumentEngine) {
+                    docEngine.open(descriptor, title, password)
+                } else {
+                    docEngine.open(descriptor, title)
+                }
                 val count = docEngine.pageCount
 
                 // P0 fix: directly fetch persisted reading progress instead of defaulting to 0
@@ -310,6 +319,20 @@ class PdfReaderViewModel @Inject constructor(
                     formWidgets = widgets,
                     workingFilePath = workingPath,
                     isLocalDocument = isLocal
+                )
+            } catch (_: MobileException.NeedsPassword) {
+                _state.value = ReaderControllerState(
+                    isLoading = false,
+                    bookTitle = localTitleArg ?: bookId,
+                    needsPassword = true,
+                    passwordError = null
+                )
+            } catch (_: MobileException.WrongPassword) {
+                _state.value = ReaderControllerState(
+                    isLoading = false,
+                    bookTitle = localTitleArg ?: bookId,
+                    needsPassword = true,
+                    passwordError = "Incorrect password. Please try again."
                 )
             } catch (e: Exception) {
                 _state.value = ReaderControllerState(
@@ -571,6 +594,7 @@ class PdfReaderViewModel @Inject constructor(
         password: String,
         reason: String,
         location: String,
+        strokesNorm: List<List<Pair<Float, Float>>>?,
         typedName: String?
     ) {
         val pdf = engine as? PdfDocumentEngine ?: return
@@ -588,7 +612,14 @@ class PdfReaderViewModel @Inject constructor(
                 put("out", out.absolutePath)
                 if (reason.isNotBlank()) put("reason", reason)
                 if (location.isNotBlank()) put("location", location)
-                if (!typedName.isNullOrBlank()) put("graphic", mapOf("text" to typedName))
+                if (!strokesNorm.isNullOrEmpty()) {
+                    put(
+                        "graphic",
+                        mapOf("strokes" to strokesNorm.map { s -> s.map { listOf(it.first.toDouble(), it.second.toDouble()) } })
+                    )
+                } else if (!typedName.isNullOrBlank()) {
+                    put("graphic", mapOf("text" to typedName))
+                }
             }
             pdf.executeTool("sign_document", args)
                 .onSuccess {
@@ -601,6 +632,20 @@ class PdfReaderViewModel @Inject constructor(
                 }
                 .onFailure { err ->
                     _state.value = _state.value.copy(statusBanner = err.message ?: "Signing failed")
+                }
+        }
+    }
+
+    fun trustSigner(fieldName: String) {
+        val pdf = engine as? PdfDocumentEngine ?: return
+        viewModelScope.launch {
+            pdf.trustSignerCertificate(fieldName, appContext.cacheDir)
+                .onSuccess {
+                    _state.value = _state.value.copy(statusBanner = "Trusted signer certificate for $fieldName")
+                    refreshSignatures()
+                }
+                .onFailure { err ->
+                    _state.value = _state.value.copy(statusBanner = err.message ?: "Failed to trust certificate")
                 }
         }
     }
@@ -968,8 +1013,7 @@ fun PdfReaderScreen(
         onDispose { ReadAloudService.hide(context) }
     }
 
-    ProvideBackdrop {
-        Scaffold(
+    Scaffold(
             snackbarHost = { SnackbarHost(snackbarHost) },
             topBar = {
                 if (!state.isFullscreen) {
@@ -1145,7 +1189,7 @@ fun PdfReaderScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 10.dp, vertical = 4.dp)
-                            .cloudGlass(cornerRadius = 18.dp)
+                            .cloudGlass(shape = RoundedCornerShape(18.dp))
                             .horizontalScroll(rememberScrollState())
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -1335,8 +1379,12 @@ fun PdfReaderScreen(
                                         },
                                         onLongPressWord = { pt -> viewModel.selectWordAt(pageIdx, pt) },
                                         onWidgetClick = { w ->
-                                            focusedFormField = w.field
-                                            showFormsSheet = true
+                                            if (w.kind.lowercase() == "checkbox" && !w.readOnly) {
+                                                viewModel.submitFormValues(mapOf(w.field to !w.on))
+                                            } else {
+                                                focusedFormField = w.field
+                                                showFormsSheet = true
+                                            }
                                         },
                                         onDoubleTapZoom = {
                                             gestureScale = if (gestureScale > 1.2f) 1f else 2.1f
@@ -1425,8 +1473,12 @@ fun PdfReaderScreen(
                                                 },
                                                 onLongPressWord = { pt -> viewModel.selectWordAt(pageIdx, pt) },
                                                 onWidgetClick = { w ->
-                                                    focusedFormField = w.field
-                                                    showFormsSheet = true
+                                                    if (w.kind.lowercase() == "checkbox" && !w.readOnly) {
+                                                        viewModel.submitFormValues(mapOf(w.field to !w.on))
+                                                    } else {
+                                                        focusedFormField = w.field
+                                                        showFormsSheet = true
+                                                    }
                                                 },
                                                 onDoubleTapZoom = {
                                                     gestureScale = if (gestureScale > 1.2f) 1f else 2.0f
@@ -1460,8 +1512,12 @@ fun PdfReaderScreen(
                                                 },
                                                 onLongPressWord = { pt -> viewModel.selectWordAt(pageIdx + 1, pt) },
                                                 onWidgetClick = { w ->
-                                                    focusedFormField = w.field
-                                                    showFormsSheet = true
+                                                    if (w.kind.lowercase() == "checkbox" && !w.readOnly) {
+                                                        viewModel.submitFormValues(mapOf(w.field to !w.on))
+                                                    } else {
+                                                        focusedFormField = w.field
+                                                        showFormsSheet = true
+                                                    }
                                                 },
                                                 onDoubleTapZoom = {
                                                     gestureScale = if (gestureScale > 1.2f) 1f else 2.0f
@@ -1495,8 +1551,12 @@ fun PdfReaderScreen(
                                             },
                                             onLongPressWord = { pt -> viewModel.selectWordAt(pageIdx, pt) },
                                             onWidgetClick = { w ->
-                                                focusedFormField = w.field
-                                                showFormsSheet = true
+                                                if (w.kind.lowercase() == "checkbox" && !w.readOnly) {
+                                                    viewModel.submitFormValues(mapOf(w.field to !w.on))
+                                                } else {
+                                                    focusedFormField = w.field
+                                                    showFormsSheet = true
+                                                }
                                             },
                                             onDoubleTapZoom = {
                                                 gestureScale = if (gestureScale > 1.2f) 1f else 2.2f
@@ -1634,7 +1694,6 @@ fun PdfReaderScreen(
                 }
             }
         }
-    }
 
     pendingTextAnchor?.let { (pageIdx, pair) ->
         val (anchor, isPopupNote) = pair
@@ -1816,12 +1875,46 @@ fun PdfReaderScreen(
                     )
                 )
             },
-            onSignWithDigitalId = { record, pw, reason, location, _, typedName ->
-                viewModel.signWithDigitalId(record, pw, reason, location, typedName)
+            onSignWithDigitalId = { record, pw, reason, location, strokesNorm, typedName ->
+                viewModel.signWithDigitalId(record, pw, reason, location, strokesNorm, typedName)
             },
             onImportPkcs12 = viewModel::importPkcs12,
             onCreateSelfSignedId = viewModel::createSelfSignedId,
+            onTrustSigner = viewModel::trustSigner,
             onDismiss = { showSignaturesSheet = false }
+        )
+    }
+
+    if (state.needsPassword) {
+        var docPasswordInput by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = onBack,
+            title = { Text("Password Required") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = state.passwordError ?: "This document is encrypted. Enter its password to unlock.",
+                        color = if (state.passwordError != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = docPasswordInput,
+                        onValueChange = { docPasswordInput = it },
+                        label = { Text("Document password") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { viewModel.submitDocumentPassword(docPasswordInput) },
+                    enabled = docPasswordInput.isNotEmpty()
+                ) { Text("Unlock") }
+            },
+            dismissButton = {
+                TextButton(onClick = onBack) { Text("Cancel") }
+            }
         )
     }
 

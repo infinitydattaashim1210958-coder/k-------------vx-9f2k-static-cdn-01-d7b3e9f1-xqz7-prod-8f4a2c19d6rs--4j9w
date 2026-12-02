@@ -1,0 +1,338 @@
+﻿2026-12-02T10:36:03.1560217Z Current runner version: '2.338.2'
+2026-12-02T10:36:03.1578632Z ##[group]Runner Image Provisioner
+2026-12-02T10:36:03.1579369Z Hosted Compute Agent
+2026-12-02T10:36:03.1579906Z Version: 20261111.635
+2026-12-02T10:36:03.1580457Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T10:36:03.1581057Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T10:36:03.1581621Z Worker ID: {ecd9a679-13f3-4ca9-b291-b72d1c9e446f}
+2026-12-02T10:36:03.1582219Z Region: centralus
+2026-12-02T10:36:03.1582694Z Cloud: Azure
+2026-12-02T10:36:03.1583159Z ##[endgroup]
+2026-12-02T10:36:03.1584149Z ##[group]Operating System
+2026-12-02T10:36:03.1584968Z Ubuntu
+2026-12-02T10:36:03.1585507Z 26.04.1
+2026-12-02T10:36:03.1586036Z LTS
+2026-12-02T10:36:03.1586527Z ##[endgroup]
+2026-12-02T10:36:03.1587031Z ##[group]Runner Image
+2026-12-02T10:36:03.1587559Z Image: ubuntu-26.04
+2026-12-02T10:36:03.1588105Z Version: 20261122.9.1
+2026-12-02T10:36:03.1589213Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T10:36:03.1590538Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T10:36:03.1591361Z ##[endgroup]
+2026-12-02T10:36:03.1592486Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T10:36:03.1594216Z Contents: read
+2026-12-02T10:36:03.1594925Z Metadata: read
+2026-12-02T10:36:03.1595420Z Packages: read
+2026-12-02T10:36:03.1596253Z ##[endgroup]
+2026-12-02T10:36:03.1598244Z Secret source: Actions
+2026-12-02T10:36:03.1599117Z Cache mode: write
+2026-12-02T10:36:03.1599718Z Prepare workflow directory
+2026-12-02T10:36:03.1961702Z Prepare all required actions
+2026-12-02T10:36:03.2020219Z Getting action download info
+2026-12-02T10:36:03.5650102Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T10:36:03.6293823Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:39008827e6b4319a349e9a42dfc90579dd25f1ca)
+2026-12-02T10:36:03.8947163Z Complete job name: rust-engine-tests
+2026-12-02T10:36:03.9612479Z ##[group]Run actions/checkout@v4
+2026-12-02T10:36:03.9613271Z with:
+2026-12-02T10:36:03.9614209Z   repository: infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:03.9618544Z   token: ***
+2026-12-02T10:36:03.9619063Z   ssh-strict: true
+2026-12-02T10:36:03.9619560Z   ssh-user: git
+2026-12-02T10:36:03.9620067Z   persist-credentials: true
+2026-12-02T10:36:03.9620605Z   clean: true
+2026-12-02T10:36:03.9621123Z   sparse-checkout-cone-mode: true
+2026-12-02T10:36:03.9621717Z   fetch-depth: 1
+2026-12-02T10:36:03.9622241Z   fetch-tags: false
+2026-12-02T10:36:03.9622745Z   show-progress: true
+2026-12-02T10:36:03.9623249Z   lfs: false
+2026-12-02T10:36:03.9623729Z   submodules: false
+2026-12-02T10:36:03.9624251Z   set-safe-directory: true
+2026-12-02T10:36:03.9624993Z   allow-unsafe-pr-checkout: false
+2026-12-02T10:36:03.9625761Z ##[endgroup]
+2026-12-02T10:36:04.2181274Z Syncing repository: infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:04.2184974Z ##[group]Getting Git version info
+2026-12-02T10:36:04.2187296Z Working directory is '/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-02T10:36:04.2190350Z [command]/usr/bin/git version
+2026-12-02T10:36:04.2211477Z git version 2.56.1
+2026-12-02T10:36:04.2232968Z ##[endgroup]
+2026-12-02T10:36:04.2252752Z Temporarily overriding HOME='/home/runner/work/_temp/6524c2f0-b36d-46a9-9dff-5a0db3424821' before making global git config changes
+2026-12-02T10:36:04.2255417Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T10:36:04.2268821Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:04.2338592Z Deleting the contents of '/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-02T10:36:04.2349566Z ##[group]Initializing the repository
+2026-12-02T10:36:04.2365067Z [command]/usr/bin/git init /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:04.2451136Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T10:36:04.2452881Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T10:36:04.2454254Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T10:36:04.2455608Z hint: call:
+2026-12-02T10:36:04.2456282Z hint:
+2026-12-02T10:36:04.2457068Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T10:36:04.2458085Z hint:
+2026-12-02T10:36:04.2458983Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T10:36:04.2460335Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T10:36:04.2461447Z hint:
+2026-12-02T10:36:04.2462109Z hint: 	git branch -m <name>
+2026-12-02T10:36:04.2462873Z hint:
+2026-12-02T10:36:04.2463872Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T10:36:04.2479437Z Initialized empty Git repository in /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/.git/
+2026-12-02T10:36:04.2490409Z [command]/usr/bin/git remote add origin https://github.com/infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:04.2540373Z ##[endgroup]
+2026-12-02T10:36:04.2541999Z ##[group]Disabling automatic garbage collection
+2026-12-02T10:36:04.2543643Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T10:36:04.2574841Z ##[endgroup]
+2026-12-02T10:36:04.2576284Z ##[group]Setting up auth
+2026-12-02T10:36:04.2586784Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T10:36:04.2615696Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T10:36:04.3027607Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T10:36:04.3055249Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T10:36:04.3246752Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T10:36:04.3273361Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T10:36:04.3471247Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T10:36:04.3559949Z ##[endgroup]
+2026-12-02T10:36:04.3561033Z ##[group]Fetching the repository
+2026-12-02T10:36:04.3568075Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d3e275bdf58e392ec6f52edc33a025feb7a7f119:refs/remotes/origin/main
+2026-12-02T10:36:06.2628279Z From https://github.com/infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:06.2631733Z  * [new ref]         d3e275bdf58e392ec6f52edc33a025feb7a7f119 -> origin/main
+2026-12-02T10:36:06.2637346Z ##[endgroup]
+2026-12-02T10:36:06.2639226Z ##[group]Determining the checkout info
+2026-12-02T10:36:06.2640930Z ##[endgroup]
+2026-12-02T10:36:06.2641989Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T10:36:06.2683297Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T10:36:06.2708885Z ##[group]Checking out the ref
+2026-12-02T10:36:06.2711023Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-02T10:36:06.3908356Z Switched to a new branch 'main'
+2026-12-02T10:36:06.3911829Z branch 'main' set up to track 'origin/main'.
+2026-12-02T10:36:06.3919663Z ##[endgroup]
+2026-12-02T10:36:06.3952195Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T10:36:06.3969509Z d3e275bdf58e392ec6f52edc33a025feb7a7f119
+2026-12-02T10:36:06.4554904Z ##[group]Run dtolnay/rust-toolchain@stable
+2026-12-02T10:36:06.4556137Z with:
+2026-12-02T10:36:06.4557020Z   toolchain: stable
+2026-12-02T10:36:06.4558018Z ##[endgroup]
+2026-12-02T10:36:06.4645060Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-12-02T10:36:06.4721425Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-12-02T10:36:06.4722732Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-12-02T10:36:06.4724997Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-12-02T10:36:06.4726957Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-12-02T10:36:06.4728148Z [36;1m  exit 1[0m
+2026-12-02T10:36:06.4729374Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-12-02T10:36:06.4730879Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-12-02T10:36:06.4732789Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4734854Z [36;1m  else[0m
+2026-12-02T10:36:06.4736338Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4738051Z [36;1m  fi[0m
+2026-12-02T10:36:06.4739235Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-12-02T10:36:06.4741090Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4742736Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-12-02T10:36:06.4744628Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4746424Z [36;1melse[0m
+2026-12-02T10:36:06.4747332Z [36;1m  delimiter=EOF[0m
+2026-12-02T10:36:06.4748525Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-12-02T10:36:06.4750357Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:06.4751940Z [36;1mfi[0m
+2026-12-02T10:36:06.4780196Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.4781468Z env:
+2026-12-02T10:36:06.4782344Z   toolchain: stable
+2026-12-02T10:36:06.4783217Z ##[endgroup]
+2026-12-02T10:36:06.4890610Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=24]
+2026-12-02T10:36:06.4898949Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-12-02T10:36:06.4949905Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-12-02T10:36:06.4951538Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-12-02T10:36:06.4971817Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.4973095Z ##[endgroup]
+2026-12-02T10:36:06.5034214Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=13]
+2026-12-02T10:36:06.5042740Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-12-02T10:36:06.5093115Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-12-02T10:36:06.5094709Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-12-02T10:36:06.5097199Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-12-02T10:36:06.5099735Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-12-02T10:36:06.5100857Z [36;1mfi[0m
+2026-12-02T10:36:06.5119602Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.5120942Z env:
+2026-12-02T10:36:06.5121772Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:06.5123163Z ##[endgroup]
+2026-12-02T10:36:06.5182239Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=13]
+2026-12-02T10:36:06.5188888Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-12-02T10:36:06.5203074Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-12-02T10:36:06.5220518Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+2026-12-02T10:36:06.5261784Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-12-02T10:36:06.5264851Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-12-02T10:36:06.5266668Z [36;1mflags=()[0m
+2026-12-02T10:36:06.5267920Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-12-02T10:36:06.5269752Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-12-02T10:36:06.5271939Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-12-02T10:36:06.5273481Z [36;1mlog=$(mktemp)[0m
+2026-12-02T10:36:06.5274683Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-12-02T10:36:06.5275768Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-12-02T10:36:06.5277673Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-12-02T10:36:06.5279709Z [36;1m    break[0m
+2026-12-02T10:36:06.5280613Z [36;1m  else[0m
+2026-12-02T10:36:06.5281498Z [36;1m    status=$?[0m
+2026-12-02T10:36:06.5282396Z [36;1m  fi[0m
+2026-12-02T10:36:06.5283489Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-12-02T10:36:06.5285611Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-12-02T10:36:06.5287228Z [36;1m    exit "$status"[0m
+2026-12-02T10:36:06.5288155Z [36;1m  fi[0m
+2026-12-02T10:36:06.5289494Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-12-02T10:36:06.5290994Z [36;1m  sleep 30[0m
+2026-12-02T10:36:06.5291839Z [36;1mdone[0m
+2026-12-02T10:36:06.5311874Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:06.5313047Z env:
+2026-12-02T10:36:06.5313873Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:06.5315195Z   toolchain: stable
+2026-12-02T10:36:06.5316047Z   targets: 
+2026-12-02T10:36:06.5316867Z   components: 
+2026-12-02T10:36:06.5317830Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-12-02T10:36:06.5319625Z ##[endgroup]
+2026-12-02T10:36:06.7358230Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+2026-12-02T10:36:06.9072493Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+2026-12-02T10:36:06.9185640Z info: removing previous version of component rustfmt
+2026-12-02T10:36:06.9203710Z info: removing previous version of component clippy
+2026-12-02T10:36:06.9212629Z info: removing previous version of component cargo
+2026-12-02T10:36:06.9242894Z info: removing previous version of component rust-std
+2026-12-02T10:36:06.9269280Z info: removing previous version of component rustc
+2026-12-02T10:36:06.9300242Z info: downloading 5 components
+2026-12-02T10:36:15.2587346Z 
+2026-12-02T10:36:15.2647157Z   stable-x86_64-unknown-linux-gnu updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.100.0 (0ef1bc386 2026-11-09))
+2026-12-02T10:36:15.2647947Z 
+2026-12-02T10:36:15.2760911Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8753]
+2026-12-02T10:36:15.2767938Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+2026-12-02T10:36:15.2785965Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-12-02T10:36:15.2786402Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-12-02T10:36:15.2805431Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.2805779Z env:
+2026-12-02T10:36:15.2806111Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.2806566Z   toolchain: stable
+2026-12-02T10:36:15.2806839Z ##[endgroup]
+2026-12-02T10:36:15.2879669Z info: using existing install for stable-x86_64-unknown-linux-gnu
+2026-12-02T10:36:15.2889070Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+2026-12-02T10:36:15.2889359Z 
+2026-12-02T10:36:15.2940801Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-02T10:36:15.2941133Z 
+2026-12-02T10:36:15.2953698Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=18]
+2026-12-02T10:36:15.2957409Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-12-02T10:36:15.2974083Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-12-02T10:36:15.2975180Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-12-02T10:36:15.2975800Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-12-02T10:36:15.2976290Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-12-02T10:36:15.2991041Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.2991446Z env:
+2026-12-02T10:36:15.2991741Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.2992029Z   toolchain: stable
+2026-12-02T10:36:15.2992372Z ##[endgroup]
+2026-12-02T10:36:15.3228233Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=27]
+2026-12-02T10:36:15.3230694Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-12-02T10:36:15.3247419Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-12-02T10:36:15.3247828Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-12-02T10:36:15.3248202Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3248539Z [36;1mfi[0m
+2026-12-02T10:36:15.3262961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3263329Z env:
+2026-12-02T10:36:15.3263674Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3264009Z ##[endgroup]
+2026-12-02T10:36:15.3300257Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=6]
+2026-12-02T10:36:15.3302514Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-12-02T10:36:15.3318485Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-12-02T10:36:15.3318898Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-12-02T10:36:15.3319288Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3319633Z [36;1mfi[0m
+2026-12-02T10:36:15.3333999Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3334878Z env:
+2026-12-02T10:36:15.3335163Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3335635Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3336005Z ##[endgroup]
+2026-12-02T10:36:15.3371472Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=6]
+2026-12-02T10:36:15.3375022Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-12-02T10:36:15.3392833Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-12-02T10:36:15.3393403Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-12-02T10:36:15.3394127Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-12-02T10:36:15.3395002Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-12-02T10:36:15.3395553Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-02T10:36:15.3396094Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3396690Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-12-02T10:36:15.3397209Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-12-02T10:36:15.3397689Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3398057Z [36;1m  fi[0m
+2026-12-02T10:36:15.3398348Z [36;1mfi[0m
+2026-12-02T10:36:15.3411968Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3412377Z env:
+2026-12-02T10:36:15.3412664Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3413005Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3413322Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3413597Z   toolchain: stable
+2026-12-02T10:36:15.3413857Z ##[endgroup]
+2026-12-02T10:36:15.3609358Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=23]
+2026-12-02T10:36:15.3612521Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-12-02T10:36:15.3628453Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-12-02T10:36:15.3629100Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-12-02T10:36:15.3629700Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-12-02T10:36:15.3630191Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-12-02T10:36:15.3630526Z [36;1mfi[0m
+2026-12-02T10:36:15.3643928Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3644471Z env:
+2026-12-02T10:36:15.3644795Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3645153Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3645432Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3645702Z   toolchain: stable
+2026-12-02T10:36:15.3645991Z ##[endgroup]
+2026-12-02T10:36:15.3759913Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=14]
+2026-12-02T10:36:15.3763982Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-12-02T10:36:15.3779780Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-12-02T10:36:15.3780179Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-12-02T10:36:15.3793843Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-02T10:36:15.3794219Z env:
+2026-12-02T10:36:15.3794716Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3795032Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3795338Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3795633Z   toolchain: stable
+2026-12-02T10:36:15.3795901Z ##[endgroup]
+2026-12-02T10:36:15.3895032Z rustc 1.100.1 (20ddd0171 2026-11-25)
+2026-12-02T10:36:15.3895490Z binary: rustc
+2026-12-02T10:36:15.3896217Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+2026-12-02T10:36:15.3896727Z commit-date: 2026-11-25
+2026-12-02T10:36:15.3897053Z host: x86_64-unknown-linux-gnu
+2026-12-02T10:36:15.3897477Z release: 1.100.1
+2026-12-02T10:36:15.3897850Z LLVM version: 23.1.5
+2026-12-02T10:36:15.3906662Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=14]
+2026-12-02T10:36:15.3950091Z ##[group]Run cargo test --locked -p artefact-mobile
+2026-12-02T10:36:15.3950522Z [36;1mcargo test --locked -p artefact-mobile[0m
+2026-12-02T10:36:15.3964629Z shell: /usr/bin/bash -e {0}
+2026-12-02T10:36:15.3964988Z env:
+2026-12-02T10:36:15.3965246Z   CARGO_HOME: /home/runner/.cargo
+2026-12-02T10:36:15.3965614Z   CARGO_INCREMENTAL: 0
+2026-12-02T10:36:15.3965900Z   CARGO_TERM_COLOR: always
+2026-12-02T10:36:15.3966220Z ##[endgroup]
+2026-12-02T10:36:15.4123541Z [1m[91merror[0m: failed to load manifest for workspace member `/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/engine/crates/a11y`
+2026-12-02T10:36:15.4125870Z referenced by workspace at `/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/engine/Cargo.toml`
+2026-12-02T10:36:15.4126927Z 
+2026-12-02T10:36:15.4127270Z Caused by:
+2026-12-02T10:36:15.4127694Z   failed to load manifest for dependency `pdfcraft-content`
+2026-12-02T10:36:15.4127987Z 
+2026-12-02T10:36:15.4128098Z Caused by:
+2026-12-02T10:36:15.4128498Z   failed to load manifest for dependency `pdfcraft-cos`
+2026-12-02T10:36:15.4128772Z 
+2026-12-02T10:36:15.4128954Z Caused by:
+2026-12-02T10:36:15.4129559Z   failed to load manifest for dependency `pdfcraft-crypt`
+2026-12-02T10:36:15.4129861Z 
+2026-12-02T10:36:15.4130021Z Caused by:
+2026-12-02T10:36:15.4130915Z   failed to read `/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/engine/crates/crypt/Cargo.toml`
+2026-12-02T10:36:15.4131585Z 
+2026-12-02T10:36:15.4131685Z Caused by:
+2026-12-02T10:36:15.4131940Z   No such file or directory (os error 2)
+2026-12-02T10:36:15.4139853Z ##[error]Process completed with exit code 101.
+2026-12-02T10:36:15.4267579Z Post job cleanup.
+2026-12-02T10:36:15.5026669Z [command]/usr/bin/git version
+2026-12-02T10:36:15.5053617Z git version 2.56.1
+2026-12-02T10:36:15.5084012Z Temporarily overriding HOME='/home/runner/work/_temp/30de843f-80c6-4408-ac55-f802e1e9669b' before making global git config changes
+2026-12-02T10:36:15.5086023Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T10:36:15.5087744Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T10:36:15.5117815Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T10:36:15.5144296Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T10:36:15.5370977Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T10:36:15.5401990Z http.https://github.com/.extraheader
+2026-12-02T10:36:15.5406623Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T10:36:15.5431367Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T10:36:15.5670133Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T10:36:15.5696427Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T10:36:15.6057121Z Cleaning up orphan processes
+2026-12-02T10:36:15.6337600Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

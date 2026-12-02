@@ -34,17 +34,20 @@ import androidx.compose.material.icons.filled.PictureAsPdf
 import androidx.compose.material.icons.filled.SpeakerNotes
 import androidx.compose.material.icons.filled.VolumeOff
 import androidx.compose.material.icons.filled.VolumeUp
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +64,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -69,6 +73,7 @@ import androidx.lifecycle.viewModelScope
 import com.cloudshelf.reader.core.document.DocumentUriHelper
 import com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge
 import com.cloudshelf.reader.core.rustbridge.gen.DocumentInfo
+import com.cloudshelf.reader.core.rustbridge.gen.MobileException
 import com.cloudshelf.reader.core.rustbridge.toBitmap
 import com.cloudshelf.reader.feature.reader.ReaderTtsController
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -89,6 +94,8 @@ data class PresentationUiState(
     val currentSlide: Int = 0,
     val speakerNotes: String = "",
     val isFullscreen: Boolean = false,
+    val needsPassword: Boolean = false,
+    val passwordError: String? = null,
     val error: String? = null,
     val statusBanner: String? = null
 )
@@ -113,8 +120,13 @@ class PresentationViewModel @Inject constructor(
         openDeck()
     }
 
-    private fun openDeck() {
+    fun submitPassword(password: String) {
+        openDeck(password)
+    }
+
+    private fun openDeck(password: String? = null) {
         viewModelScope.launch {
+            _state.value = _state.value.copy(isLoading = true, needsPassword = false, passwordError = null, error = null)
             val file = File(filePath)
             if (!file.isFile) {
                 _state.value = _state.value.copy(isLoading = false, error = "Presentation not found")
@@ -127,18 +139,35 @@ class PresentationViewModel @Inject constructor(
                 )
                 return@launch
             }
-            bridge.command { it.open(file.absolutePath, null) }
+            bridge.command { it.open(file.absolutePath, password) }
                 .onSuccess { info ->
                     nativeDocId = info.id
                     _state.value = _state.value.copy(
                         isLoading = false,
                         docInfo = info,
-                        slideCount = info.pages.size
+                        slideCount = info.pages.size,
+                        needsPassword = false,
+                        passwordError = null
                     )
                     loadSlideNotes(0)
                 }
                 .onFailure { err ->
-                    _state.value = _state.value.copy(isLoading = false, error = err.message ?: "Unable to open presentation")
+                    when (err) {
+                        is MobileException.NeedsPassword -> _state.value = _state.value.copy(
+                            isLoading = false,
+                            needsPassword = true,
+                            passwordError = null
+                        )
+                        is MobileException.WrongPassword -> _state.value = _state.value.copy(
+                            isLoading = false,
+                            needsPassword = true,
+                            passwordError = "Incorrect password. Please try again."
+                        )
+                        else -> _state.value = _state.value.copy(
+                            isLoading = false,
+                            error = err.message ?: "Unable to open presentation"
+                        )
+                    }
                 }
         }
     }
@@ -419,5 +448,38 @@ fun PresentationScreen(
                 Spacer(Modifier.height(16.dp))
             }
         }
+    }
+
+    if (state.needsPassword) {
+        var passwordDraft by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = onBack,
+            title = { Text("Password Required") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = state.passwordError ?: "This presentation is encrypted. Enter password to unlock.",
+                        color = if (state.passwordError != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = passwordDraft,
+                        onValueChange = { passwordDraft = it },
+                        label = { Text("Password") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { viewModel.submitPassword(passwordDraft) },
+                    enabled = passwordDraft.isNotEmpty()
+                ) { Text("Unlock") }
+            },
+            dismissButton = {
+                TextButton(onClick = onBack) { Text("Cancel") }
+            }
+        )
     }
 }

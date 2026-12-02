@@ -34,12 +34,10 @@ import com.kyant.backdrop.effects.colorControls
 import com.kyant.backdrop.effects.lens
 import com.kyant.backdrop.effects.vibrancy
 import com.kyant.backdrop.highlight.Highlight
-import com.kyant.shapes.RoundedRectangle
-import com.kyant.shapes.RoundedCornerStyle
 
-val CapsuleShape: Shape = com.kyant.shapes.Capsule(RoundedCornerStyle.Circular)
-fun glassRoundedShape(radius: Dp): Shape = RoundedRectangle(radius, RoundedCornerStyle.Circular)
-fun glassSquircleShape(radius: Dp): Shape = RoundedRectangle(radius, RoundedCornerStyle.Continuous)
+val CapsuleShape: Shape = CircleShape
+fun glassRoundedShape(radius: Dp): Shape = RoundedCornerShape(radius)
+fun glassSquircleShape(radius: Dp): Shape = RoundedCornerShape(radius)
 
 val LocalBackdrop = staticCompositionLocalOf<Backdrop> { emptyBackdrop() }
 

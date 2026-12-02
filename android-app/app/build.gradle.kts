@@ -244,7 +244,6 @@ androidComponents {
 
 dependencies {
     implementation(project(":backdrop"))
-    implementation(libs.kyant.shapes)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)

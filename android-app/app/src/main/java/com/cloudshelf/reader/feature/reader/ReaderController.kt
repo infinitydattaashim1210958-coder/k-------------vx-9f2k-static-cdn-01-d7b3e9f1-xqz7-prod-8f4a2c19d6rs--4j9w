@@ -116,7 +116,12 @@ data class ReaderControllerState(
     val selectedText: String? = null,
     val selectedTextRects: List<FloatArray> = emptyList(),
     val workingFilePath: String? = null,
-    val isLocalDocument: Boolean = false
+    val isLocalDocument: Boolean = false,
+    val needsPassword: Boolean = false,
+    val passwordError: String? = null,
+    val readingColorPreset: String = "off",
+    val commentsHidden: Boolean = false,
+    val shapeSnapEnabled: Boolean = false
 )
 
 object ReaderPageRestoration {

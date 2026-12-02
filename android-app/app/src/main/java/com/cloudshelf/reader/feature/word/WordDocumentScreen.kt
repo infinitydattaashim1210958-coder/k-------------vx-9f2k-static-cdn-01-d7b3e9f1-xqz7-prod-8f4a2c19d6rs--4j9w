@@ -70,6 +70,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -79,6 +80,8 @@ import androidx.lifecycle.viewModelScope
 import com.cloudshelf.reader.core.document.DocumentUriHelper
 import com.cloudshelf.reader.core.rustbridge.ArtefactNativeBridge
 import com.cloudshelf.reader.core.rustbridge.gen.DocumentInfo
+import com.cloudshelf.reader.core.rustbridge.gen.MobileException
+import com.cloudshelf.reader.core.rustbridge.toBitmap
 import com.cloudshelf.reader.feature.reader.PdfDocumentTools
 import com.cloudshelf.reader.feature.reader.ReaderTtsController
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -179,6 +182,8 @@ data class WordUiState(
     val pageCount: Int = 0,
     val searchQuery: String = "",
     val searchHits: List<Int> = emptyList(),
+    val needsPassword: Boolean = false,
+    val passwordError: String? = null,
     val error: String? = null,
     val statusBanner: String? = null
 )
@@ -203,8 +208,13 @@ class WordDocumentViewModel @Inject constructor(
         openDocument()
     }
 
-    private fun openDocument() {
+    fun submitPassword(password: String) {
+        openDocument(password)
+    }
+
+    private fun openDocument(password: String? = null) {
         viewModelScope.launch {
+            _state.value = _state.value.copy(isLoading = true, needsPassword = false, passwordError = null, error = null)
             val file = File(filePath)
             if (!file.isFile) {
                 _state.value = _state.value.copy(isLoading = false, error = "File not found: $filePath")
@@ -231,21 +241,35 @@ class WordDocumentViewModel @Inject constructor(
                 return@launch
             }
 
-            bridge.command { it.open(file.absolutePath, null) }
+            bridge.command { it.open(file.absolutePath, password) }
                 .onSuccess { info ->
                     nativeDocId = info.id
                     _state.value = _state.value.copy(
                         isLoading = false,
                         isMarkdownOrText = false,
                         docInfo = info,
-                        pageCount = info.pages.size
+                        pageCount = info.pages.size,
+                        needsPassword = false,
+                        passwordError = null
                     )
                 }
                 .onFailure { err ->
-                    _state.value = _state.value.copy(
-                        isLoading = false,
-                        error = err.message ?: "Failed to open Word document"
-                    )
+                    when (err) {
+                        is MobileException.NeedsPassword -> _state.value = _state.value.copy(
+                            isLoading = false,
+                            needsPassword = true,
+                            passwordError = null
+                        )
+                        is MobileException.WrongPassword -> _state.value = _state.value.copy(
+                            isLoading = false,
+                            needsPassword = true,
+                            passwordError = "Incorrect password. Please try again."
+                        )
+                        else -> _state.value = _state.value.copy(
+                            isLoading = false,
+                            error = err.message ?: "Failed to open Word document"
+                        )
+                    }
                 }
         }
     }
@@ -259,7 +283,7 @@ class WordDocumentViewModel @Inject constructor(
         return withContext(bridge.renders) {
             runCatching {
                 val img = session.renderPage(docId, pageIndex.toUInt(), scale, null)
-                com.cloudshelf.reader.core.rustbridge.toBitmap(img)
+                img.toBitmap()
             }.getOrNull()
         }
     }
@@ -655,6 +679,39 @@ fun WordDocumentScreen(
             },
             dismissButton = {
                 TextButton(onClick = { showInsertDialog = false }) { Text("Cancel") }
+            }
+        )
+    }
+
+    if (state.needsPassword) {
+        var passwordDraft by remember { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = onBack,
+            title = { Text("Password Required") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        text = state.passwordError ?: "This document is encrypted. Enter password to open.",
+                        color = if (state.passwordError != null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedTextField(
+                        value = passwordDraft,
+                        onValueChange = { passwordDraft = it },
+                        label = { Text("Password") },
+                        singleLine = true,
+                        visualTransformation = PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { viewModel.submitPassword(passwordDraft) },
+                    enabled = passwordDraft.isNotEmpty()
+                ) { Text("Unlock") }
+            },
+            dismissButton = {
+                TextButton(onClick = onBack) { Text("Cancel") }
             }
         )
     }

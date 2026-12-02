@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.CloudOff
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.Image
@@ -76,6 +77,7 @@ fun HomeScreen(
     onBookClick: (String) -> Unit,
     onOpenLocalDoc: (RecentLocalDoc) -> Unit = {},
     onOpenTools: () -> Unit = {},
+    onOpenScanner: () -> Unit = {},
     onOpenNotes: () -> Unit = {},
     onOpenTodos: () -> Unit = {},
     onOpenOffline: () -> Unit = {},
@@ -177,6 +179,11 @@ fun HomeScreen(
                                     },
                                     label = { Text("Open File") },
                                     leadingIcon = { Icon(Icons.Default.FolderOpen, null, Modifier.size(18.dp)) }
+                                )
+                                AssistChip(
+                                    onClick = onOpenScanner,
+                                    label = { Text("Scan") },
+                                    leadingIcon = { Icon(Icons.Default.DocumentScanner, null, Modifier.size(18.dp)) }
                                 )
                                 AssistChip(
                                     onClick = onOpenTools,

@@ -11,6 +11,7 @@ import android.widget.RemoteViews
 import com.cloudshelf.reader.MainActivity
 import com.cloudshelf.reader.R
 import com.cloudshelf.reader.core.common.CloudShelfLaunchExtras
+import com.cloudshelf.reader.core.security.AppLockHelper
 import com.cloudshelf.reader.data.repository.ProductivityRepository
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -59,10 +60,15 @@ class NotesWidgetProvider : AppWidgetProvider() {
         Thread {
             try {
                 val repo = CloudShelfWidgets.repo(context)
+                val lockedIds = AppLockHelper.lockedNoteIds(context)
                 val notes = runBlocking { repo.observeNotes().first().take(3) }
                 val lines = notes.map { note ->
-                    val prefix = if (note.pinned) "[Pinned] " else ""
-                    "$prefix${note.title.ifBlank { "Untitled Note" }}"
+                    if (note.id in lockedIds) {
+                        "[Locked] ${note.title.ifBlank { "Private Note" }}"
+                    } else {
+                        val prefix = if (note.pinned) "[Pinned] " else ""
+                        "$prefix${note.title.ifBlank { "Untitled Note" }}"
+                    }
                 }
                 val clickIntent = PendingIntent.getActivity(
                     context,

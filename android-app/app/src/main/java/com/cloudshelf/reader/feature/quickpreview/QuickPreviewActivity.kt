@@ -250,27 +250,20 @@ private fun QuickPreviewOverlay(
                         val raw = runCatching { staged.file.takeIf { it.length() < 1_500_000 }?.readText() }.getOrNull().orEmpty()
                         val rows = CsvSpreadsheetParser.parse(raw, delim).take(7).map { it.take(5) }
                         PreviewPayload.Ready(staged = staged, tablePreview = rows)
+                    } else if (nativeBridge.isNativeAvailable) {
+                        val (bmp, count) = nativeBridge.openFirstPagePreview(staged.file.absolutePath, 900)
+                        PreviewPayload.Ready(staged = staged, bitmap = bmp, pageCount = count)
                     } else {
                         PreviewPayload.Ready(staged = staged)
                     }
                 }
-                LocalDocKind.WORD -> {
-                    val nativePages = if (nativeBridge.isNativeAvailable) {
-                        nativeBridge.openDocument(staged.file.absolutePath).getOrNull()?.pageCount
-                    } else null
-                    val bmp = if (nativeBridge.isNativeAvailable) {
-                        nativeBridge.renderPage(staged.file.absolutePath, 0, 900).getOrNull()
-                    } else null
-                    PreviewPayload.Ready(staged = staged, bitmap = bmp, pageCount = nativePages)
-                }
-                LocalDocKind.SLIDES -> {
-                    val nativeCount = if (nativeBridge.isNativeAvailable) {
-                        nativeBridge.openDocument(staged.file.absolutePath).getOrNull()?.pageCount
-                    } else null
-                    val bmp = if (nativeBridge.isNativeAvailable) {
-                        nativeBridge.renderPage(staged.file.absolutePath, 0, 900).getOrNull()
-                    } else null
-                    PreviewPayload.Ready(staged = staged, bitmap = bmp, pageCount = nativeCount)
+                LocalDocKind.WORD, LocalDocKind.SLIDES -> {
+                    val (bmp, count) = if (nativeBridge.isNativeAvailable) {
+                        nativeBridge.openFirstPagePreview(staged.file.absolutePath, 900)
+                    } else {
+                        null to null
+                    }
+                    PreviewPayload.Ready(staged = staged, bitmap = bmp, pageCount = count)
                 }
                 else -> PreviewPayload.Ready(staged = staged)
             }

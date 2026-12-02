@@ -10,4 +10,9 @@
     <string name="widget_todo_desc">Interactive to-do checklist right on your home screen.</string>
     <string name="widget_recent_label">Recent Documents</string>
     <string name="widget_recent_desc">Jump back into recently opened PDFs and Office docs.</string>
+    <string name="quick_todo_tile">Quick To-Do</string>
+    <string name="quick_todo_title">Quick To-Do</string>
+    <string name="lock_unlock_title">Unlock CloudShelf</string>
+    <string name="lock_note_open">Unlock protected note</string>
+    <string name="document_scanner_label">Document Scanner</string>
 </resources>

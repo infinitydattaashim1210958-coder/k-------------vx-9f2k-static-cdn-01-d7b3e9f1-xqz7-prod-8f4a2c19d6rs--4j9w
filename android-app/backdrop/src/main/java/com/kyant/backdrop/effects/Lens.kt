@@ -16,7 +16,6 @@ import androidx.compose.ui.util.fastCoerceAtMost
 import com.kyant.backdrop.BackdropEffectScope
 import com.kyant.backdrop.RoundedRectRefractionShaderString
 import com.kyant.backdrop.RoundedRectRefractionWithDispersionShaderString
-import com.kyant.shapes.RoundedRectangularShape
 
 fun BackdropEffectScope.lens(
     @FloatRange(from = 0.0) refractionHeight: Float,
@@ -66,10 +65,6 @@ fun BackdropEffectScope.lens(
 
 private val BackdropEffectScope.cornerRadii: FloatArray?
     get() = when (val shape = shape) {
-        is RoundedRectangularShape -> {
-            shape.cornerRadii(size, layoutDirection, this)
-        }
-
         is CornerBasedShape -> {
             val size = size
             val maxRadius = size.minDimension / 2f
@@ -99,6 +94,6 @@ private val BackdropEffectScope.cornerRadii: FloatArray?
 
 private fun throwUnsupportedSDFException(): Nothing {
     throw UnsupportedOperationException(
-        "Only RoundedRectangularShape or CornerBasedShape is supported in lens effects."
+        "Only CornerBasedShape is supported in lens effects."
     )
 }

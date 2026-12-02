@@ -93,6 +93,26 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <activity
+            android:name=".feature.todo.QuickTodoActivity"
+            android:exported="true"
+            android:label="@string/quick_todo_title"
+            android:theme="@style/Theme.CloudShelf.Preview"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".feature.todo.QuickTodoTileService"
+            android:exported="true"
+            android:label="@string/quick_todo_tile"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <receiver
             android:name=".feature.widgets.NotesWidgetProvider"
             android:exported="true"

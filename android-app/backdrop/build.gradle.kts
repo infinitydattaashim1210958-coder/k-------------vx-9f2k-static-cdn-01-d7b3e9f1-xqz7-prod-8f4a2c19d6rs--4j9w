@@ -35,5 +35,4 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
-    implementation(libs.kyant.shapes)
 }

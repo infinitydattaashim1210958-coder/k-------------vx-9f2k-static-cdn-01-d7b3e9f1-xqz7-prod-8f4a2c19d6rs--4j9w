@@ -104,6 +104,31 @@ class ArtefactNativeBridge @Inject constructor(
         true
     }
 
+    suspend fun openFirstPagePreview(
+        path: String,
+        maxWidthPx: Int = 900,
+        password: String? = null,
+    ): Pair<Bitmap?, Int?> = withContext(commands) {
+        val active = session ?: return@withContext null to null
+        val opened = runCatching { active.open(path, password) }.getOrNull()
+        if (opened != null) {
+            try {
+                val first = opened.pages.firstOrNull()
+                val bmp = if (first != null) {
+                    val scale = (maxWidthPx.toFloat() / first.width.coerceAtLeast(1f)).coerceIn(0.2f, 3.5f)
+                    runCatching { active.renderPage(opened.id, 0u, scale, null).toBitmap() }.getOrNull()
+                } else null
+                return@withContext bmp to opened.pages.size
+            } finally {
+                runCatching { active.close(opened.id, true) }
+            }
+        }
+        val thumb = runCatching {
+            com.cloudshelf.reader.core.rustbridge.gen.fileThumbnail(path, maxWidthPx.coerceAtLeast(64).toUInt()).toBitmap()
+        }.getOrNull()
+        thumb to null
+    }
+
     fun trimMemory() {
         runCatching { session?.releaseMemory() }
         runCatching { photoEditor?.release() }

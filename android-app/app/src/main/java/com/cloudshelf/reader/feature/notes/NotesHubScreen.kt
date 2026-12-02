@@ -1,5 +1,6 @@
 package com.cloudshelf.reader.feature.notes
 
+import android.app.Activity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -23,6 +24,8 @@ import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.GraphicEq
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.NoteAdd
 import androidx.compose.material.icons.filled.Photo
@@ -50,6 +53,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -57,12 +61,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.cloudshelf.reader.core.design.GlassSurfaceCard
+import com.cloudshelf.reader.core.security.AppLockHelper
 import com.cloudshelf.reader.data.repository.ProductivityRepository
 import com.cloudshelf.reader.domain.model.MindMapNode
 import com.cloudshelf.reader.domain.model.NoteFolder
 import com.cloudshelf.reader.domain.model.NoteItem
 import com.cloudshelf.reader.domain.model.NoteKind
 import com.cloudshelf.reader.domain.model.ThoughtOfTheDay
+import com.cloudshelf.reader.feature.widgets.CloudShelfWidgets
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -166,12 +172,15 @@ fun NotesHubScreen(
     onOpenVoiceMemos: () -> Unit,
     viewModel: NotesHubViewModel = hiltViewModel()
 ) {
+    val context = LocalContext.current
+    val activity = context as? Activity
     val notes by viewModel.notes.collectAsState()
     val folders by viewModel.folders.collectAsState()
     val query by viewModel.searchQuery.collectAsState()
     val selectedFolderId by viewModel.selectedFolderId.collectAsState()
     val thought by viewModel.thought.collectAsState()
 
+    var lockedIds by remember { mutableStateOf(AppLockHelper.lockedNoteIds(context)) }
     var showNewFolderDialog by remember { mutableStateOf(false) }
     var newFolderName by remember { mutableStateOf("") }
     var showThoughtDialog by remember { mutableStateOf(false) }
@@ -318,8 +327,21 @@ fun NotesHubScreen(
                 }
             } else {
                 items(notes, key = { it.id }) { note ->
+                    val isLocked = note.id in lockedIds
                     Surface(
-                        onClick = { onOpenNote(note.id) },
+                        onClick = {
+                            if (isLocked && activity != null) {
+                                AppLockHelper.authenticate(
+                                    activity = activity,
+                                    title = "Unlock Protected Note",
+                                    subtitle = note.title.ifBlank { "Private Note" }
+                                ) {
+                                    onOpenNote(note.id)
+                                }
+                            } else {
+                                onOpenNote(note.id)
+                            }
+                        },
                         tonalElevation = if (note.pinned) 3.dp else 1.dp,
                         border = if (note.pinned) BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.5f)) else null,
                         shape = RoundedCornerShape(14.dp),
@@ -331,23 +353,57 @@ fun NotesHubScreen(
                             horizontalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
                             Icon(
-                                imageVector = when (note.kind) {
-                                    NoteKind.MIND_MAP -> Icons.Default.AccountTree
-                                    NoteKind.PHOTO -> Icons.Default.Photo
-                                    NoteKind.VOICE -> Icons.Default.GraphicEq
-                                    NoteKind.NOTE -> Icons.Default.NoteAdd
+                                imageVector = if (isLocked) {
+                                    Icons.Default.Lock
+                                } else {
+                                    when (note.kind) {
+                                        NoteKind.MIND_MAP -> Icons.Default.AccountTree
+                                        NoteKind.PHOTO -> Icons.Default.Photo
+                                        NoteKind.VOICE -> Icons.Default.GraphicEq
+                                        NoteKind.NOTE -> Icons.Default.NoteAdd
+                                    }
                                 },
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary
                             )
                             Column(Modifier.weight(1f)) {
                                 Text(note.title.ifBlank { "Untitled" }, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                val preview = when (note.kind) {
-                                    NoteKind.MIND_MAP -> "Mind Map · ${note.mindMapRoot?.text ?: "Root"}"
-                                    NoteKind.VOICE -> "Voice recording (${note.voiceDurationMs / 1000}s)"
-                                    else -> note.contentMarkdown.ifBlank { "Empty note" }
+                                val preview = if (isLocked) {
+                                    "Locked note — biometric/PIN required"
+                                } else {
+                                    when (note.kind) {
+                                        NoteKind.MIND_MAP -> "Mind Map · ${note.mindMapRoot?.text ?: "Root"}"
+                                        NoteKind.VOICE -> "Voice recording (${note.voiceDurationMs / 1000}s)"
+                                        else -> note.contentMarkdown.ifBlank { "Empty note" }
+                                    }
                                 }
                                 Text(preview, style = MaterialTheme.typography.bodySmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            }
+                            IconButton(
+                                onClick = {
+                                    if (!isLocked) {
+                                        lockedIds = AppLockHelper.setNoteLocked(context, note.id, true)
+                                        CloudShelfWidgets.refreshAll(context)
+                                    } else if (activity != null) {
+                                        AppLockHelper.authenticate(
+                                            activity = activity,
+                                            title = "Remove Note Lock",
+                                            subtitle = note.title.ifBlank { "Private Note" }
+                                        ) {
+                                            lockedIds = AppLockHelper.setNoteLocked(context, note.id, false)
+                                            CloudShelfWidgets.refreshAll(context)
+                                        }
+                                    } else {
+                                        lockedIds = AppLockHelper.setNoteLocked(context, note.id, false)
+                                        CloudShelfWidgets.refreshAll(context)
+                                    }
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = if (isLocked) Icons.Default.Lock else Icons.Default.LockOpen,
+                                    contentDescription = if (isLocked) "Unlock note" else "Lock note",
+                                    tint = if (isLocked) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                                )
                             }
                             IconButton(onClick = { viewModel.togglePin(note) }) {
                                 Icon(

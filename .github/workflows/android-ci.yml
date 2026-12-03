@@ -107,6 +107,14 @@ jobs:
       - name: Install NDK r27 & cargo-ndk
         run: |
           sdkmanager "ndk;27.2.12479018"
+          ndk_home="$ANDROID_HOME/ndk/27.2.12479018"
+          test -d "$ndk_home"
+          echo "ANDROID_NDK_HOME=$ndk_home" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ndk_home" >> "$GITHUB_ENV"
+          if ! command -v cmake >/dev/null 2>&1; then
+            sdkmanager "cmake;3.22.1"
+            echo "$ANDROID_HOME/cmake/3.22.1/bin" >> "$GITHUB_PATH"
+          fi
           cargo install cargo-ndk --locked
 
       - name: Setup Gradle

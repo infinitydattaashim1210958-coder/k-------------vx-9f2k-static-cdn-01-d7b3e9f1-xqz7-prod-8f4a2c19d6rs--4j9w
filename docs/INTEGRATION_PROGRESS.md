@@ -51,5 +51,7 @@
     - Set `ndkVersion = "27.2.12479018"` in `android-app/app/build.gradle.kts` when `!skipRust` so `androidComponents.sdkComponents.ndkDirectory` resolves explicitly to the NDK r27.2 installed in CI.
     - Fixed `PdfDocumentEngine.kt:133` (`MobileException.NeedsPassword("This document is password-protected.")`) because real UniFFI 0.32.2 `flat_error` Kotlin bindings require the `message: String` argument (unlike the default-arg stub).
   - **Next Step**: Push this update and re-run GitHub Actions CI to verify `build-native-apk` end-to-end.
-
-
+- **Phase 15 (Live CI `4e64b9d0` Triage & `CargoNdkBuild` NDK Provider Fix)**:
+  - **Live GitHub Actions (`4e64b9d0`)**: `rust-engine-tests` **PASSED** (`62 passed; 0 failed; 2 ignored`), `build-and-test` **PASSED COMPLETELY**, and `build-native-apk` Steps 1–7 (`setup-android@v3` with `packages: platform-tools`, Rust `1.99.0` + Android targets, `ndk;27.2.12479018`, `cargo-ndk v4.1.2`, Gradle `8.10.2`) **PASSED**.
+  - **`:app:cargoBuildDebug` Task-Graph Failure Fix**: `gradle assembleDebug` failed during task-dependency discovery (`SdkComponentsImpl$ndkDirectory$2$1.transform(SdkComponentsImpl.kt:45)`) with `MissingValueException` when `CargoNdkBuild.ndkDir` queried `androidComponents.sdkComponents.ndkDirectory.map { ... }`. Replaced that AGP lazy-provider dependency with `providers.provider { resolveNdkDir(gradleRootDir, rustNdkVersion) }` resolving cleanly from `ANDROID_NDK_HOME`/`ANDROID_NDK_ROOT`/`local.properties`/SDK `ndk/27.2.12479018`, verified produced `.so` files per ABI, passed `uniffi.toml` explicitly to `UniffiBindgen`, and exported `ANDROID_NDK_HOME`/`ANDROID_NDK_ROOT` (plus `cmake` availability check) in `.github/workflows/android-ci.yml`.
+  - **Next Step**: Push this update and re-run GitHub Actions CI to verify `build-native-apk` completes end-to-end.

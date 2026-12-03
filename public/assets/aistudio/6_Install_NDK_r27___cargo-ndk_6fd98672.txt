@@ -1,0 +1,315 @@
+﻿2026-12-03T13:32:21.5931382Z ##[group]Run sdkmanager "ndk;27.2.12479018"
+2026-12-03T13:32:21.5931771Z [36;1msdkmanager "ndk;27.2.12479018"[0m
+2026-12-03T13:32:21.5932072Z [36;1mcargo install cargo-ndk --locked[0m
+2026-12-03T13:32:21.5964289Z shell: /usr/bin/bash -e {0}
+2026-12-03T13:32:21.5964544Z env:
+2026-12-03T13:32:21.5964847Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T13:32:21.5965386Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-03T13:32:21.5965789Z   ANDROID_HOME: /usr/local/lib/android/sdk
+2026-12-03T13:32:21.5966088Z   ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+2026-12-03T13:32:21.5966379Z   CARGO_HOME: /home/runner/.cargo
+2026-12-03T13:32:21.5966626Z   CARGO_INCREMENTAL: 0
+2026-12-03T13:32:21.5966856Z   CARGO_TERM_COLOR: always
+2026-12-03T13:32:21.5967075Z ##[endgroup]
+2026-12-03T13:32:22.4426480Z Loading package information...                                                  
+2026-12-03T13:32:22.5571193Z Loading local repository...                                                     
+2026-12-03T13:32:22.5575063Z [                                       ] 3% Loading local repository...        
+2026-12-03T13:32:22.5671931Z [                                       ] 3% Fetch remote repository...         
+2026-12-03T13:32:22.8633885Z [=                                      ] 3% Fetch remote repository...         
+2026-12-03T13:32:22.9210548Z [=                                      ] 4% Fetch remote repository...         
+2026-12-03T13:32:22.9482690Z [=                                      ] 5% Fetch remote repository...         
+2026-12-03T13:32:22.9866377Z [==                                     ] 5% Fetch remote repository...         
+2026-12-03T13:32:23.0600870Z [==                                     ] 6% Fetch remote repository...         
+2026-12-03T13:32:23.1390280Z [==                                     ] 7% Fetch remote repository...         
+2026-12-03T13:32:23.1399901Z [==                                     ] 7% Computing updates...               
+2026-12-03T13:32:23.1542356Z [===                                    ] 8% Computing updates...               
+2026-12-03T13:32:23.1659951Z [===                                    ] 10% Computing updates...              
+2026-12-03T13:32:23.5548111Z [===                                    ] 10% Installing NDK (Side by side) 27.2
+2026-12-03T13:32:23.8001211Z [===                                    ] 10% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:24.0459921Z [====                                   ] 10% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:24.4407789Z [====                                   ] 11% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:24.8681155Z [====                                   ] 12% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.0789985Z [=====                                  ] 13% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.1589111Z [=====                                  ] 14% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.1986998Z [=====                                  ] 15% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.2260000Z [======                                 ] 15% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.3026366Z [======                                 ] 16% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.3639090Z [======                                 ] 17% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.4260373Z [=======                                ] 18% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.4864095Z [=======                                ] 19% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.5129655Z [=======                                ] 20% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.5365368Z [========                               ] 20% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.5958325Z [========                               ] 21% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.6444037Z [========                               ] 22% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.6922851Z [=========                              ] 23% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.7535870Z [=========                              ] 24% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.7784245Z [=========                              ] 25% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.8039512Z [==========                             ] 25% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.8632470Z [==========                             ] 26% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.9109022Z [==========                             ] 27% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:25.9693405Z [===========                            ] 28% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.0159320Z [===========                            ] 29% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.0396665Z [===========                            ] 30% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.0762624Z [============                           ] 30% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.1257083Z [============                           ] 31% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.1762174Z [============                           ] 32% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.1766702Z [============                           ] 33% Downloading android-ndk-r27c-linux
+2026-12-03T13:32:26.6270069Z [============                           ] 33% Unzipping...                      
+2026-12-03T13:32:26.6271842Z [============                           ] 33% Unzipping... android-ndk-r27c/    
+2026-12-03T13:32:26.6286352Z [============                           ] 33% Unzipping... android-ndk-r27c/READ
+2026-12-03T13:32:26.6290347Z [=============                          ] 33% Unzipping... android-ndk-r27c/READ
+2026-12-03T13:32:26.6319442Z [=============                          ] 33% Unzipping... android-ndk-r27c/meta
+2026-12-03T13:32:26.7584763Z [=============                          ] 33% Unzipping... android-ndk-r27c/shad
+2026-12-03T13:32:26.7589400Z [=============                          ] 33% Unzipping... android-ndk-r27c/ndk-
+2026-12-03T13:32:26.7596748Z [=============                          ] 33% Unzipping... android-ndk-r27c/wrap
+2026-12-03T13:32:26.7601913Z [=============                          ] 33% Unzipping... android-ndk-r27c/ndk-
+2026-12-03T13:32:27.1104777Z [=============                          ] 33% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:28.5334277Z [=============                          ] 34% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:28.7674437Z [=============                          ] 35% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:28.8985788Z [==============                         ] 35% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:29.3603931Z [==============                         ] 36% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:29.7772067Z [==============                         ] 37% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:30.1805604Z [===============                        ] 38% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:30.6217020Z [===============                        ] 39% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:30.8055608Z [===============                        ] 40% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:31.0073209Z [================                       ] 40% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:31.4841395Z [================                       ] 41% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:31.9278549Z [================                       ] 42% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:32.7034007Z [=================                      ] 43% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:33.2538042Z [=================                      ] 44% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:33.7772056Z [=================                      ] 45% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:33.9624731Z [==================                     ] 45% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:34.3180031Z [==================                     ] 46% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:34.7062706Z [==================                     ] 47% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:35.1007641Z [===================                    ] 48% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:35.4490621Z [===================                    ] 49% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:35.6378400Z [===================                    ] 50% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:35.8342628Z [====================                   ] 50% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:36.1923237Z [====================                   ] 51% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:36.5775106Z [====================                   ] 52% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:36.9771272Z [=====================                  ] 53% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:37.1979238Z [=====================                  ] 54% Unzipping... android-ndk-r27c/tool
+2026-12-03T13:32:37.2119500Z [=====================                  ] 54% Unzipping... android-ndk-r27c/buil
+2026-12-03T13:32:37.4527481Z [=====================                  ] 54% Unzipping... android-ndk-r27c/sour
+2026-12-03T13:32:37.4548738Z [=====================                  ] 54% Unzipping... android-ndk-r27c/NOTI
+2026-12-03T13:32:37.4550731Z [=====================                  ] 54% Unzipping... android-ndk-r27c/ndk-
+2026-12-03T13:32:37.4564210Z [=====================                  ] 54% Unzipping... android-ndk-r27c/NOTI
+2026-12-03T13:32:37.4602493Z [=====================                  ] 54% Unzipping... android-ndk-r27c/pyth
+2026-12-03T13:32:37.5007194Z [=====================                  ] 54% Unzipping... android-ndk-r27c/preb
+2026-12-03T13:32:37.5010638Z [=====================                  ] 54% Unzipping... android-ndk-r27c/ndk-
+2026-12-03T13:32:37.5012316Z [=====================                  ] 54% Unzipping... android-ndk-r27c/sour
+2026-12-03T13:32:37.5547047Z [=====================                  ] 54% Unzipping... android-ndk-r27c/simp
+2026-12-03T13:32:37.6940707Z [=====================                  ] 55% Unzipping... android-ndk-r27c/simp
+2026-12-03T13:32:37.8215890Z [=====================                  ] 55% Unzipping... android-ndk-r27c/CHAN
+2026-12-03T13:32:37.8216898Z [=======================================] 100% Unzipping... android-ndk-r27c/CHA
+2026-12-03T13:32:38.1015970Z 
+2026-12-03T13:32:38.1968178Z [1m[92m    Updating[0m crates.io index
+2026-12-03T13:32:38.2853076Z [1m[92m Downloading[0m crates ...
+2026-12-03T13:32:38.3459606Z [1m[92m  Downloaded[0m cargo-ndk v4.1.2
+2026-12-03T13:32:38.3641810Z [1m[92m  Installing[0m cargo-ndk v4.1.2
+2026-12-03T13:32:38.3656667Z [1m[92m    Updating[0m crates.io index
+2026-12-03T13:32:39.4053472Z [1m[92m    Updating[0m crates.io index
+2026-12-03T13:32:39.5964159Z [1m[92m Downloading[0m crates ...
+2026-12-03T13:32:39.6137693Z [1m[92m  Downloaded[0m anstream v0.6.20
+2026-12-03T13:32:39.6163133Z [1m[92m  Downloaded[0m anstyle v1.0.11
+2026-12-03T13:32:39.6177959Z [1m[92m  Downloaded[0m autocfg v1.5.0
+2026-12-03T13:32:39.6241902Z [1m[92m  Downloaded[0m anstyle-query v1.1.4
+2026-12-03T13:32:39.6269440Z [1m[92m  Downloaded[0m anyhow v1.0.98
+2026-12-03T13:32:39.6309102Z [1m[92m  Downloaded[0m anstyle-parse v0.2.7
+2026-12-03T13:32:39.6335815Z [1m[92m  Downloaded[0m cargo-platform v0.2.0
+2026-12-03T13:32:39.6348994Z [1m[92m  Downloaded[0m colorchoice v1.0.4
+2026-12-03T13:32:39.6359790Z [1m[92m  Downloaded[0m clap_lex v0.7.5
+2026-12-03T13:32:39.6370770Z [1m[92m  Downloaded[0m equivalent v1.0.2
+2026-12-03T13:32:39.6397466Z [1m[92m  Downloaded[0m clap_derive v4.5.41
+2026-12-03T13:32:39.6418579Z [1m[92m  Downloaded[0m icu_normalizer v2.0.0
+2026-12-03T13:32:39.6459267Z [1m[92m  Downloaded[0m clap_builder v4.5.42
+2026-12-03T13:32:39.6525647Z [1m[92m  Downloaded[0m ryu v1.0.20
+2026-12-03T13:32:39.6555227Z [1m[92m  Downloaded[0m cfg-if v1.0.1
+2026-12-03T13:32:39.6569408Z [1m[92m  Downloaded[0m heck v0.5.0
+2026-12-03T13:32:39.6585756Z [1m[92m  Downloaded[0m icu_properties v2.0.1
+2026-12-03T13:32:39.6611796Z [1m[92m  Downloaded[0m idna_adapter v1.2.1
+2026-12-03T13:32:39.6623797Z [1m[92m  Downloaded[0m ordered-float v2.10.1
+2026-12-03T13:32:39.6640981Z [1m[92m  Downloaded[0m filetime v0.2.25
+2026-12-03T13:32:39.6655828Z [1m[92m  Downloaded[0m once_cell v1.21.3
+2026-12-03T13:32:39.6682662Z [1m[92m  Downloaded[0m dunce v1.0.5
+2026-12-03T13:32:39.6695357Z [1m[92m  Downloaded[0m form_urlencoded v1.2.1
+2026-12-03T13:32:39.6710774Z [1m[92m  Downloaded[0m itoa v1.0.15
+2026-12-03T13:32:39.6733412Z [1m[92m  Downloaded[0m serde-value v0.7.0
+2026-12-03T13:32:39.6757359Z [1m[92m  Downloaded[0m percent-encoding v2.3.1
+2026-12-03T13:32:39.6765143Z [1m[92m  Downloaded[0m serde_spanned v0.6.9
+2026-12-03T13:32:39.6775218Z [1m[92m  Downloaded[0m is_terminal_polyfill v1.70.1
+2026-12-03T13:32:39.6785284Z [1m[92m  Downloaded[0m utf8_iter v1.0.4
+2026-12-03T13:32:39.6804197Z [1m[92m  Downloaded[0m potential_utf v0.1.2
+2026-12-03T13:32:39.6820528Z [1m[92m  Downloaded[0m strsim v0.11.1
+2026-12-03T13:32:39.6833016Z [1m[92m  Downloaded[0m typeid v1.0.3
+2026-12-03T13:32:39.6844791Z [1m[92m  Downloaded[0m stable_deref_trait v1.2.0
+2026-12-03T13:32:39.6852880Z [1m[92m  Downloaded[0m zerofrom v0.1.6
+2026-12-03T13:32:39.6861198Z [1m[92m  Downloaded[0m serde_spanned v1.0.0
+2026-12-03T13:32:39.6871577Z [1m[92m  Downloaded[0m yoke-derive v0.8.0
+2026-12-03T13:32:39.6880400Z [1m[92m  Downloaded[0m unicode-xid v0.2.6
+2026-12-03T13:32:39.6892315Z [1m[92m  Downloaded[0m version_check v0.9.5
+2026-12-03T13:32:39.6904030Z [1m[92m  Downloaded[0m toml_write v0.1.2
+2026-12-03T13:32:39.6915760Z [1m[92m  Downloaded[0m utf8-decode v1.0.1
+2026-12-03T13:32:39.6926118Z [1m[92m  Downloaded[0m zerofrom-derive v0.1.6
+2026-12-03T13:32:39.6934877Z [1m[92m  Downloaded[0m pct-str v1.2.0
+2026-12-03T13:32:39.6947867Z [1m[92m  Downloaded[0m toml_datetime v0.6.11
+2026-12-03T13:32:39.6958060Z [1m[92m  Downloaded[0m utf8parse v0.2.2
+2026-12-03T13:32:39.6967052Z [1m[92m  Downloaded[0m cargo_metadata v0.21.0
+2026-12-03T13:32:39.6984451Z [1m[92m  Downloaded[0m displaydoc v0.2.5
+2026-12-03T13:32:39.7013083Z [1m[92m  Downloaded[0m is-terminal v0.4.16
+2026-12-03T13:32:39.7021228Z [1m[92m  Downloaded[0m eieio v1.0.0
+2026-12-03T13:32:39.7027629Z [1m[92m  Downloaded[0m pathos v0.3.0
+2026-12-03T13:32:39.7051151Z [1m[92m  Downloaded[0m iref v1.4.3
+2026-12-03T13:32:39.7074606Z [1m[92m  Downloaded[0m os_str_bytes v2.4.0
+2026-12-03T13:32:39.7090319Z [1m[92m  Downloaded[0m serde-untagged v0.1.7
+2026-12-03T13:32:39.7105375Z [1m[92m  Downloaded[0m synstructure v0.13.2
+2026-12-03T13:32:39.7114688Z [1m[92m  Downloaded[0m toml_datetime v0.7.0
+2026-12-03T13:32:39.7126352Z [1m[92m  Downloaded[0m thiserror v2.0.12
+2026-12-03T13:32:39.7187412Z [1m[92m  Downloaded[0m writeable v0.6.1
+2026-12-03T13:32:39.7205546Z [1m[92m  Downloaded[0m zerovec-derive v0.11.1
+2026-12-03T13:32:39.7219298Z [1m[92m  Downloaded[0m semver v1.0.26
+2026-12-03T13:32:39.7241850Z [1m[92m  Downloaded[0m thiserror v1.0.69
+2026-12-03T13:32:39.7294893Z [1m[92m  Downloaded[0m thiserror-impl v1.0.69
+2026-12-03T13:32:39.7307305Z [1m[92m  Downloaded[0m tinystr v0.8.1
+2026-12-03T13:32:39.7325521Z [1m[92m  Downloaded[0m quote v1.0.40
+2026-12-03T13:32:39.7350553Z [1m[92m  Downloaded[0m termcolor v1.4.1
+2026-12-03T13:32:39.7361997Z [1m[92m  Downloaded[0m thiserror-impl v2.0.12
+2026-12-03T13:32:39.7375490Z [1m[92m  Downloaded[0m erased-serde v0.4.6
+2026-12-03T13:32:39.7397177Z [1m[92m  Downloaded[0m log v0.4.27
+2026-12-03T13:32:39.7418109Z [1m[92m  Downloaded[0m litemap v0.8.0
+2026-12-03T13:32:39.7439143Z [1m[92m  Downloaded[0m toml_parser v1.0.2
+2026-12-03T13:32:39.7460343Z [1m[92m  Downloaded[0m toml_writer v1.0.2
+2026-12-03T13:32:39.7472746Z [1m[92m  Downloaded[0m yoke v0.8.0
+2026-12-03T13:32:39.7487897Z [1m[92m  Downloaded[0m toml v0.8.23
+2026-12-03T13:32:39.7510299Z [1m[92m  Downloaded[0m smallvec v1.15.1
+2026-12-03T13:32:39.7531153Z [1m[92m  Downloaded[0m cargo-util-schemas v0.8.2
+2026-12-03T13:32:39.7548497Z [1m[92m  Downloaded[0m camino v1.1.10
+2026-12-03T13:32:39.7566770Z [1m[92m  Downloaded[0m serde_derive v1.0.219
+2026-12-03T13:32:39.7590122Z [1m[92m  Downloaded[0m num-traits v0.2.19
+2026-12-03T13:32:39.7614461Z [1m[92m  Downloaded[0m clap v4.5.42
+2026-12-03T13:32:39.7699714Z [1m[92m  Downloaded[0m unicode-ident v1.0.18
+2026-12-03T13:32:39.7725576Z [1m[92m  Downloaded[0m proc-macro2 v1.0.95
+2026-12-03T13:32:39.7750219Z [1m[92m  Downloaded[0m icu_locale_core v2.0.0
+2026-12-03T13:32:39.7815119Z [1m[92m  Downloaded[0m serde v1.0.219
+2026-12-03T13:32:39.7843784Z [1m[92m  Downloaded[0m toml v0.9.5
+2026-12-03T13:32:39.7881786Z [1m[92m  Downloaded[0m icu_provider v2.0.0
+2026-12-03T13:32:39.7905262Z [1m[92m  Downloaded[0m icu_normalizer_data v2.0.0
+2026-12-03T13:32:39.7924959Z [1m[92m  Downloaded[0m toml_edit v0.22.27
+2026-12-03T13:32:39.7965956Z [1m[92m  Downloaded[0m indexmap v2.10.0
+2026-12-03T13:32:39.8004266Z [1m[92m  Downloaded[0m icu_collections v2.0.0
+2026-12-03T13:32:39.8062496Z [1m[92m  Downloaded[0m url v2.5.4
+2026-12-03T13:32:39.8085778Z [1m[92m  Downloaded[0m memchr v2.7.5
+2026-12-03T13:32:39.8136714Z [1m[92m  Downloaded[0m zerotrie v0.2.2
+2026-12-03T13:32:39.8170433Z [1m[92m  Downloaded[0m zerovec v0.11.4
+2026-12-03T13:32:39.8221959Z [1m[92m  Downloaded[0m hashbrown v0.15.4
+2026-12-03T13:32:39.8267930Z [1m[92m  Downloaded[0m icu_properties_data v2.0.1
+2026-12-03T13:32:39.8361918Z [1m[92m  Downloaded[0m winnow v0.7.12
+2026-12-03T13:32:39.8448642Z [1m[92m  Downloaded[0m idna v1.0.3
+2026-12-03T13:32:39.8480989Z [1m[92m  Downloaded[0m serde_json v1.0.142
+2026-12-03T13:32:39.8549314Z [1m[92m  Downloaded[0m syn v2.0.104
+2026-12-03T13:32:39.8650703Z [1m[92m  Downloaded[0m libc v0.2.174
+2026-12-03T13:32:39.9155114Z [1m[92m   Compiling[0m proc-macro2 v1.0.95
+2026-12-03T13:32:39.9156174Z [1m[92m   Compiling[0m unicode-ident v1.0.18
+2026-12-03T13:32:39.9157233Z [1m[92m   Compiling[0m serde v1.0.219
+2026-12-03T13:32:39.9157964Z [1m[92m   Compiling[0m stable_deref_trait v1.2.0
+2026-12-03T13:32:39.9488494Z [1m[92m   Compiling[0m writeable v0.6.1
+2026-12-03T13:32:39.9702025Z [1m[92m   Compiling[0m litemap v0.8.0
+2026-12-03T13:32:40.0792545Z [1m[92m   Compiling[0m smallvec v1.15.1
+2026-12-03T13:32:40.1540734Z [1m[92m   Compiling[0m icu_normalizer_data v2.0.0
+2026-12-03T13:32:40.2418669Z [1m[92m   Compiling[0m icu_properties_data v2.0.1
+2026-12-03T13:32:40.2822931Z [1m[92m   Compiling[0m autocfg v1.5.0
+2026-12-03T13:32:40.3690893Z [1m[92m   Compiling[0m winnow v0.7.12
+2026-12-03T13:32:40.4103350Z [1m[92m   Compiling[0m typeid v1.0.3
+2026-12-03T13:32:40.5215602Z [1m[92m   Compiling[0m quote v1.0.40
+2026-12-03T13:32:40.5631596Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-12-03T13:32:40.6465421Z [1m[92m   Compiling[0m hashbrown v0.15.4
+2026-12-03T13:32:40.7125108Z [1m[92m   Compiling[0m syn v2.0.104
+2026-12-03T13:32:40.7145945Z [1m[92m   Compiling[0m percent-encoding v2.3.1
+2026-12-03T13:32:40.9030454Z [1m[92m   Compiling[0m equivalent v1.0.2
+2026-12-03T13:32:40.9330171Z [1m[92m   Compiling[0m libc v0.2.174
+2026-12-03T13:32:41.3050372Z [1m[92m   Compiling[0m indexmap v2.10.0
+2026-12-03T13:32:42.1340209Z [1m[92m   Compiling[0m utf8parse v0.2.2
+2026-12-03T13:32:42.1640395Z [1m[92m   Compiling[0m semver v1.0.26
+2026-12-03T13:32:42.1740303Z [1m[92m   Compiling[0m toml_write v0.1.2
+2026-12-03T13:32:42.2760453Z [1m[92m   Compiling[0m utf8_iter v1.0.4
+2026-12-03T13:32:42.3471203Z [1m[92m   Compiling[0m thiserror v2.0.12
+2026-12-03T13:32:42.3930466Z [1m[92m   Compiling[0m anstyle-parse v0.2.7
+2026-12-03T13:32:42.5263491Z [1m[92m   Compiling[0m ordered-float v2.10.1
+2026-12-03T13:32:42.6110103Z [1m[92m   Compiling[0m form_urlencoded v1.2.1
+2026-12-03T13:32:42.7685989Z [1m[92m   Compiling[0m anstyle-query v1.1.4
+2026-12-03T13:32:42.8030323Z [1m[92m   Compiling[0m camino v1.1.10
+2026-12-03T13:32:42.8099947Z [1m[92m   Compiling[0m utf8-decode v1.0.1
+2026-12-03T13:32:42.8624565Z [1m[92m   Compiling[0m anstyle v1.0.11
+2026-12-03T13:32:42.9420431Z [1m[92m   Compiling[0m serde_json v1.0.142
+2026-12-03T13:32:43.0220195Z [1m[92m   Compiling[0m thiserror v1.0.69
+2026-12-03T13:32:43.0678451Z [1m[92m   Compiling[0m is_terminal_polyfill v1.70.1
+2026-12-03T13:32:43.1011450Z [1m[92m   Compiling[0m colorchoice v1.0.4
+2026-12-03T13:32:43.1386340Z [1m[92m   Compiling[0m anstream v0.6.20
+2026-12-03T13:32:43.2021056Z [1m[92m   Compiling[0m pct-str v1.2.0
+2026-12-03T13:32:43.2150192Z [1m[92m   Compiling[0m memchr v2.7.5
+2026-12-03T13:32:43.4305663Z [1m[92m   Compiling[0m itoa v1.0.15
+2026-12-03T13:32:43.5110970Z [1m[92m   Compiling[0m heck v0.5.0
+2026-12-03T13:32:43.5780260Z [1m[92m   Compiling[0m anyhow v1.0.98
+2026-12-03T13:32:43.6400347Z [1m[92m   Compiling[0m strsim v0.11.1
+2026-12-03T13:32:43.7165963Z [1m[92m   Compiling[0m clap_lex v0.7.5
+2026-12-03T13:32:43.9850197Z [1m[92m   Compiling[0m unicode-xid v0.2.6
+2026-12-03T13:32:44.0693791Z [1m[92m   Compiling[0m ryu v1.0.20
+2026-12-03T13:32:44.3240407Z [1m[92m   Compiling[0m synstructure v0.13.2
+2026-12-03T13:32:44.4540265Z [1m[92m   Compiling[0m clap_builder v4.5.42
+2026-12-03T13:32:44.5320285Z [1m[92m   Compiling[0m iref v1.4.3
+2026-12-03T13:32:44.8350216Z [1m[92m   Compiling[0m toml_parser v1.0.2
+2026-12-03T13:32:45.1100378Z [1m[92m   Compiling[0m eieio v1.0.0
+2026-12-03T13:32:45.2170094Z [1m[92m   Compiling[0m log v0.4.27
+2026-12-03T13:32:45.4295759Z [1m[92m   Compiling[0m once_cell v1.21.3
+2026-12-03T13:32:45.6050392Z [1m[92m   Compiling[0m cargo-ndk v4.1.2
+2026-12-03T13:32:45.6970188Z [1m[92m   Compiling[0m os_str_bytes v2.4.0
+2026-12-03T13:32:45.7707705Z [1m[92m   Compiling[0m cfg-if v1.0.1
+2026-12-03T13:32:45.7983439Z [1m[92m   Compiling[0m toml_writer v1.0.2
+2026-12-03T13:32:45.9568323Z [1m[92m   Compiling[0m serde_derive v1.0.219
+2026-12-03T13:32:45.9770574Z [1m[92m   Compiling[0m zerofrom-derive v0.1.6
+2026-12-03T13:32:46.3350207Z [1m[92m   Compiling[0m yoke-derive v0.8.0
+2026-12-03T13:32:47.0830450Z [1m[92m   Compiling[0m zerofrom v0.1.6
+2026-12-03T13:32:47.1540333Z [1m[92m   Compiling[0m zerovec-derive v0.11.1
+2026-12-03T13:32:47.1740149Z [1m[92m   Compiling[0m yoke v0.8.0
+2026-12-03T13:32:47.3260241Z [1m[92m   Compiling[0m displaydoc v0.2.5
+2026-12-03T13:32:47.7630280Z [1m[92m   Compiling[0m zerotrie v0.2.2
+2026-12-03T13:32:48.0780309Z [1m[92m   Compiling[0m zerovec v0.11.4
+2026-12-03T13:32:48.1820309Z [1m[92m   Compiling[0m thiserror-impl v2.0.12
+2026-12-03T13:32:49.1970279Z [1m[92m   Compiling[0m tinystr v0.8.1
+2026-12-03T13:32:49.2650130Z [1m[92m   Compiling[0m potential_utf v0.1.2
+2026-12-03T13:32:49.3600590Z [1m[92m   Compiling[0m icu_locale_core v2.0.0
+2026-12-03T13:32:49.3651663Z [1m[92m   Compiling[0m icu_collections v2.0.0
+2026-12-03T13:32:50.0258705Z [1m[92m   Compiling[0m icu_provider v2.0.0
+2026-12-03T13:32:50.3638366Z [1m[92m   Compiling[0m icu_properties v2.0.1
+2026-12-03T13:32:52.1708990Z [1m[92m   Compiling[0m icu_normalizer v2.0.0
+2026-12-03T13:32:52.2960354Z [1m[92m   Compiling[0m toml_datetime v0.6.11
+2026-12-03T13:32:52.3151356Z [1m[92m   Compiling[0m serde_spanned v0.6.9
+2026-12-03T13:32:52.4210616Z [1m[92m   Compiling[0m erased-serde v0.4.6
+2026-12-03T13:32:52.6240496Z [1m[92m   Compiling[0m toml_edit v0.22.27
+2026-12-03T13:32:53.1030272Z [1m[92m   Compiling[0m idna_adapter v1.2.1
+2026-12-03T13:32:53.1670534Z [1m[92m   Compiling[0m idna v1.0.3
+2026-12-03T13:32:53.6720439Z [1m[92m   Compiling[0m url v2.5.4
+2026-12-03T13:32:55.5144531Z [1m[92m   Compiling[0m toml v0.8.23
+2026-12-03T13:32:56.1970477Z [1m[92m   Compiling[0m serde-untagged v0.1.7
+2026-12-03T13:32:57.0470553Z [1m[92m   Compiling[0m serde-value v0.7.0
+2026-12-03T13:32:57.1686316Z [1m[92m   Compiling[0m thiserror-impl v1.0.69
+2026-12-03T13:32:57.6910613Z [1m[92m   Compiling[0m cargo-util-schemas v0.8.2
+2026-12-03T13:32:58.1738777Z [1m[92m   Compiling[0m cargo-platform v0.2.0
+2026-12-03T13:32:58.5050254Z [1m[92m   Compiling[0m serde_spanned v1.0.0
+2026-12-03T13:32:59.1496522Z [1m[92m   Compiling[0m toml_datetime v0.7.0
+2026-12-03T13:32:59.4890535Z [1m[92m   Compiling[0m clap_derive v4.5.41
+2026-12-03T13:33:00.6160462Z [1m[92m   Compiling[0m cargo_metadata v0.21.0
+2026-12-03T13:33:01.1810261Z [1m[92m   Compiling[0m clap v4.5.42
+2026-12-03T13:33:01.2190329Z [1m[92m   Compiling[0m toml v0.9.5
+2026-12-03T13:33:01.3863392Z [1m[92m   Compiling[0m pathos v0.3.0
+2026-12-03T13:33:02.0280420Z [1m[92m   Compiling[0m filetime v0.2.25
+2026-12-03T13:33:02.7627036Z [1m[92m   Compiling[0m is-terminal v0.4.16
+2026-12-03T13:33:02.8070130Z [1m[92m   Compiling[0m termcolor v1.4.1
+2026-12-03T13:33:03.2260759Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-12-03T13:33:03.2900999Z [1m[92m   Compiling[0m dunce v1.0.5
+2026-12-03T13:33:08.3145319Z [1m[92m    Finished[0m `release` profile [optimized] target(s) in 30.13s
+2026-12-03T13:33:08.3229657Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk
+2026-12-03T13:33:08.3230654Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk-env
+2026-12-03T13:33:08.3231650Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk-runner
+2026-12-03T13:33:08.3232634Z [1m[92m  Installing[0m /home/runner/.cargo/bin/cargo-ndk-test
+2026-12-03T13:33:08.3234123Z [1m[92m   Installed[0m package `cargo-ndk v4.1.2` (executables `cargo-ndk`, `cargo-ndk-env`, `cargo-ndk-runner`, `cargo-ndk-test`)

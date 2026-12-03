@@ -1,6 +1,8 @@
 import java.io.File
+import java.util.Properties
 import javax.inject.Inject
 import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
 import org.gradle.api.file.ConfigurableFileCollection
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
@@ -26,8 +28,10 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
-val repoDir: File = rootProject.projectDir.parentFile
+val gradleRootDir: File = rootProject.projectDir
+val repoDir: File = gradleRootDir.parentFile
 val cargoWorkspaceDir = File(repoDir, "engine")
+val rustNdkVersion = "27.2.12479018"
 val skipRust: Boolean = providers.gradleProperty("cloudshelf.skipRust").orNull == "true" ||
     !File(cargoWorkspaceDir, "mobile/Cargo.toml").isFile
 val rustAbis: List<String> = providers.gradleProperty("cloudshelf.abis").orNull
@@ -38,6 +42,47 @@ val cargoExecutable: String = run {
     val exe = if (System.getProperty("os.name").lowercase().startsWith("windows")) "cargo.exe" else "cargo"
     val rustup = File(System.getProperty("user.home"), ".cargo/bin/$exe")
     providers.environmentVariable("CARGO").orNull ?: if (rustup.isFile) rustup.absolutePath else exe
+}
+
+fun resolveNdkDir(rootDir: File, pinnedVersion: String): String {
+    val localProps = Properties().apply {
+        val propsFile = File(rootDir, "local.properties")
+        if (propsFile.isFile) {
+            propsFile.inputStream().use { load(it) }
+        }
+    }
+    listOfNotNull(
+        System.getenv("ANDROID_NDK_HOME"),
+        System.getenv("ANDROID_NDK_ROOT"),
+        localProps.getProperty("ndk.dir"),
+    )
+        .map { File(it.trim()) }
+        .firstOrNull { it.isDirectory }
+        ?.let { return it.absolutePath }
+
+    val sdkDir = listOfNotNull(
+        System.getenv("ANDROID_HOME"),
+        System.getenv("ANDROID_SDK_ROOT"),
+        localProps.getProperty("sdk.dir"),
+    )
+        .map { File(it.trim()) }
+        .firstOrNull { it.isDirectory }
+
+    if (sdkDir != null) {
+        val pinned = File(sdkDir, "ndk/$pinnedVersion")
+        if (pinned.isDirectory) return pinned.absolutePath
+        val sideBySide = File(sdkDir, "ndk")
+            .listFiles { f -> f.isDirectory && File(f, "toolchains").isDirectory }
+            ?.sortedByDescending { it.name }
+            ?.firstOrNull()
+        if (sideBySide != null) return sideBySide.absolutePath
+        val legacy = File(sdkDir, "ndk-bundle")
+        if (legacy.isDirectory) return legacy.absolutePath
+    }
+
+    throw GradleException(
+        "Android NDK ($pinnedVersion) not found. Set ANDROID_NDK_HOME or install ndk;$pinnedVersion in your Android SDK."
+    )
 }
 
 abstract class CargoNdkBuild : DefaultTask() {
@@ -51,8 +96,12 @@ abstract class CargoNdkBuild : DefaultTask() {
 
     @TaskAction
     fun build() {
-        val targets = abis.get().flatMap { listOf("-t", it) }
-        val out = outputDir.get().asFile.absolutePath
+        val requestedAbis = abis.get()
+        val targets = requestedAbis.flatMap { listOf("-t", it) }
+        val outDir = outputDir.get().asFile
+        outDir.mkdirs()
+        val out = outDir.absolutePath
+        val resolvedNdk = ndkDir.get()
         val cargoHome = System.getenv("CARGO_HOME")?.takeIf { it.isNotBlank() }
             ?: File(System.getProperty("user.home"), ".cargo").absolutePath
         val remap = listOf(
@@ -61,7 +110,8 @@ abstract class CargoNdkBuild : DefaultTask() {
         )
         execOperations.exec {
             workingDir(workspaceDir.get())
-            environment("ANDROID_NDK_HOME", ndkDir.get())
+            environment("ANDROID_NDK_HOME", resolvedNdk)
+            environment("ANDROID_NDK_ROOT", resolvedNdk)
             environment("CARGO_ENCODED_RUSTFLAGS", remap.joinToString("\u001f"))
             commandLine(
                 listOf(cargo.get(), "ndk") + targets + listOf(
@@ -71,7 +121,13 @@ abstract class CargoNdkBuild : DefaultTask() {
                 )
             )
         }
-        File(out).walk().filter { it.isFile && it.name != "libartefact.so" }.forEach { it.delete() }
+        outDir.walk().filter { it.isFile && it.name != "libartefact.so" }.forEach { it.delete() }
+        for (abi in requestedAbis) {
+            val so = File(outDir, "$abi/libartefact.so")
+            if (!so.isFile) {
+                throw GradleException("cargo-ndk did not produce expected library: ${so.absolutePath}")
+            }
+        }
     }
 }
 
@@ -87,15 +143,20 @@ abstract class UniffiBindgen : DefaultTask() {
         val out = outputDir.get().asFile
         out.deleteRecursively()
         out.mkdirs()
+        val uniffiConfig = File(workspaceDir.get(), "mobile/uniffi.toml")
+        val args = mutableListOf(
+            cargo.get(), "run", "--quiet", "--locked", "-p", "artefact-mobile-bindgen", "--",
+            "generate", library.get().asFile.absolutePath,
+            "--language", "kotlin",
+            "--out-dir", out.absolutePath,
+            "--no-format"
+        )
+        if (uniffiConfig.isFile) {
+            args.addAll(listOf("--config", uniffiConfig.absolutePath))
+        }
         execOperations.exec {
             workingDir(workspaceDir.get())
-            commandLine(
-                cargo.get(), "run", "--quiet", "--locked", "-p", "artefact-mobile-bindgen", "--",
-                "generate", library.get().asFile.absolutePath,
-                "--language", "kotlin",
-                "--out-dir", out.absolutePath,
-                "--no-format"
-            )
+            commandLine(args)
         }
     }
 }
@@ -137,7 +198,7 @@ android {
     namespace = "com.cloudshelf.reader"
     compileSdk = 35
     if (!skipRust) {
-        ndkVersion = "27.2.12479018"
+        ndkVersion = rustNdkVersion
     }
 
     defaultConfig {
@@ -219,7 +280,7 @@ androidComponents {
                 description = "Builds libartefact.so for $rustAbis"
                 cargo.set(cargoExecutable)
                 workspaceDir.set(cargoWorkspaceDir.absolutePath)
-                ndkDir.set(androidComponents.sdkComponents.ndkDirectory.map { it.asFile.absolutePath })
+                ndkDir.set(providers.provider { resolveNdkDir(gradleRootDir, rustNdkVersion) })
                 abis.set(rustAbis)
                 apiLevel.set(26)
                 outputs.upToDateWhen { false }

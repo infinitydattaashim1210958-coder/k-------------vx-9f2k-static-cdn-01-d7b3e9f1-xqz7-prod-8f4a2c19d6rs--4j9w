@@ -79,14 +79,24 @@ object AppLockHelper {
             .setTitle(title)
             .apply {
                 if (!subtitle.isNullOrBlank()) setSubtitle(subtitle)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    setAllowedAuthenticators(
-                        BiometricManager.Authenticators.BIOMETRIC_WEAK or
-                            BiometricManager.Authenticators.DEVICE_CREDENTIAL
-                    )
-                } else {
-                    @Suppress("DEPRECATION")
-                    setDeviceCredentialAllowed(true)
+                when {
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.R -> {
+                        setAllowedAuthenticators(
+                            BiometricManager.Authenticators.BIOMETRIC_WEAK or
+                                BiometricManager.Authenticators.DEVICE_CREDENTIAL
+                        )
+                    }
+                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> {
+                        @Suppress("DEPRECATION")
+                        setDeviceCredentialAllowed(true)
+                    }
+                    else -> {
+                        // API 28 BiometricPrompt lacks setDeviceCredentialAllowed and requires a negative button
+                        setNegativeButton(
+                            activity.getString(android.R.string.cancel),
+                            activity.mainExecutor
+                        ) { _, _ -> onCancelled() }
+                    }
                 }
             }
         runCatching {

@@ -1,0 +1,24 @@
+﻿2026-12-02T14:53:03.8797332Z Post job cleanup.
+2026-12-02T14:53:04.1002320Z In post-action step
+2026-12-02T14:53:04.1013921Z ##[group]Stopping Gradle daemons
+2026-12-02T14:53:04.1014882Z Stopping Gradle daemons for /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2
+2026-12-02T14:53:04.1028996Z [command]/home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2/bin/gradle --stop
+2026-12-02T14:53:04.7329198Z Stopping Daemon(s)
+2026-12-02T14:53:04.7330176Z 1 Daemon stopped
+2026-12-02T14:53:04.7461260Z ##[endgroup]
+2026-12-02T14:53:04.7468775Z Not performing cache-cleanup due to build failure
+2026-12-02T14:53:04.7469748Z ##[group]Caching Gradle state
+2026-12-02T14:53:05.9435900Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-02T14:53:07.0571851Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-02T14:53:08.0848973Z Sent 1812580 of 404465764 (0.4%), 1.7 MBs/sec
+2026-12-02T14:53:08.7479279Z Sent 404465764 of 404465764 (100.0%), 231.4 MBs/sec
+2026-12-02T14:53:09.0593222Z Saved cache entry with key gradle-dependencies-v1-58a3d6b3013c71fdd49c9a890951a863 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 3988ms
+2026-12-02T14:53:10.8023812Z Sent 38688307 of 307123763 (12.6%), 36.9 MBs/sec
+2026-12-02T14:53:11.1188848Z Sent 307123763 of 307123763 (100.0%), 222.6 MBs/sec
+2026-12-02T14:53:11.3106346Z Saved cache entry with key gradle-transforms-v1-f2ef035ba5c381a0a295dc9089133f7d from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 5222ms
+2026-12-02T14:53:12.8784688Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-02T14:53:13.9026244Z Sent 21971963 of 21971963 (100.0%), 29.3 MBs/sec
+2026-12-02T14:53:14.0779443Z Saved cache entry with key gradle-home-v1|Linux-X64|build-and-test[46c24ed64d5ef8e3ffd6dc48a82108fc]-4ebd0eb6cbcd9e7eb709ffae04d1fb1a57cce24a from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1215ms
+2026-12-02T14:53:14.0781198Z ##[endgroup]
+2026-12-02T14:53:14.0786351Z Generating Job Summary
+2026-12-02T14:53:14.0797806Z Completed post-action step

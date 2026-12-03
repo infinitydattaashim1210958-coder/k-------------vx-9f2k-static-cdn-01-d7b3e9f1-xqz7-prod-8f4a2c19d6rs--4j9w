@@ -38,4 +38,10 @@
   - **Live GitHub Actions (`8bd7349c`)**: `rust-engine-tests` **PASSED** (`62 passed; 0 failed; 2 ignored`), `:backdrop:compileDebugKotlin` **PASSED**, `:app:kspDebugKotlin` **PASSED**, and `:app:compileDebugKotlin` + `:app:compileDebugJavaWithJavac` + `:app:hiltJavaCompileDebug` **PASSED** (main Android app source compiles cleanly).
   - **`QuickPreviewAndPdfToolsTest.kt` Fix**: `:app:compileDebugUnitTestKotlin` failed at lines 36–53 because `AnnotationPayload.ImageStampItem` defines `(topLeft, widthNorm, heightNorm, imagePath)` rather than `(bottomRight, alpha)`. Updated the test constructor and assertions to validate `widthNorm`/`heightNorm` and audited all 5 JVM unit-test suites against main sources for signature and pure-JVM runtime compatibility.
   - **Next Step**: Push this update and re-run GitHub Actions CI to verify `testDebugUnitTest`, `lintDebug`, `assembleDebug`, and `build-native-apk`.
+- **Phase 13 (Live CI `4ebd0eb6` Triage & `:app:lintDebug` Fixes)**:
+  - **Live GitHub Actions (`4ebd0eb6`)**: `rust-engine-tests` **PASSED** (`62 passed; 0 failed; 2 ignored`), `:app:testDebugUnitTest` **PASSED** (all 5 Kotlin unit test suites), and `:backdrop:lintDebug` **PASSED** (0 errors).
+  - **`:app:lintDebug` Fixes (2 errors resolved)**:
+    - Added `<uses-permission android:name="android.permission.USE_BIOMETRIC" />` to `android-app/app/src/main/AndroidManifest.xml` (resolves `MissingPermission` at `AppLockHelper.kt:93` on `BiometricPrompt.authenticate`).
+    - Guarded `BiometricPrompt.Builder.setDeviceCredentialAllowed(true)` behind `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` (resolves `NewApi` API 29 call inside `@RequiresApi(P)` `authenticateApi28`) and added an API 28 `setNegativeButton` fallback in `AppLockHelper.kt`.
+  - **Next Step**: Push this update and re-run GitHub Actions CI to verify `:app:lintDebug`, `assembleDebug`, and `build-native-apk`.
 

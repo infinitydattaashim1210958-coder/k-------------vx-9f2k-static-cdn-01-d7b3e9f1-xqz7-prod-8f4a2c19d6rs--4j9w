@@ -1,0 +1,81 @@
+﻿2026-12-02T14:51:01.5344677Z ##[group]Run gradle testDebugUnitTest -Pcloudshelf.skipRust=true --stacktrace
+2026-12-02T14:51:01.5345392Z [36;1mgradle testDebugUnitTest -Pcloudshelf.skipRust=true --stacktrace[0m
+2026-12-02T14:51:01.5380787Z shell: /usr/bin/bash -e {0}
+2026-12-02T14:51:01.5381091Z env:
+2026-12-02T14:51:01.5381426Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:51:01.5381901Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:51:01.5382305Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-02T14:51:01.5382603Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-02T14:51:01.5382903Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-02T14:51:01.5383208Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-02T14:51:01.5383628Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-02T14:51:01.5384092Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-02T14:51:01.5384417Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-02T14:51:01.5384754Z ##[endgroup]
+2026-12-02T14:51:02.4730374Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-02T14:51:12.9745684Z > Task :app:preBuild UP-TO-DATE
+2026-12-02T14:51:12.9746581Z > Task :backdrop:preBuild UP-TO-DATE
+2026-12-02T14:51:12.9747349Z > Task :backdrop:preDebugBuild UP-TO-DATE
+2026-12-02T14:51:12.9754284Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-02T14:51:12.9755284Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T14:51:13.0742084Z > Task :app:generateDebugBuildConfig FROM-CACHE
+2026-12-02T14:51:13.0751216Z > Task :app:generateDebugResValues FROM-CACHE
+2026-12-02T14:51:13.0752217Z > Task :backdrop:generateDebugResValues FROM-CACHE
+2026-12-02T14:51:13.0753005Z > Task :backdrop:generateDebugResources FROM-CACHE
+2026-12-02T14:51:13.0753685Z > Task :backdrop:writeDebugAarMetadata
+2026-12-02T14:51:13.0754368Z > Task :app:generateDebugResources FROM-CACHE
+2026-12-02T14:51:13.0755033Z > Task :backdrop:packageDebugResources FROM-CACHE
+2026-12-02T14:51:13.0755720Z > Task :app:packageDebugResources FROM-CACHE
+2026-12-02T14:51:13.0756415Z > Task :backdrop:extractDeepLinksDebug FROM-CACHE
+2026-12-02T14:51:13.1743386Z > Task :backdrop:processDebugManifest FROM-CACHE
+2026-12-02T14:51:13.1781039Z > Task :backdrop:compileDebugLibraryResources FROM-CACHE
+2026-12-02T14:51:13.6739304Z > Task :backdrop:parseDebugLocalResources FROM-CACHE
+2026-12-02T14:51:13.7744520Z > Task :backdrop:generateDebugRFile FROM-CACHE
+2026-12-02T14:51:13.7752578Z > Task :backdrop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T14:51:13.9749519Z > Task :app:checkDebugAarMetadata
+2026-12-02T14:51:13.9754259Z > Task :app:mapDebugSourceSetPaths
+2026-12-02T14:51:14.0739020Z > Task :app:mergeDebugResources FROM-CACHE
+2026-12-02T14:51:14.0790209Z > Task :backdrop:compileDebugKotlin FROM-CACHE
+2026-12-02T14:51:14.0810370Z > Task :backdrop:javaPreCompileDebug FROM-CACHE
+2026-12-02T14:51:14.0814697Z > Task :backdrop:compileDebugJavaWithJavac NO-SOURCE
+2026-12-02T14:51:14.0815647Z > Task :app:parseDebugLocalResources FROM-CACHE
+2026-12-02T14:51:14.0816425Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-02T14:51:14.0817085Z > Task :app:extractDeepLinksDebug FROM-CACHE
+2026-12-02T14:51:14.1754796Z > Task :backdrop:bundleLibCompileToJarDebug
+2026-12-02T14:51:14.1781610Z > Task :backdrop:bundleLibRuntimeToJarDebug
+2026-12-02T14:51:14.1787765Z > Task :backdrop:processDebugJavaRes
+2026-12-02T14:51:14.1813639Z > Task :backdrop:preDebugUnitTestBuild UP-TO-DATE
+2026-12-02T14:51:14.2756771Z > Task :app:processDebugMainManifest FROM-CACHE
+2026-12-02T14:51:14.2757691Z > Task :app:processDebugManifest FROM-CACHE
+2026-12-02T14:51:14.2758336Z > Task :app:processDebugManifestForPackage FROM-CACHE
+2026-12-02T14:51:14.2758991Z > Task :backdrop:generateDebugUnitTestStubRFile FROM-CACHE
+2026-12-02T14:51:14.2760180Z > Task :backdrop:compileDebugUnitTestKotlin NO-SOURCE
+2026-12-02T14:51:14.2761213Z > Task :backdrop:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-02T14:51:14.2781054Z > Task :backdrop:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-02T14:51:14.2787912Z > Task :backdrop:processDebugUnitTestJavaRes NO-SOURCE
+2026-12-02T14:51:14.3788470Z > Task :backdrop:testDebugUnitTest NO-SOURCE
+2026-12-02T14:51:14.3789674Z > Task :app:processDebugResources FROM-CACHE
+2026-12-02T14:51:14.9726378Z > Task :app:kspDebugKotlin FROM-CACHE
+2026-12-02T14:51:15.2732791Z > Task :app:compileDebugKotlin FROM-CACHE
+2026-12-02T14:51:15.2733893Z > Task :app:javaPreCompileDebug FROM-CACHE
+2026-12-02T14:51:16.1744136Z > Task :app:compileDebugJavaWithJavac FROM-CACHE
+2026-12-02T14:51:16.3740661Z > Task :app:hiltAggregateDepsDebug FROM-CACHE
+2026-12-02T14:51:16.5726561Z > Task :app:hiltJavaCompileDebug FROM-CACHE
+2026-12-02T14:51:16.8742976Z > Task :app:transformDebugClassesWithAsm FROM-CACHE
+2026-12-02T14:51:16.8758853Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-02T14:51:16.9739827Z > Task :app:processDebugJavaRes
+2026-12-02T14:51:16.9778777Z > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-02T14:51:17.1725694Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-12-02T14:51:17.1726499Z > Task :app:bundleDebugClassesToCompileJar
+2026-12-02T14:51:21.4725731Z > Task :app:kspDebugUnitTestKotlin
+2026-12-02T14:51:26.0727518Z > Task :app:compileDebugUnitTestKotlin
+2026-12-02T14:51:26.0728878Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-02T14:51:26.2727403Z > Task :app:hiltAggregateDepsDebugUnitTest
+2026-12-02T14:51:26.2749016Z > Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+2026-12-02T14:51:26.2758568Z > Task :app:processDebugUnitTestJavaRes
+2026-12-02T14:51:26.4726861Z > Task :app:transformDebugUnitTestClassesWithAsm
+2026-12-02T14:51:30.1725509Z > Task :app:testDebugUnitTest
+2026-12-02T14:51:30.1726160Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796223065160.json
+2026-12-02T14:51:30.1726598Z 
+2026-12-02T14:51:30.1726870Z BUILD SUCCESSFUL in 28s
+2026-12-02T14:51:30.1727199Z 47 actionable tasks: 16 executed, 31 from cache

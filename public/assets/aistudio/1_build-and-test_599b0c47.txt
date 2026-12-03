@@ -1,0 +1,961 @@
+﻿2026-12-02T14:50:43.1214080Z Current runner version: '2.338.2'
+2026-12-02T14:50:43.1238163Z ##[group]Runner Image Provisioner
+2026-12-02T14:50:43.1238996Z Hosted Compute Agent
+2026-12-02T14:50:43.1239484Z Version: 20261111.635
+2026-12-02T14:50:43.1240110Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T14:50:43.1240720Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T14:50:43.1241307Z Worker ID: {dbf8ea1b-2ac5-4d93-9a95-a9a58fe6eac5}
+2026-12-02T14:50:43.1241942Z Region: southcentralus
+2026-12-02T14:50:43.1242433Z Cloud: Azure
+2026-12-02T14:50:43.1242933Z ##[endgroup]
+2026-12-02T14:50:43.1244170Z ##[group]Operating System
+2026-12-02T14:50:43.1244723Z Ubuntu
+2026-12-02T14:50:43.1245214Z 26.04.1
+2026-12-02T14:50:43.1245653Z LTS
+2026-12-02T14:50:43.1246131Z ##[endgroup]
+2026-12-02T14:50:43.1246594Z ##[group]Runner Image
+2026-12-02T14:50:43.1247463Z Image: ubuntu-26.04
+2026-12-02T14:50:43.1248147Z Version: 20261122.9.1
+2026-12-02T14:50:43.1249210Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T14:50:43.1250493Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T14:50:43.1251261Z ##[endgroup]
+2026-12-02T14:50:43.1252388Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T14:50:43.1254381Z Contents: read
+2026-12-02T14:50:43.1254978Z Metadata: read
+2026-12-02T14:50:43.1255493Z Packages: read
+2026-12-02T14:50:43.1256035Z ##[endgroup]
+2026-12-02T14:50:43.1258278Z Secret source: Actions
+2026-12-02T14:50:43.1259116Z Cache mode: write
+2026-12-02T14:50:43.1259898Z Prepare workflow directory
+2026-12-02T14:50:43.1611446Z Prepare all required actions
+2026-12-02T14:50:43.1673162Z Getting action download info
+2026-12-02T14:50:43.5603414Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-02T14:50:43.6573166Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-02T14:50:44.3505023Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-02T14:50:45.5336676Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-02T14:50:45.7397536Z Complete job name: build-and-test
+2026-12-02T14:50:45.8114187Z ##[group]Run actions/checkout@v4
+2026-12-02T14:50:45.8114708Z with:
+2026-12-02T14:50:45.8115194Z   repository: infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:50:45.8118091Z   token: ***
+2026-12-02T14:50:45.8118318Z   ssh-strict: true
+2026-12-02T14:50:45.8118548Z   ssh-user: git
+2026-12-02T14:50:45.8118796Z   persist-credentials: true
+2026-12-02T14:50:45.8119045Z   clean: true
+2026-12-02T14:50:45.8119278Z   sparse-checkout-cone-mode: true
+2026-12-02T14:50:45.8119554Z   fetch-depth: 1
+2026-12-02T14:50:45.8119780Z   fetch-tags: false
+2026-12-02T14:50:45.8120004Z   show-progress: true
+2026-12-02T14:50:45.8120234Z   lfs: false
+2026-12-02T14:50:45.8120437Z   submodules: false
+2026-12-02T14:50:45.8120685Z   set-safe-directory: true
+2026-12-02T14:50:45.8120941Z   allow-unsafe-pr-checkout: false
+2026-12-02T14:50:45.8121375Z ##[endgroup]
+2026-12-02T14:50:46.0011282Z Syncing repository: infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:50:46.0013346Z ##[group]Getting Git version info
+2026-12-02T14:50:46.0014133Z Working directory is '/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-02T14:50:46.0015053Z [command]/usr/bin/git version
+2026-12-02T14:50:46.0035096Z git version 2.56.1
+2026-12-02T14:50:46.0052981Z ##[endgroup]
+2026-12-02T14:50:46.0166045Z Temporarily overriding HOME='/home/runner/work/_temp/c04b9ed8-596e-4f5f-81c7-78fb265700cd' before making global git config changes
+2026-12-02T14:50:46.0167186Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T14:50:46.0169391Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:50:46.0172116Z Deleting the contents of '/home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w'
+2026-12-02T14:50:46.0173598Z ##[group]Initializing the repository
+2026-12-02T14:50:46.0174752Z [command]/usr/bin/git init /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:50:46.0225555Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T14:50:46.0226910Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T14:50:46.0228681Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T14:50:46.0229619Z hint: call:
+2026-12-02T14:50:46.0230418Z hint:
+2026-12-02T14:50:46.0230940Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T14:50:46.0231464Z hint:
+2026-12-02T14:50:46.0231886Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T14:50:46.0232501Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T14:50:46.0233054Z hint:
+2026-12-02T14:50:46.0233346Z hint: 	git branch -m <name>
+2026-12-02T14:50:46.0233671Z hint:
+2026-12-02T14:50:46.0234150Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T14:50:46.0238399Z Initialized empty Git repository in /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/.git/
+2026-12-02T14:50:46.0251239Z [command]/usr/bin/git remote add origin https://github.com/infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:50:46.0302204Z ##[endgroup]
+2026-12-02T14:50:46.0303459Z ##[group]Disabling automatic garbage collection
+2026-12-02T14:50:46.0305272Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T14:50:46.0343984Z ##[endgroup]
+2026-12-02T14:50:46.0344710Z ##[group]Setting up auth
+2026-12-02T14:50:46.0350542Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T14:50:46.0399499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T14:50:46.0820980Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T14:50:46.0862751Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T14:50:46.1132985Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T14:50:46.1167277Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T14:50:46.1421169Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T14:50:46.1460453Z ##[endgroup]
+2026-12-02T14:50:46.1468214Z ##[group]Fetching the repository
+2026-12-02T14:50:46.1469097Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4ebd0eb6cbcd9e7eb709ffae04d1fb1a57cce24a:refs/remotes/origin/main
+2026-12-02T14:50:49.3994383Z From https://github.com/infinitydattaashim1210958-coder/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:50:49.3996636Z  * [new ref]         4ebd0eb6cbcd9e7eb709ffae04d1fb1a57cce24a -> origin/main
+2026-12-02T14:50:49.3998608Z ##[endgroup]
+2026-12-02T14:50:49.3999023Z ##[group]Determining the checkout info
+2026-12-02T14:50:49.4000500Z ##[endgroup]
+2026-12-02T14:50:49.4006334Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T14:50:49.4062583Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T14:50:49.4099476Z ##[group]Checking out the ref
+2026-12-02T14:50:49.4100139Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-02T14:50:49.6116949Z Switched to a new branch 'main'
+2026-12-02T14:50:49.6120879Z branch 'main' set up to track 'origin/main'.
+2026-12-02T14:50:49.6131749Z ##[endgroup]
+2026-12-02T14:50:49.6183140Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T14:50:49.6209573Z 4ebd0eb6cbcd9e7eb709ffae04d1fb1a57cce24a
+2026-12-02T14:50:49.6473869Z ##[group]Run actions/setup-java@v4
+2026-12-02T14:50:49.6474165Z with:
+2026-12-02T14:50:49.6474355Z   java-version: 17
+2026-12-02T14:50:49.6474567Z   distribution: temurin
+2026-12-02T14:50:49.6474765Z   java-package: jdk
+2026-12-02T14:50:49.6474969Z   check-latest: false
+2026-12-02T14:50:49.6475158Z   server-id: github
+2026-12-02T14:50:49.6475347Z   server-username: GITHUB_ACTOR
+2026-12-02T14:50:49.6475571Z   server-password: GITHUB_TOKEN
+2026-12-02T14:50:49.6475782Z   overwrite-settings: true
+2026-12-02T14:50:49.6475989Z   job-status: success
+2026-12-02T14:50:49.6478692Z   token: ***
+2026-12-02T14:50:49.6478895Z ##[endgroup]
+2026-12-02T14:50:49.8016923Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-02T14:50:49.8024863Z ##[group]Installed distributions
+2026-12-02T14:50:49.8047185Z Resolved Java 17.0.21+2 from tool-cache
+2026-12-02T14:50:49.8047773Z Setting Java 17.0.21+2 as the default
+2026-12-02T14:50:49.8055488Z (node:2201) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T14:50:49.8056057Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T14:50:49.8059159Z Creating toolchains.xml for JDK version 17 from temurin
+2026-12-02T14:50:49.8115707Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-02T14:50:49.8116040Z 
+2026-12-02T14:50:49.8116147Z Java configuration:
+2026-12-02T14:50:49.8116430Z   Distribution: temurin
+2026-12-02T14:50:49.8116714Z   Version: 17.0.21+2
+2026-12-02T14:50:49.8117104Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:50:49.8117444Z 
+2026-12-02T14:50:49.8118197Z ##[endgroup]
+2026-12-02T14:50:49.8136082Z Creating settings.xml with server-id: github
+2026-12-02T14:50:49.8162650Z Writing to /home/runner/.m2/settings.xml
+2026-12-02T14:50:49.8490354Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-02T14:50:49.8490775Z with:
+2026-12-02T14:50:49.8491032Z   gradle-version: 8.10.2
+2026-12-02T14:50:49.8491340Z   cache-disabled: false
+2026-12-02T14:50:49.8491640Z   cache-read-only: false
+2026-12-02T14:50:49.8491942Z   cache-write-only: false
+2026-12-02T14:50:49.8492290Z   cache-overwrite-existing: false
+2026-12-02T14:50:49.8492636Z   cache-cleanup: on-success
+2026-12-02T14:50:49.8493019Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-02T14:50:49.8493440Z   add-job-summary: always
+2026-12-02T14:50:49.8493801Z   add-job-summary-as-pr-comment: never
+2026-12-02T14:50:49.8494177Z   dependency-graph: disabled
+2026-12-02T14:50:49.8494586Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-02T14:50:49.8495048Z   dependency-graph-continue-on-failure: true
+2026-12-02T14:50:49.8495316Z   build-scan-publish: false
+2026-12-02T14:50:49.8495667Z   validate-wrappers: true
+2026-12-02T14:50:49.8495984Z   allow-snapshot-wrappers: false
+2026-12-02T14:50:49.8496269Z   gradle-home-cache-strict-match: false
+2026-12-02T14:50:49.8496623Z   workflow-job-context: null
+2026-12-02T14:50:49.8499472Z   github-token: ***
+2026-12-02T14:50:49.8499663Z env:
+2026-12-02T14:50:49.8499926Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:50:49.8500509Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:50:49.8500821Z ##[endgroup]
+2026-12-02T14:50:50.2199052Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-02T14:50:50.2200439Z Preparing cache for cleanup.
+2026-12-02T14:50:50.2201244Z ##[group]Restore Gradle state from cache
+2026-12-02T14:50:50.4015846Z Cache hit for restore-key: gradle-home-v1|Linux-X64|build-and-test[46c24ed64d5ef8e3ffd6dc48a82108fc]-8bd7349c794072e8a6439335e4782917d7d79ba6
+2026-12-02T14:50:51.1720769Z Received 17348132 of 17348132 (100.0%), 27.4 MBs/sec
+2026-12-02T14:50:51.1721947Z Cache Size: ~17 MB (17348132 B)
+2026-12-02T14:50:51.1746660Z [command]/usr/bin/tar -xf /home/runner/work/_temp/bcb89f12-652c-48be-8a52-4ef45e6d5f07/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:51.3273325Z Cache restored successfully
+2026-12-02T14:50:51.3285455Z Restored cache entry with key gradle-home-v1|Linux-X64|build-and-test[46c24ed64d5ef8e3ffd6dc48a82108fc]-4ebd0eb6cbcd9e7eb709ffae04d1fb1a57cce24a to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1107ms
+2026-12-02T14:50:51.5040058Z Cache hit for: gradle-generated-gradle-jars-v1-2745217bed79d67c9856a7ed393e27bf
+2026-12-02T14:50:51.5045911Z Cache hit for: gradle-kotlin-dsl-v1-4033cc1300383ab28ba9dd2019ce6308
+2026-12-02T14:50:51.5050462Z Cache hit for: gradle-dependencies-v1-541f750c1e238dc5121dd2f3c04cf4c5
+2026-12-02T14:50:51.5077497Z Cache hit for: gradle-instrumented-jars-v1-5c3624ee36672d86f0fbb4ed59cf1fd5
+2026-12-02T14:50:51.5096571Z Cache hit for: gradle-groovy-dsl-v1-e1d815a9ff9374b9bbae285da4947b68
+2026-12-02T14:50:51.5323386Z Cache hit for: gradle-transforms-v1-bf3b625baa27f2c5537fed0f081c8ff0
+2026-12-02T14:50:51.7833481Z Received 71445 of 71445 (100.0%), 0.6 MBs/sec
+2026-12-02T14:50:51.7834044Z Cache Size: ~0 MB (71445 B)
+2026-12-02T14:50:51.8280786Z [command]/usr/bin/tar -xf /home/runner/work/_temp/e1e68365-5bed-412d-9267-e44d9ee05f14/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:51.8370993Z Cache restored successfully
+2026-12-02T14:50:51.8374021Z Restored cache entry with key gradle-instrumented-jars-v1-5c3624ee36672d86f0fbb4ed59cf1fd5 to /home/runner/.gradle/caches/jars-*/*/ in 508ms
+2026-12-02T14:50:51.9083700Z Received 110885 of 110885 (100.0%), 0.4 MBs/sec
+2026-12-02T14:50:51.9084615Z Cache Size: ~0 MB (110885 B)
+2026-12-02T14:50:51.9116451Z [command]/usr/bin/tar -xf /home/runner/work/_temp/89cd5db6-2f67-425c-be00-5bd8f16625b4/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:51.9241502Z Cache restored successfully
+2026-12-02T14:50:51.9247962Z Restored cache entry with key gradle-groovy-dsl-v1-e1d815a9ff9374b9bbae285da4947b68 to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 595ms
+2026-12-02T14:50:51.9662372Z Received 444125 of 444125 (100.0%), 1.3 MBs/sec
+2026-12-02T14:50:51.9662747Z Cache Size: ~0 MB (444125 B)
+2026-12-02T14:50:51.9688621Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8d4f0d41-8b40-4125-9edf-9cbb792f1e49/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:52.1014793Z Cache restored successfully
+2026-12-02T14:50:52.1062025Z Restored cache entry with key gradle-kotlin-dsl-v1-4033cc1300383ab28ba9dd2019ce6308 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 776ms
+2026-12-02T14:50:52.4255456Z Received 39709001 of 39709001 (100.0%), 49.1 MBs/sec
+2026-12-02T14:50:52.4258379Z Cache Size: ~38 MB (39709001 B)
+2026-12-02T14:50:52.4612276Z [command]/usr/bin/tar -xf /home/runner/work/_temp/40eba964-b90c-4570-b42d-2fe30bcdaf1c/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:52.6662860Z Received 92274688 of 302643868 (30.5%), 87.6 MBs/sec
+2026-12-02T14:50:52.6779975Z Received 79691776 of 305059124 (26.1%), 75.8 MBs/sec
+2026-12-02T14:50:52.8067027Z Cache restored successfully
+2026-12-02T14:50:52.8126082Z Restored cache entry with key gradle-generated-gradle-jars-v1-2745217bed79d67c9856a7ed393e27bf to /home/runner/.gradle/caches/8.10.2/generated-gradle-jars/gradle-api-8.10.2.jar in 1482ms
+2026-12-02T14:50:53.6692980Z Received 285212672 of 302643868 (94.2%), 135.5 MBs/sec
+2026-12-02T14:50:53.6819116Z Received 247463936 of 305059124 (81.1%), 117.8 MBs/sec
+2026-12-02T14:50:53.7136001Z Received 302643868 of 302643868 (100.0%), 140.7 MBs/sec
+2026-12-02T14:50:53.7138122Z Cache Size: ~289 MB (302643868 B)
+2026-12-02T14:50:53.7182051Z [command]/usr/bin/tar -xf /home/runner/work/_temp/55a373c3-8b40-4202-aeb6-c31ee5a9a1d0/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:54.0876480Z Received 305059124 of 305059124 (100.0%), 120.6 MBs/sec
+2026-12-02T14:50:54.0878495Z Cache Size: ~291 MB (305059124 B)
+2026-12-02T14:50:54.1058638Z [command]/usr/bin/tar -xf /home/runner/work/_temp/64cbabba-4e67-43a1-b957-0ef034fb5256/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:50:54.6700141Z Cache restored successfully
+2026-12-02T14:50:54.6860082Z Restored cache entry with key gradle-dependencies-v1-541f750c1e238dc5121dd2f3c04cf4c5 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 3356ms
+2026-12-02T14:50:56.0090364Z Cache restored successfully
+2026-12-02T14:50:56.2710098Z Restored cache entry with key gradle-transforms-v1-bf3b625baa27f2c5537fed0f081c8ff0 to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 4940ms
+2026-12-02T14:50:56.3116187Z ##[endgroup]
+2026-12-02T14:50:56.3363672Z ##[group]All Gradle Wrapper jars are valid
+2026-12-02T14:50:56.3364896Z 
+2026-12-02T14:50:56.3365277Z ##[endgroup]
+2026-12-02T14:50:56.4448074Z ##[group]Provision Gradle 8.10.2
+2026-12-02T14:50:57.5935452Z Cache hit for: gradle-8.10.2
+2026-12-02T14:50:58.7245691Z Received 92274688 of 136494016 (67.6%), 87.9 MBs/sec
+2026-12-02T14:50:59.7243606Z Received 134217728 of 136494016 (98.3%), 64.0 MBs/sec
+2026-12-02T14:51:00.4128784Z Received 136494016 of 136494016 (100.0%), 48.4 MBs/sec
+2026-12-02T14:51:00.4129995Z Cache Size: ~130 MB (136494016 B)
+2026-12-02T14:51:00.4151184Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f5f5f60d-52cf-4d5e-89fa-375c229d9e62/cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --use-compress-program unzstd
+2026-12-02T14:51:00.5861801Z Cache restored successfully
+2026-12-02T14:51:00.5920795Z Restored Gradle distribution gradle-8.10.2 from cache to /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.10.2-bin.zip
+2026-12-02T14:51:00.5935045Z [command]/usr/bin/unzip -o -q /home/runner/work/_temp/.gradle-actions/gradle-installations/downloads/gradle-8.10.2-bin.zip
+2026-12-02T14:51:01.4728151Z Extracted Gradle 8.10.2 to /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2
+2026-12-02T14:51:01.4729853Z Provisioned Gradle executable /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2/bin/gradle
+2026-12-02T14:51:01.4731055Z ##[endgroup]
+2026-12-02T14:51:01.5344698Z ##[group]Run gradle testDebugUnitTest -Pcloudshelf.skipRust=true --stacktrace
+2026-12-02T14:51:01.5345396Z [36;1mgradle testDebugUnitTest -Pcloudshelf.skipRust=true --stacktrace[0m
+2026-12-02T14:51:01.5380803Z shell: /usr/bin/bash -e {0}
+2026-12-02T14:51:01.5381094Z env:
+2026-12-02T14:51:01.5381429Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:51:01.5381903Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:51:01.5382306Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-02T14:51:01.5382606Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-02T14:51:01.5382906Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-02T14:51:01.5383210Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-02T14:51:01.5383631Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-02T14:51:01.5384094Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-02T14:51:01.5384474Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-02T14:51:01.5384755Z ##[endgroup]
+2026-12-02T14:51:02.4730429Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-02T14:51:12.9745739Z > Task :app:preBuild UP-TO-DATE
+2026-12-02T14:51:12.9746587Z > Task :backdrop:preBuild UP-TO-DATE
+2026-12-02T14:51:12.9747354Z > Task :backdrop:preDebugBuild UP-TO-DATE
+2026-12-02T14:51:12.9754305Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-02T14:51:12.9755291Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T14:51:13.0742140Z > Task :app:generateDebugBuildConfig FROM-CACHE
+2026-12-02T14:51:13.0751258Z > Task :app:generateDebugResValues FROM-CACHE
+2026-12-02T14:51:13.0752225Z > Task :backdrop:generateDebugResValues FROM-CACHE
+2026-12-02T14:51:13.0753010Z > Task :backdrop:generateDebugResources FROM-CACHE
+2026-12-02T14:51:13.0753690Z > Task :backdrop:writeDebugAarMetadata
+2026-12-02T14:51:13.0754373Z > Task :app:generateDebugResources FROM-CACHE
+2026-12-02T14:51:13.0755059Z > Task :backdrop:packageDebugResources FROM-CACHE
+2026-12-02T14:51:13.0755724Z > Task :app:packageDebugResources FROM-CACHE
+2026-12-02T14:51:13.0756418Z > Task :backdrop:extractDeepLinksDebug FROM-CACHE
+2026-12-02T14:51:13.1743440Z > Task :backdrop:processDebugManifest FROM-CACHE
+2026-12-02T14:51:13.1781095Z > Task :backdrop:compileDebugLibraryResources FROM-CACHE
+2026-12-02T14:51:13.6739361Z > Task :backdrop:parseDebugLocalResources FROM-CACHE
+2026-12-02T14:51:13.7744572Z > Task :backdrop:generateDebugRFile FROM-CACHE
+2026-12-02T14:51:13.7752595Z > Task :backdrop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T14:51:13.9749568Z > Task :app:checkDebugAarMetadata
+2026-12-02T14:51:13.9754290Z > Task :app:mapDebugSourceSetPaths
+2026-12-02T14:51:14.0739083Z > Task :app:mergeDebugResources FROM-CACHE
+2026-12-02T14:51:14.0790280Z > Task :backdrop:compileDebugKotlin FROM-CACHE
+2026-12-02T14:51:14.0810415Z > Task :backdrop:javaPreCompileDebug FROM-CACHE
+2026-12-02T14:51:14.0814768Z > Task :backdrop:compileDebugJavaWithJavac NO-SOURCE
+2026-12-02T14:51:14.0815657Z > Task :app:parseDebugLocalResources FROM-CACHE
+2026-12-02T14:51:14.0816429Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-02T14:51:14.0817089Z > Task :app:extractDeepLinksDebug FROM-CACHE
+2026-12-02T14:51:14.1754867Z > Task :backdrop:bundleLibCompileToJarDebug
+2026-12-02T14:51:14.1781659Z > Task :backdrop:bundleLibRuntimeToJarDebug
+2026-12-02T14:51:14.1787794Z > Task :backdrop:processDebugJavaRes
+2026-12-02T14:51:14.1813679Z > Task :backdrop:preDebugUnitTestBuild UP-TO-DATE
+2026-12-02T14:51:14.2756825Z > Task :app:processDebugMainManifest FROM-CACHE
+2026-12-02T14:51:14.2757699Z > Task :app:processDebugManifest FROM-CACHE
+2026-12-02T14:51:14.2758340Z > Task :app:processDebugManifestForPackage FROM-CACHE
+2026-12-02T14:51:14.2758997Z > Task :backdrop:generateDebugUnitTestStubRFile FROM-CACHE
+2026-12-02T14:51:14.2760189Z > Task :backdrop:compileDebugUnitTestKotlin NO-SOURCE
+2026-12-02T14:51:14.2761590Z > Task :backdrop:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-02T14:51:14.2781092Z > Task :backdrop:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-02T14:51:14.2787929Z > Task :backdrop:processDebugUnitTestJavaRes NO-SOURCE
+2026-12-02T14:51:14.3788531Z > Task :backdrop:testDebugUnitTest NO-SOURCE
+2026-12-02T14:51:14.3789697Z > Task :app:processDebugResources FROM-CACHE
+2026-12-02T14:51:14.9726437Z > Task :app:kspDebugKotlin FROM-CACHE
+2026-12-02T14:51:15.2732841Z > Task :app:compileDebugKotlin FROM-CACHE
+2026-12-02T14:51:15.2733902Z > Task :app:javaPreCompileDebug FROM-CACHE
+2026-12-02T14:51:16.1744191Z > Task :app:compileDebugJavaWithJavac FROM-CACHE
+2026-12-02T14:51:16.3740717Z > Task :app:hiltAggregateDepsDebug FROM-CACHE
+2026-12-02T14:51:16.5726617Z > Task :app:hiltJavaCompileDebug FROM-CACHE
+2026-12-02T14:51:16.8743030Z > Task :app:transformDebugClassesWithAsm FROM-CACHE
+2026-12-02T14:51:16.8758889Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-02T14:51:16.9739886Z > Task :app:processDebugJavaRes
+2026-12-02T14:51:16.9778869Z > Task :app:javaPreCompileDebugUnitTest FROM-CACHE
+2026-12-02T14:51:17.1725751Z > Task :app:bundleDebugClassesToRuntimeJar
+2026-12-02T14:51:17.1726505Z > Task :app:bundleDebugClassesToCompileJar
+2026-12-02T14:51:21.4725783Z > Task :app:kspDebugUnitTestKotlin
+2026-12-02T14:51:26.0727783Z > Task :app:compileDebugUnitTestKotlin
+2026-12-02T14:51:26.0728882Z > Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-02T14:51:26.2727460Z > Task :app:hiltAggregateDepsDebugUnitTest
+2026-12-02T14:51:26.2749049Z > Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+2026-12-02T14:51:26.2758599Z > Task :app:processDebugUnitTestJavaRes
+2026-12-02T14:51:26.4726911Z > Task :app:transformDebugUnitTestClassesWithAsm
+2026-12-02T14:51:30.1725560Z > Task :app:testDebugUnitTest
+2026-12-02T14:51:30.1726163Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796223065160.json
+2026-12-02T14:51:30.1726601Z 
+2026-12-02T14:51:30.1726878Z BUILD SUCCESSFUL in 28s
+2026-12-02T14:51:30.1727215Z 47 actionable tasks: 16 executed, 31 from cache
+2026-12-02T14:51:30.6479279Z ##[group]Run gradle lintDebug -Pcloudshelf.skipRust=true --stacktrace
+2026-12-02T14:51:30.6479976Z [36;1mgradle lintDebug -Pcloudshelf.skipRust=true --stacktrace[0m
+2026-12-02T14:51:30.6518857Z shell: /usr/bin/bash -e {0}
+2026-12-02T14:51:30.6519122Z env:
+2026-12-02T14:51:30.6519431Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:51:30.6519879Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+2026-12-02T14:51:30.6520279Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-02T14:51:30.6520581Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-02T14:51:30.6520867Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-02T14:51:30.6521152Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-02T14:51:30.6521558Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-02T14:51:30.6522030Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-02T14:51:30.6522413Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-02T14:51:30.6522688Z ##[endgroup]
+2026-12-02T14:51:32.2476552Z > Task :backdrop:preBuild UP-TO-DATE
+2026-12-02T14:51:32.2477164Z > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T14:51:32.2477907Z > Task :backdrop:preDebugBuild UP-TO-DATE
+2026-12-02T14:51:32.2478311Z > Task :app:preBuild UP-TO-DATE
+2026-12-02T14:51:32.2478679Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-02T14:51:32.2479131Z > Task :app:generateDebugBuildConfig UP-TO-DATE
+2026-12-02T14:51:32.2486571Z > Task :app:generateDebugResValues UP-TO-DATE
+2026-12-02T14:51:32.2487851Z > Task :app:generateDebugResources UP-TO-DATE
+2026-12-02T14:51:32.3499276Z > Task :app:packageDebugResources UP-TO-DATE
+2026-12-02T14:51:32.3508716Z > Task :app:parseDebugLocalResources UP-TO-DATE
+2026-12-02T14:51:32.3516429Z > Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+2026-12-02T14:51:32.3518003Z > Task :app:extractDeepLinksDebug UP-TO-DATE
+2026-12-02T14:51:32.3518598Z > Task :app:javaPreCompileDebug UP-TO-DATE
+2026-12-02T14:51:32.3519175Z > Task :app:preDebugAndroidTestBuild SKIPPED
+2026-12-02T14:51:32.3519820Z > Task :app:generateDebugAndroidTestResValues FROM-CACHE
+2026-12-02T14:51:32.3520429Z > Task :app:extractProguardFiles
+2026-12-02T14:51:32.3520929Z > Task :app:preDebugUnitTestBuild UP-TO-DATE
+2026-12-02T14:51:32.3521459Z > Task :backdrop:mergeDebugJniLibFolders
+2026-12-02T14:51:32.3522000Z > Task :backdrop:mergeDebugNativeLibs NO-SOURCE
+2026-12-02T14:51:32.3522583Z > Task :backdrop:stripDebugDebugSymbols NO-SOURCE
+2026-12-02T14:51:32.3523275Z > Task :backdrop:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-02T14:51:32.3523990Z > Task :backdrop:generateDebugResValues UP-TO-DATE
+2026-12-02T14:51:32.3524581Z > Task :backdrop:generateDebugResources UP-TO-DATE
+2026-12-02T14:51:32.3525179Z > Task :backdrop:packageDebugResources UP-TO-DATE
+2026-12-02T14:51:32.3525837Z > Task :backdrop:copyDebugJniLibsProjectAndLocalJars
+2026-12-02T14:51:32.4436374Z > Task :backdrop:parseDebugLocalResources UP-TO-DATE
+2026-12-02T14:51:32.4452463Z > Task :backdrop:generateDebugRFile UP-TO-DATE
+2026-12-02T14:51:32.5429276Z > Task :app:mapDebugSourceSetPaths UP-TO-DATE
+2026-12-02T14:51:32.5442180Z > Task :app:mergeDebugResources UP-TO-DATE
+2026-12-02T14:51:32.5443828Z > Task :backdrop:compileDebugKotlin UP-TO-DATE
+2026-12-02T14:51:38.1460161Z > Task :backdrop:extractDebugAnnotations
+2026-12-02T14:51:38.1489009Z > Task :backdrop:extractDeepLinksForAarDebug
+2026-12-02T14:51:38.1529199Z > Task :backdrop:javaPreCompileDebug UP-TO-DATE
+2026-12-02T14:51:38.1568705Z > Task :backdrop:compileDebugJavaWithJavac NO-SOURCE
+2026-12-02T14:51:38.1589124Z > Task :backdrop:mergeDebugGeneratedProguardFiles
+2026-12-02T14:51:38.1589933Z > Task :backdrop:mergeDebugConsumerProguardFiles
+2026-12-02T14:51:38.1590673Z > Task :backdrop:mergeDebugShaders
+2026-12-02T14:51:38.1591308Z > Task :backdrop:compileDebugShaders NO-SOURCE
+2026-12-02T14:51:38.1591951Z > Task :backdrop:generateDebugAssets UP-TO-DATE
+2026-12-02T14:51:38.1593080Z > Task :backdrop:packageDebugAssets
+2026-12-02T14:51:38.1593680Z > Task :backdrop:prepareDebugArtProfile
+2026-12-02T14:51:38.1594281Z > Task :backdrop:processDebugManifest UP-TO-DATE
+2026-12-02T14:51:38.1594897Z > Task :backdrop:prepareLintJarForPublish
+2026-12-02T14:51:38.1595506Z > Task :backdrop:processDebugJavaRes UP-TO-DATE
+2026-12-02T14:51:38.1596153Z > Task :backdrop:writeDebugAarMetadata UP-TO-DATE
+2026-12-02T14:51:38.1596790Z > Task :backdrop:extractDeepLinksDebug UP-TO-DATE
+2026-12-02T14:51:38.1597457Z > Task :backdrop:compileDebugLibraryResources UP-TO-DATE
+2026-12-02T14:51:38.1598333Z > Task :backdrop:bundleLibCompileToJarDebug UP-TO-DATE
+2026-12-02T14:51:38.1599017Z > Task :backdrop:bundleLibRuntimeToJarDebug UP-TO-DATE
+2026-12-02T14:51:38.1599655Z > Task :app:checkDebugAarMetadata UP-TO-DATE
+2026-12-02T14:51:38.1600253Z > Task :backdrop:createFullJarDebug
+2026-12-02T14:51:38.1600879Z > Task :app:processDebugMainManifest UP-TO-DATE
+2026-12-02T14:51:38.1601511Z > Task :app:processDebugManifest UP-TO-DATE
+2026-12-02T14:51:38.1602153Z > Task :app:processDebugManifestForPackage UP-TO-DATE
+2026-12-02T14:51:38.1602796Z > Task :backdrop:writeDebugLintModelMetadata
+2026-12-02T14:51:38.1603406Z > Task :backdrop:extractProguardFiles
+2026-12-02T14:51:38.2468407Z > Task :app:processDebugResources UP-TO-DATE
+2026-12-02T14:51:38.2469462Z > Task :backdrop:mergeDebugJavaResource
+2026-12-02T14:51:38.3445998Z > Task :app:kspDebugKotlin UP-TO-DATE
+2026-12-02T14:51:38.3452053Z > Task :app:compileDebugKotlin UP-TO-DATE
+2026-12-02T14:51:38.3474681Z > Task :app:compileDebugJavaWithJavac UP-TO-DATE
+2026-12-02T14:51:38.4431121Z > Task :app:hiltAggregateDepsDebug UP-TO-DATE
+2026-12-02T14:51:38.4441476Z > Task :app:hiltJavaCompileDebug UP-TO-DATE
+2026-12-02T14:51:38.4442463Z > Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+2026-12-02T14:51:39.5437227Z > Task :backdrop:generateDebugLintModel
+2026-12-02T14:51:39.6439128Z > Task :backdrop:syncDebugLibJars
+2026-12-02T14:51:39.6448691Z > Task :backdrop:bundleDebugLocalLintAar
+2026-12-02T14:51:39.7429385Z > Task :backdrop:preDebugAndroidTestBuild UP-TO-DATE
+2026-12-02T14:51:39.7458734Z > Task :backdrop:generateDebugAndroidTestResValues FROM-CACHE
+2026-12-02T14:51:39.8429015Z > Task :backdrop:generateDebugAndroidTestLintModel
+2026-12-02T14:51:39.8448399Z > Task :backdrop:preDebugUnitTestBuild UP-TO-DATE
+2026-12-02T14:51:39.8478535Z > Task :backdrop:generateDebugUnitTestLintModel
+2026-12-02T14:51:41.2426615Z > Task :app:generateDebugLintReportModel
+2026-12-02T14:51:42.3429143Z > Task :app:generateDebugAndroidTestLintModel
+2026-12-02T14:51:42.4459342Z > Task :app:generateDebugUnitTestLintModel
+2026-12-02T14:51:46.8444237Z 
+2026-12-02T14:51:46.8452520Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:51:46.8454268Z > Task :app:lintAnalyzeDebugAndroidTest
+2026-12-02T14:51:46.8455939Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:51:46.8458712Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:51:46.8461465Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.8463774Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:51:46.8466394Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.8499113Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.8519399Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.8521508Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:46.8523334Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.8525552Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.8527510Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:46.8529401Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.8531429Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.8533865Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:46.9439938Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:51:46.9459296Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:51:46.9489406Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:51:46.9509164Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.9538976Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:51:46.9548895Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.9579086Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.9600841Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.9659865Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:46.9719412Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.9729006Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.9730920Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:46.9732662Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:46.9734792Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:46.9736655Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:47.0439987Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:51:47.0469512Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:51:47.0499757Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:51:47.0509404Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:47.0511960Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:51:47.0514003Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:47.0516194Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:47.0518829Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:47.0548942Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:47.0559262Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:47.0589496Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:47.0619775Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:47.0649348Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:47.0669426Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:47.0711111Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:47.7468806Z 
+2026-12-02T14:51:47.7470226Z > Task :backdrop:lintAnalyzeDebugAndroidTest
+2026-12-02T14:51:47.7521266Z > Task :backdrop:lintAnalyzeDebugUnitTest
+2026-12-02T14:51:47.8428686Z > Task :backdrop:generateDebugLintReportModel
+2026-12-02T14:51:49.7439791Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:51:49.7441070Z 
+2026-12-02T14:51:49.7469331Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:51:49.7488978Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:51:49.7490649Z > Task :app:lintAnalyzeDebugUnitTest
+2026-12-02T14:51:49.7514128Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7549214Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:51:49.7571589Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7589054Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7617034Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7631006Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7659008Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7660956Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7662668Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7664230Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7666630Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7668437Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7670246Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:51:49.7679991Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:51:49.7682203Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:51:49.7684366Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7686041Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:51:49.7687700Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7690558Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7692449Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7694132Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7695693Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7727777Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7729811Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7731428Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7733548Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7735463Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7737489Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:51:49.7740414Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:51:49.7742847Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:51:49.7745318Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7747231Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:51:49.7773433Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7775435Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7777733Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7779623Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7781366Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7783878Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7785777Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:51:49.7787519Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:51:49.7789773Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:51:49.7791664Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:01.5426551Z 
+2026-12-02T14:52:01.5469148Z > Task :backdrop:lintAnalyzeDebug
+2026-12-02T14:52:01.7426283Z 
+2026-12-02T14:52:01.7448018Z > Task :backdrop:lintReportDebug
+2026-12-02T14:52:01.7449980Z Wrote HTML report to file:///home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/backdrop/build/reports/lint-results-debug.html
+2026-12-02T14:52:01.7451561Z 
+2026-12-02T14:52:01.7451861Z > Task :backdrop:lintDebug
+2026-12-02T14:52:03.5424723Z 
+2026-12-02T14:52:03.5443960Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:52:03.5445646Z > Task :app:lintAnalyzeDebug
+2026-12-02T14:52:03.5449496Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:52:03.5451955Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:52:03.5454487Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5461279Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:52:03.5462958Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5464814Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5466845Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5468852Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5470462Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5472729Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5474464Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5476070Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5478095Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5480133Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5481949Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:52:03.5484042Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:52:03.5486275Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:52:03.5489348Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5491378Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:52:03.5504369Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5506505Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5508928Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5511139Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5512842Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5514794Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5516682Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5518724Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5521533Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5523539Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5525714Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:52:03.5528273Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:52:03.5530911Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:52:03.5556548Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5558942Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:52:03.5560932Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5584545Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5587398Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5589434Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5591150Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5601440Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5603290Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:52:03.5604907Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:52:03.5629400Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:52:03.5649123Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7424804Z 
+2026-12-02T14:53:03.7429599Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:53:03.7431749Z > Task :app:lintReportDebug
+2026-12-02T14:53:03.7443691Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:53:03.7446029Z Wrote HTML report to file:///home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/build/reports/lint-results-debug.html
+2026-12-02T14:53:03.7458240Z 
+2026-12-02T14:53:03.7458585Z > Task :app:lintDebug FAILED
+2026-12-02T14:53:03.7459258Z Lint found 2 errors, 80 warnings. First failure:
+2026-12-02T14:53:03.7459604Z 
+2026-12-02T14:53:03.7461442Z /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/src/main/java/com/cloudshelf/reader/core/security/AppLockHelper.kt:93: Error: Missing permissions required by BiometricPrompt.authenticate: android.permission.USE_BIOMETRIC [MissingPermission]
+2026-12-02T14:53:03.7463602Z             builder.build().authenticate(
+2026-12-02T14:53:03.7463997Z             ^
+2026-12-02T14:53:03.7464169Z 
+2026-12-02T14:53:03.7464385Z    Explanation for issues of type "MissingPermission":
+2026-12-02T14:53:03.7465014Z    This check scans through your code and libraries and looks at the APIs
+2026-12-02T14:53:03.7465678Z    being used, and checks this against the set of permissions required to
+2026-12-02T14:53:03.7466348Z    access those APIs. If the code using those APIs is called at runtime, then
+2026-12-02T14:53:03.7466907Z    the program will crash.
+2026-12-02T14:53:03.7468880Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:53:03.7471296Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7473118Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:53:03.7474843Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7476726Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7559784Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7561858Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7563642Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7565783Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7567796Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7570065Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7572098Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7573911Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7575827Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:53:03.7578289Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:53:03.7580628Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:53:03.7600127Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7602060Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:53:03.7603817Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7606135Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7608394Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7610271Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7612004Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7614101Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7615957Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7617680Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7619712Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7621556Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7623832Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider$Companion#getService(Lcom/intellij/openapi/project/Project;)Lorg/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider;
+2026-12-02T14:53:03.7625968Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaDefaultLifetimeTokenProvider#getDefaultLifetimeTokenFactory()Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;
+2026-12-02T14:53:03.7660743Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getAnalysisSession(Lorg/jetbrains/kotlin/psi/KtElement;Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory;)Lorg/jetbrains/kotlin/analysis/api/KaSession;
+2026-12-02T14:53:03.7663411Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7665419Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#beforeEnteringAnalysisContext()V
+2026-12-02T14:53:03.7667201Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#beforeEnteringAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7669310Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7671321Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7673121Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7675136Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7677155Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7679137Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7680801Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeTokenFactory#afterLeavingAnalysisContext(Lorg/jetbrains/kotlin/analysis/api/lifetime/KaLifetimeToken;)V
+2026-12-02T14:53:03.7682846Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/session/KaSessionProvider#getNoWriteActionInAnalyseCallChecker()Lorg/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker;
+2026-12-02T14:53:03.7684668Z WARNING: Missing analysis API method org/jetbrains/kotlin/analysis/api/lifetime/impl/NoWriteActionInAnalyseCallChecker#afterLeavingAnalysisContext()V
+2026-12-02T14:53:03.7685623Z 
+2026-12-02T14:53:03.7685807Z FAILURE: Build failed with an exception.
+2026-12-02T14:53:03.7686091Z 
+2026-12-02T14:53:03.7686225Z * What went wrong:
+2026-12-02T14:53:03.7686599Z Execution failed for task ':app:lintDebug'.
+2026-12-02T14:53:03.7687077Z > Lint found errors in the project; aborting build.
+2026-12-02T14:53:03.7687508Z   
+2026-12-02T14:53:03.7688092Z   Fix the issues identified by lint, or create a baseline to see only new errors.
+2026-12-02T14:53:03.7688993Z   To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+2026-12-02T14:53:03.7689951Z   ```
+2026-12-02T14:53:03.7690441Z   android {
+2026-12-02T14:53:03.7690768Z       lint {
+2026-12-02T14:53:03.7691110Z           baseline = file("lint-baseline.xml")
+2026-12-02T14:53:03.7691518Z       }
+2026-12-02T14:53:03.7691794Z   }
+2026-12-02T14:53:03.7692055Z   ```
+2026-12-02T14:53:03.7692558Z   For more details, see https://developer.android.com/studio/write/lint#snapshot
+2026-12-02T14:53:03.7693119Z   
+2026-12-02T14:53:03.7693467Z   Lint found 2 errors, 80 warnings. First failure:
+2026-12-02T14:53:03.7693892Z   
+2026-12-02T14:53:03.7695797Z   /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/src/main/java/com/cloudshelf/reader/core/security/AppLockHelper.kt:93: Error: Missing permissions required by BiometricPrompt.authenticate: android.permission.USE_BIOMETRIC [MissingPermission]
+2026-12-02T14:53:03.7697974Z               builder.build().authenticate(
+2026-12-02T14:53:03.7698390Z               ^
+2026-12-02T14:53:03.7698677Z   
+2026-12-02T14:53:03.7699052Z      Explanation for issues of type "MissingPermission":
+2026-12-02T14:53:03.7699699Z      This check scans through your code and libraries and looks at the APIs
+2026-12-02T14:53:03.7700363Z      being used, and checks this against the set of permissions required to
+2026-12-02T14:53:03.7701036Z      access those APIs. If the code using those APIs is called at runtime, then
+2026-12-02T14:53:03.7701598Z      the program will crash.
+2026-12-02T14:53:03.7701947Z   
+2026-12-02T14:53:03.7702407Z      Furthermore, for permissions that are revocable (with targetSdkVersion 23),
+2026-12-02T14:53:03.7703112Z      client code must also be prepared to handle the calls throwing an exception
+2026-12-02T14:53:03.7703756Z      if the user rejects the request for permission at runtime.
+2026-12-02T14:53:03.7704209Z   
+2026-12-02T14:53:03.7704490Z   
+2026-12-02T14:53:03.7704793Z   The full lint text report is located at:
+2026-12-02T14:53:03.7752154Z     /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+2026-12-02T14:53:03.7754130Z 
+2026-12-02T14:53:03.7754279Z * Try:
+2026-12-02T14:53:03.7754708Z > Run with --info or --debug option to get more log output.
+2026-12-02T14:53:03.7755226Z > Run with --scan to get full insights.
+2026-12-02T14:53:03.7755702Z > Get more help at https://help.gradle.org.
+2026-12-02T14:53:03.7756012Z 
+2026-12-02T14:53:03.7756150Z * Exception is:
+2026-12-02T14:53:03.7756733Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':app:lintDebug'.
+2026-12-02T14:53:03.7776436Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:130)
+2026-12-02T14:53:03.7777839Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:293)
+2026-12-02T14:53:03.7778972Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:128)
+2026-12-02T14:53:03.7780361Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+2026-12-02T14:53:03.7781737Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-02T14:53:03.7783174Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-02T14:53:03.7784614Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-02T14:53:03.7785893Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-02T14:53:03.7787140Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-02T14:53:03.7788861Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-02T14:53:03.7790020Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-02T14:53:03.7791140Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-02T14:53:03.7792432Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-02T14:53:03.7793901Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-02T14:53:03.7795210Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-02T14:53:03.7796360Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.7797530Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-02T14:53:03.7823940Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.7825203Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-02T14:53:03.7826411Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-02T14:53:03.7827541Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+2026-12-02T14:53:03.7828971Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+2026-12-02T14:53:03.7830402Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+2026-12-02T14:53:03.7832354Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+2026-12-02T14:53:03.7833729Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+2026-12-02T14:53:03.7835009Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+2026-12-02T14:53:03.7836484Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+2026-12-02T14:53:03.7837843Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-02T14:53:03.7838846Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-02T14:53:03.7839817Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+2026-12-02T14:53:03.7840953Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+2026-12-02T14:53:03.7842224Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+2026-12-02T14:53:03.7843350Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+2026-12-02T14:53:03.7844385Z 	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+2026-12-02T14:53:03.7845665Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+2026-12-02T14:53:03.7847100Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+2026-12-02T14:53:03.7899497Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-02T14:53:03.7901491Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-02T14:53:03.7902864Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-02T14:53:03.7904032Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.7905209Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-02T14:53:03.7906398Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.7907752Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-02T14:53:03.7909065Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+2026-12-02T14:53:03.7910467Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+2026-12-02T14:53:03.7911747Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-02T14:53:03.7912937Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+2026-12-02T14:53:03.7914002Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+2026-12-02T14:53:03.7915055Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+2026-12-02T14:53:03.7916287Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+2026-12-02T14:53:03.7917793Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+2026-12-02T14:53:03.7918941Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+2026-12-02T14:53:03.7920273Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+2026-12-02T14:53:03.7921381Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+2026-12-02T14:53:03.7922395Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+2026-12-02T14:53:03.7923551Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+2026-12-02T14:53:03.7924715Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+2026-12-02T14:53:03.7925825Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+2026-12-02T14:53:03.7926963Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-02T14:53:03.7955010Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+2026-12-02T14:53:03.7955968Z Caused by: java.lang.RuntimeException: Lint found errors in the project; aborting build.
+2026-12-02T14:53:03.7956419Z 
+2026-12-02T14:53:03.7956690Z Fix the issues identified by lint, or create a baseline to see only new errors.
+2026-12-02T14:53:03.7957477Z To create a baseline, run `gradlew updateLintBaseline` after adding the following to the module's build.gradle file:
+2026-12-02T14:53:03.7958284Z ```
+2026-12-02T14:53:03.7958548Z android {
+2026-12-02T14:53:03.7958867Z     lint {
+2026-12-02T14:53:03.7959160Z         baseline = file("lint-baseline.xml")
+2026-12-02T14:53:03.7959531Z     }
+2026-12-02T14:53:03.7959790Z }
+2026-12-02T14:53:03.7960033Z ```
+2026-12-02T14:53:03.7960485Z For more details, see https://developer.android.com/studio/write/lint#snapshot
+2026-12-02T14:53:03.7960900Z 
+2026-12-02T14:53:03.7961080Z Lint found 2 errors, 80 warnings. First failure:
+2026-12-02T14:53:03.7961868Z 
+2026-12-02T14:53:03.7963518Z /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/src/main/java/com/cloudshelf/reader/core/security/AppLockHelper.kt:93: Error: Missing permissions required by BiometricPrompt.authenticate: android.permission.USE_BIOMETRIC [MissingPermission]
+2026-12-02T14:53:03.7965387Z             builder.build().authenticate(
+2026-12-02T14:53:03.7965748Z             ^
+2026-12-02T14:53:03.7965893Z 
+2026-12-02T14:53:03.7966078Z    Explanation for issues of type "MissingPermission":
+2026-12-02T14:53:03.7966624Z    This check scans through your code and libraries and looks at the APIs
+2026-12-02T14:53:03.7967226Z    being used, and checks this against the set of permissions required to
+2026-12-02T14:53:03.7967978Z    access those APIs. If the code using those APIs is called at runtime, then
+2026-12-02T14:53:03.7968490Z    the program will crash.
+2026-12-02T14:53:03.7968750Z 
+2026-12-02T14:53:03.7969101Z    Furthermore, for permissions that are revocable (with targetSdkVersion 23),
+2026-12-02T14:53:03.7969851Z    client code must also be prepared to handle the calls throwing an exception
+2026-12-02T14:53:03.7970487Z    if the user rejects the request for permission at runtime.
+2026-12-02T14:53:03.7970829Z 
+2026-12-02T14:53:03.7970834Z 
+2026-12-02T14:53:03.7971003Z The full lint text report is located at:
+2026-12-02T14:53:03.7972563Z   /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+2026-12-02T14:53:03.7974667Z 	at com.android.build.gradle.internal.lint.AndroidLintWorkAction$Companion.maybeThrowException(AndroidLintWorkAction.kt:235)
+2026-12-02T14:53:03.7975987Z 	at com.android.build.gradle.internal.lint.AndroidLintTextOutputTask.doTaskAction(AndroidLintTextOutputTask.kt:109)
+2026-12-02T14:53:03.7977494Z 	at com.android.build.gradle.internal.tasks.NonIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:79)
+2026-12-02T14:53:03.7981239Z 	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+2026-12-02T14:53:03.7982229Z 	at com.android.build.gradle.internal.tasks.NonIncrementalTask.taskAction(NonIncrementalTask.kt:78)
+2026-12-02T14:53:03.7983178Z 	at jdk.internal.reflect.GeneratedMethodAccessor192.invoke(Unknown Source)
+2026-12-02T14:53:03.7984166Z 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+2026-12-02T14:53:03.7985106Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+2026-12-02T14:53:03.7986003Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+2026-12-02T14:53:03.7987105Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+2026-12-02T14:53:03.7988379Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+2026-12-02T14:53:03.7989368Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:244)
+2026-12-02T14:53:03.7990390Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+2026-12-02T14:53:03.7991540Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+2026-12-02T14:53:03.7992741Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-02T14:53:03.7993917Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.7995080Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-02T14:53:03.7996244Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8029386Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+2026-12-02T14:53:03.8030442Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:229)
+2026-12-02T14:53:03.8031435Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:212)
+2026-12-02T14:53:03.8032481Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:195)
+2026-12-02T14:53:03.8033536Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:162)
+2026-12-02T14:53:03.8034418Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+2026-12-02T14:53:03.8035303Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+2026-12-02T14:53:03.8036058Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+2026-12-02T14:53:03.8036814Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+2026-12-02T14:53:03.8038189Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-02T14:53:03.8039585Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-02T14:53:03.8040812Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-02T14:53:03.8041897Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8043003Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-02T14:53:03.8044124Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8045246Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-02T14:53:03.8046428Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+2026-12-02T14:53:03.8047209Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+2026-12-02T14:53:03.8048266Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-02T14:53:03.8049251Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-02T14:53:03.8050152Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-02T14:53:03.8051154Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+2026-12-02T14:53:03.8052313Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+2026-12-02T14:53:03.8053440Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:67)
+2026-12-02T14:53:03.8054543Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:37)
+2026-12-02T14:53:03.8055702Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+2026-12-02T14:53:03.8056940Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+2026-12-02T14:53:03.8058428Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-02T14:53:03.8059803Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-02T14:53:03.8061047Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:40)
+2026-12-02T14:53:03.8062377Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:29)
+2026-12-02T14:53:03.8063463Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-02T14:53:03.8064455Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+2026-12-02T14:53:03.8065164Z 	at org.gradle.internal.Either$Right.fold(Either.java:175)
+2026-12-02T14:53:03.8065889Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-02T14:53:03.8066735Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+2026-12-02T14:53:03.8067882Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+2026-12-02T14:53:03.8068879Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+2026-12-02T14:53:03.8069953Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+2026-12-02T14:53:03.8070987Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-02T14:53:03.8072027Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-02T14:53:03.8073024Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-02T14:53:03.8073989Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-02T14:53:03.8075211Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-02T14:53:03.8076663Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-02T14:53:03.8092035Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+2026-12-02T14:53:03.8093724Z 	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+2026-12-02T14:53:03.8095677Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+2026-12-02T14:53:03.8097065Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+2026-12-02T14:53:03.8098400Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:65)
+2026-12-02T14:53:03.8099395Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:36)
+2026-12-02T14:53:03.8100328Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:107)
+2026-12-02T14:53:03.8101198Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:56)
+2026-12-02T14:53:03.8102440Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:64)
+2026-12-02T14:53:03.8104014Z 	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:43)
+2026-12-02T14:53:03.8105536Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:125)
+2026-12-02T14:53:03.8106816Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:56)
+2026-12-02T14:53:03.8119793Z 	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:36)
+2026-12-02T14:53:03.8121240Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-02T14:53:03.8122686Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+2026-12-02T14:53:03.8124323Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+2026-12-02T14:53:03.8125511Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+2026-12-02T14:53:03.8126576Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+2026-12-02T14:53:03.8127857Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+2026-12-02T14:53:03.8128947Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:289)
+2026-12-02T14:53:03.8129998Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+2026-12-02T14:53:03.8131201Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+2026-12-02T14:53:03.8132297Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-02T14:53:03.8133287Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-02T14:53:03.8134533Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-02T14:53:03.8135997Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-02T14:53:03.8137456Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-02T14:53:03.8138795Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-02T14:53:03.8139780Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-02T14:53:03.8140670Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:48)
+2026-12-02T14:53:03.8141498Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:35)
+2026-12-02T14:53:03.8142649Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:61)
+2026-12-02T14:53:03.8143848Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:127)
+2026-12-02T14:53:03.8145089Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:116)
+2026-12-02T14:53:03.8146367Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-02T14:53:03.8147890Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-02T14:53:03.8149299Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-02T14:53:03.8150509Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-02T14:53:03.8151741Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-02T14:53:03.8152947Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-02T14:53:03.8154107Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-02T14:53:03.8155217Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-02T14:53:03.8156505Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-02T14:53:03.8158051Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-02T14:53:03.8159350Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-02T14:53:03.8160603Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8161674Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-02T14:53:03.8162787Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8163929Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-02T14:53:03.8165128Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-02T14:53:03.8166270Z 	at org.gradle.execution.plan.LocalTaskNodeExecutor.execute(LocalTaskNodeExecutor.java:42)
+2026-12-02T14:53:03.8167512Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:331)
+2026-12-02T14:53:03.8169113Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:318)
+2026-12-02T14:53:03.8170684Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:314)
+2026-12-02T14:53:03.8172093Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+2026-12-02T14:53:03.8173462Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:314)
+2026-12-02T14:53:03.8175085Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:303)
+2026-12-02T14:53:03.8176431Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-02T14:53:03.8177500Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-02T14:53:03.8178748Z 	at org.gradle.execution.plan.DefaultPlanExecutor.process(DefaultPlanExecutor.java:111)
+2026-12-02T14:53:03.8179917Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.executeWithServices(DefaultTaskExecutionGraph.java:138)
+2026-12-02T14:53:03.8181186Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph.execute(DefaultTaskExecutionGraph.java:123)
+2026-12-02T14:53:03.8182306Z 	at org.gradle.execution.SelectedTaskExecutionAction.execute(SelectedTaskExecutionAction.java:35)
+2026-12-02T14:53:03.8183368Z 	at org.gradle.execution.DryRunBuildExecutionAction.execute(DryRunBuildExecutionAction.java:51)
+2026-12-02T14:53:03.8184642Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:54)
+2026-12-02T14:53:03.8186109Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor$ExecuteTasks.call(BuildOperationFiringBuildWorkerExecutor.java:43)
+2026-12-02T14:53:03.8187992Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+2026-12-02T14:53:03.8189539Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+2026-12-02T14:53:03.8190890Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+2026-12-02T14:53:03.8192083Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8193277Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+2026-12-02T14:53:03.8194489Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+2026-12-02T14:53:03.8196488Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+2026-12-02T14:53:03.8198020Z 	at org.gradle.execution.BuildOperationFiringBuildWorkerExecutor.execute(BuildOperationFiringBuildWorkerExecutor.java:40)
+2026-12-02T14:53:03.8199185Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.lambda$executeTasks$10(DefaultBuildLifecycleController.java:313)
+2026-12-02T14:53:03.8200340Z 	at org.gradle.internal.model.StateTransitionController.doTransition(StateTransitionController.java:266)
+2026-12-02T14:53:03.8201349Z 	at org.gradle.internal.model.StateTransitionController.lambda$tryTransition$8(StateTransitionController.java:177)
+2026-12-02T14:53:03.8202341Z 	at org.gradle.internal.work.DefaultSynchronizer.withLock(DefaultSynchronizer.java:44)
+2026-12-02T14:53:03.8203279Z 	at org.gradle.internal.model.StateTransitionController.tryTransition(StateTransitionController.java:177)
+2026-12-02T14:53:03.8204334Z 	at org.gradle.internal.build.DefaultBuildLifecycleController.executeTasks(DefaultBuildLifecycleController.java:304)
+2026-12-02T14:53:03.8205549Z 	at org.gradle.internal.build.DefaultBuildWorkGraphController$DefaultBuildWorkGraph.runWork(DefaultBuildWorkGraphController.java:220)
+2026-12-02T14:53:03.8206705Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.withLocks(DefaultWorkerLeaseService.java:263)
+2026-12-02T14:53:03.8208169Z 	at org.gradle.internal.work.DefaultWorkerLeaseService.runAsWorkerThread(DefaultWorkerLeaseService.java:127)
+2026-12-02T14:53:03.8209254Z 	at org.gradle.composite.internal.DefaultBuildController.doRun(DefaultBuildController.java:181)
+2026-12-02T14:53:03.8210269Z 	at org.gradle.composite.internal.DefaultBuildController.access$000(DefaultBuildController.java:50)
+2026-12-02T14:53:03.8211410Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.lambda$run$0(DefaultBuildController.java:198)
+2026-12-02T14:53:03.8212573Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:85)
+2026-12-02T14:53:03.8213768Z 	at org.gradle.composite.internal.DefaultBuildController$BuildOpRunnable.run(DefaultBuildController.java:198)
+2026-12-02T14:53:03.8215190Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-02T14:53:03.8216277Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:48)
+2026-12-02T14:53:03.8216853Z 
+2026-12-02T14:53:03.8216858Z 
+2026-12-02T14:53:03.8217001Z BUILD FAILED in 1m 32s
+2026-12-02T14:53:03.8217230Z 
+2026-12-02T14:53:03.8217706Z    Furthermore, for permissions that are revocable (with targetSdkVersion 23),
+2026-12-02T14:53:03.8218450Z    client code must also be prepared to handle the calls throwing an exception
+2026-12-02T14:53:03.8219419Z    if the user rejects the request for permission at runtime.
+2026-12-02T14:53:03.8219895Z 
+2026-12-02T14:53:03.8219901Z 
+2026-12-02T14:53:03.8236737Z The full lint text report is located at:
+2026-12-02T14:53:03.8238645Z   /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/android-app/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+2026-12-02T14:53:03.8240629Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1796223091373.json
+2026-12-02T14:53:03.8241509Z 71 actionable tasks: 34 executed, 2 from cache, 35 up-to-date
+2026-12-02T14:53:03.8587102Z ##[error]Process completed with exit code 1.
+2026-12-02T14:53:03.8797345Z Post job cleanup.
+2026-12-02T14:53:04.1002372Z In post-action step
+2026-12-02T14:53:04.1013934Z ##[group]Stopping Gradle daemons
+2026-12-02T14:53:04.1014891Z Stopping Gradle daemons for /home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2
+2026-12-02T14:53:04.1029009Z [command]/home/runner/work/_temp/.gradle-actions/gradle-installations/installs/gradle-8.10.2/bin/gradle --stop
+2026-12-02T14:53:04.7329255Z Stopping Daemon(s)
+2026-12-02T14:53:04.7330181Z 1 Daemon stopped
+2026-12-02T14:53:04.7461308Z ##[endgroup]
+2026-12-02T14:53:04.7468790Z Not performing cache-cleanup due to build failure
+2026-12-02T14:53:04.7469753Z ##[group]Caching Gradle state
+2026-12-02T14:53:05.9436043Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-02T14:53:07.0571905Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-02T14:53:08.0849040Z Sent 1812580 of 404465764 (0.4%), 1.7 MBs/sec
+2026-12-02T14:53:08.7479330Z Sent 404465764 of 404465764 (100.0%), 231.4 MBs/sec
+2026-12-02T14:53:09.0593283Z Saved cache entry with key gradle-dependencies-v1-58a3d6b3013c71fdd49c9a890951a863 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 3988ms
+2026-12-02T14:53:10.8023859Z Sent 38688307 of 307123763 (12.6%), 36.9 MBs/sec
+2026-12-02T14:53:11.1188899Z Sent 307123763 of 307123763 (100.0%), 222.6 MBs/sec
+2026-12-02T14:53:11.3106435Z Saved cache entry with key gradle-transforms-v1-f2ef035ba5c381a0a295dc9089133f7d from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 5222ms
+2026-12-02T14:53:12.8784742Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w --files-from manifest.txt --use-compress-program zstdmt
+2026-12-02T14:53:13.9026298Z Sent 21971963 of 21971963 (100.0%), 29.3 MBs/sec
+2026-12-02T14:53:14.0779494Z Saved cache entry with key gradle-home-v1|Linux-X64|build-and-test[46c24ed64d5ef8e3ffd6dc48a82108fc]-4ebd0eb6cbcd9e7eb709ffae04d1fb1a57cce24a from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 1215ms
+2026-12-02T14:53:14.0781204Z ##[endgroup]
+2026-12-02T14:53:14.0786363Z Generating Job Summary
+2026-12-02T14:53:14.0797821Z Completed post-action step
+2026-12-02T14:53:14.1079934Z Post job cleanup.
+2026-12-02T14:53:14.2324865Z (node:2903) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-02T14:53:14.2325908Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-02T14:53:14.2515536Z Post job cleanup.
+2026-12-02T14:53:14.3327341Z [command]/usr/bin/git version
+2026-12-02T14:53:14.3367348Z git version 2.56.1
+2026-12-02T14:53:14.3404763Z Temporarily overriding HOME='/home/runner/work/_temp/59f7c5b2-3267-4c19-b4c8-4d433b07cc8c' before making global git config changes
+2026-12-02T14:53:14.3406028Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T14:53:14.3429186Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w/k-------------vx-9f2k-static-cdn-01-d7b3e9f1-xqz7-prod-8f4a2c19d6rs--4j9w
+2026-12-02T14:53:14.3451663Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T14:53:14.3490044Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T14:53:14.3805024Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T14:53:14.3841997Z http.https://github.com/.extraheader
+2026-12-02T14:53:14.3853188Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T14:53:14.3898126Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T14:53:14.4209727Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T14:53:14.4245411Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T14:53:14.4661274Z Cleaning up orphan processes
+2026-12-02T14:53:14.4970733Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-java@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -44,4 +44,12 @@
     - Added `<uses-permission android:name="android.permission.USE_BIOMETRIC" />` to `android-app/app/src/main/AndroidManifest.xml` (resolves `MissingPermission` at `AppLockHelper.kt:93` on `BiometricPrompt.authenticate`).
     - Guarded `BiometricPrompt.Builder.setDeviceCredentialAllowed(true)` behind `Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q` (resolves `NewApi` API 29 call inside `@RequiresApi(P)` `authenticateApi28`) and added an API 28 `setNegativeButton` fallback in `AppLockHelper.kt`.
   - **Next Step**: Push this update and re-run GitHub Actions CI to verify `:app:lintDebug`, `assembleDebug`, and `build-native-apk`.
+- **Phase 14 (Live CI `3f3d332d` Triage & `build-native-apk` Fixes)**:
+  - **Live GitHub Actions (`3f3d332d`)**: `rust-engine-tests` **PASSED** (`62 passed; 0 failed; 2 ignored`), and `build-and-test` **PASSED COMPLETELY** (`:app:testDebugUnitTest`, `:backdrop:lintDebug`, `:app:lintDebug` with 0 errors, and `:app:assembleDebug` + APK upload).
+  - **`build-native-apk` Fixes**:
+    - Configured `android-actions/setup-android@v3` in `.github/workflows/android-ci.yml` with `packages: platform-tools` so `sdkmanager` does not fail attempting to install the removed legacy `tools` SDK package.
+    - Set `ndkVersion = "27.2.12479018"` in `android-app/app/build.gradle.kts` when `!skipRust` so `androidComponents.sdkComponents.ndkDirectory` resolves explicitly to the NDK r27.2 installed in CI.
+    - Fixed `PdfDocumentEngine.kt:133` (`MobileException.NeedsPassword("This document is password-protected.")`) because real UniFFI 0.32.2 `flat_error` Kotlin bindings require the `message: String` argument (unlike the default-arg stub).
+  - **Next Step**: Push this update and re-run GitHub Actions CI to verify `build-native-apk` end-to-end.
+
 

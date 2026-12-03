@@ -136,6 +136,9 @@ abstract class OcrModels : DefaultTask() {
 android {
     namespace = "com.cloudshelf.reader"
     compileSdk = 35
+    if (!skipRust) {
+        ndkVersion = "27.2.12479018"
+    }
 
     defaultConfig {
         applicationId = "com.cloudshelf.reader"

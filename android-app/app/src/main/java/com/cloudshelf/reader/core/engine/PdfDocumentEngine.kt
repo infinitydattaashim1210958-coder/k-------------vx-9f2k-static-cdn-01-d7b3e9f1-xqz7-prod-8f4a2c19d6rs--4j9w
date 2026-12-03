@@ -130,7 +130,7 @@ class PdfDocumentEngine(
                     try {
                         renderer = PdfRenderer(descriptor)
                     } catch (sec: SecurityException) {
-                        throw MobileException.NeedsPassword()
+                        throw MobileException.NeedsPassword("This document is password-protected.")
                     }
                 }
             }

@@ -416,9 +416,14 @@ private class DrawBackdropNode(
 
     private fun updateEffects() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            effectScope.apply(effects)
-            graphicsLayer?.renderEffect = effectScope.renderEffect?.asComposeRenderEffect()
-            padding = effectScope.padding
+            runCatching {
+                effectScope.apply(effects)
+                graphicsLayer?.renderEffect = effectScope.renderEffect?.asComposeRenderEffect()
+                padding = effectScope.padding
+            }.onFailure {
+                graphicsLayer?.renderEffect = null
+                padding = 0f
+            }
         }
     }
 

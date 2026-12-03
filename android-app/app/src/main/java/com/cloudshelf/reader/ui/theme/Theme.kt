@@ -113,7 +113,11 @@ fun CloudShelfTheme(
     val cleanMode = GlassSettings.cleanAppearance
     val colorScheme = when {
         dynamicColor && !cleanMode && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            runCatching {
+                if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            }.getOrElse {
+                if (darkTheme) DarkColors else LightColors
+            }
         }
         darkTheme -> DarkColors
         else -> LightColors
